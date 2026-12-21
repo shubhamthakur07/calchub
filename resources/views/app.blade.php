@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="{{ $seo['lang'] ?? 'en-US' }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title inertia>{{ $seo['title'] ?? 'CalcHub — Free Online Finance, Tax & Everyday Calculators' }}</title>
+    <meta name="description" content="{{ $seo['description'] ?? 'Fast, accurate, 100% browser-based calculators for US and UK users. Mortgage, compound interest, Stripe fees, VAT/GST, hourly to salary, and more.' }}">
+    <meta name="robots" content="index, follow">
+    @if(!empty($seo['canonical']))
+    <link rel="canonical" href="{{ $seo['canonical'] }}">
+    @endif
+
+    @if(!empty($seo['hreflang']))
+        @foreach($seo['hreflang'] as $lang => $href)
+    <link rel="alternate" hreflang="{{ $lang }}" href="{{ $href }}">
+        @endforeach
+    @endif
+
+    {{-- Open Graph --}}
+    <meta property="og:type" content="{{ $seo['og_type'] ?? 'website' }}">
+    <meta property="og:site_name" content="CalcHub">
+    <meta property="og:title" content="{{ $seo['title'] ?? 'CalcHub — Free Online Calculators' }}">
+    <meta property="og:description" content="{{ $seo['description'] ?? 'Fast, accurate, 100% browser-based calculators for US and UK users.' }}">
+    @if(!empty($seo['canonical']))
+    <meta property="og:url" content="{{ $seo['canonical'] }}">
+    @endif
+    <meta property="og:locale" content="{{ ($seo['lang'] ?? 'en-US') === 'en-GB' ? 'en_GB' : 'en_US' }}">
+
+    {{-- Twitter Card --}}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $seo['title'] ?? 'CalcHub — Free Online Calculators' }}">
+    <meta name="twitter:description" content="{{ $seo['description'] ?? 'Fast, accurate, 100% browser-based calculators for US and UK users.' }}">
+
+    {{-- Preconnect Inter font --}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    {{-- Theme boot script (prevents FOUC) --}}
+    <script>
+        (function () {
+            try {
+                const stored = localStorage.getItem('calchub-theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (stored === 'dark' || (!stored && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    {{-- Structured Data (JSON-LD) --}}
+    @if(!empty($seo['jsonLd']))
+        @foreach($seo['jsonLd'] as $schema)
+    <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+        @endforeach
+    @endif
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @inertiaHead
+</head>
+<body class="min-h-screen flex flex-col">
+    @inertia
+</body>
+</html>

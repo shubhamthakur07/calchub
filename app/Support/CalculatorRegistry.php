@@ -1,0 +1,651 @@
+<?php
+
+namespace App\Support;
+
+class CalculatorRegistry
+{
+    public static function categories(): array
+    {
+        return [
+            [
+                'id' => 'finance',
+                'name' => 'Finance & Mortgage',
+                'short_name' => 'Finance',
+                'description' => 'Plan home purchases, long-term investments, compound growth, and loan repayments for US and UK markets.',
+                'icon' => 'landmark',
+            ],
+            [
+                'id' => 'freelance',
+                'name' => 'Freelance & Tax',
+                'short_name' => 'Freelance & Tax',
+                'description' => 'Estimate Stripe & Razorpay processing fees, reverse-calculate invoice totals, and add or remove VAT/GST.',
+                'icon' => 'receipt',
+            ],
+            [
+                'id' => 'salary',
+                'name' => 'Salary & Work',
+                'short_name' => 'Salary & Work',
+                'description' => 'Convert hourly wages to annual gross salary across USD & GBP and solve everyday percentage problems.',
+                'icon' => 'briefcase',
+            ],
+            [
+                'id' => 'everyday',
+                'name' => 'Everyday & Sports',
+                'short_name' => 'Everyday',
+                'description' => 'Calculate cricket Net Run Rate accurately with ball-by-ball overs and find exact age down to the day.',
+                'icon' => 'compass',
+            ],
+        ];
+    }
+
+    public static function summaryList(): array
+    {
+        return array_map(fn ($c) => [
+            'slug' => $c['slug'],
+            'name' => $c['name'],
+            'h1' => $c['h1'],
+            'uk_h1' => $c['uk_h1'] ?? $c['h1'],
+            'short_description' => $c['short_description'],
+            'uk_short_description' => $c['uk_short_description'] ?? $c['short_description'],
+            'category' => $c['category'],
+            'category_label' => $c['category_label'],
+            'badge' => $c['badge'] ?? null,
+            'icon' => $c['icon'],
+            'keywords' => $c['keywords'] ?? [],
+        ], self::all());
+    }
+
+    public static function find(string $slug): ?array
+    {
+        foreach (self::all() as $calc) {
+            if ($calc['slug'] === $slug) {
+                return $calc;
+            }
+        }
+
+        return null;
+    }
+
+    public static function related(string $slug, int $limit = 4): array
+    {
+        $current = self::find($slug);
+        if (! $current) {
+            return [];
+        }
+
+        $slugs = $current['related'] ?? [];
+        $allBySlug = [];
+        foreach (self::summaryList() as $item) {
+            $allBySlug[$item['slug']] = $item;
+        }
+
+        $results = [];
+        foreach ($slugs as $relSlug) {
+            if (isset($allBySlug[$relSlug]) && $relSlug !== $slug) {
+                $results[] = $allBySlug[$relSlug];
+            }
+        }
+
+        return array_slice($results, 0, $limit);
+    }
+
+    public static function all(): array
+    {
+        return [
+            // 1. Mortgage Calculator
+            [
+                'slug' => 'mortgage-calculator',
+                'component' => 'MortgageCalculator',
+                'name' => 'Mortgage Calculator',
+                'h1' => 'Mortgage Calculator (US & UK)',
+                'uk_h1' => 'UK Mortgage Repayment Calculator',
+                'meta_title' => 'Mortgage Calculator (US & UK) — Monthly Payment & Amortization | CalcHub',
+                'uk_meta_title' => 'UK Mortgage Calculator — Monthly Repayments & Interest Breakdown | CalcHub',
+                'meta_description' => 'Free US & UK mortgage calculator. Estimate monthly principal, interest, property tax, home insurance, total cost, and full year-by-year amortization schedule.',
+                'uk_meta_description' => 'Free UK mortgage repayment calculator in GBP (£). Calculate monthly payments based on property price, deposit %, interest rate, and term with full amortization.',
+                'short_description' => 'Estimate monthly mortgage payments including deposit, interest, property taxes, and amortization.',
+                'uk_short_description' => 'Estimate monthly UK mortgage repayments including deposit %, interest rate, and total cost in GBP.',
+                'category' => 'finance',
+                'category_label' => 'Finance & Mortgage',
+                'badge' => 'Popular',
+                'icon' => 'home',
+                'keywords' => ['mortgage', 'home loan', 'repayment', 'amortization', 'down payment', 'deposit', 'property tax', 'PITI', 'UK', 'US'],
+                'related' => ['loan-payment-calculator', 'compound-interest-calculator', 'hourly-to-salary-calculator', 'percentage-calculator'],
+                'content' => [
+                    'intro' => 'Buying a home is typically the largest financial commitment you will ever make, whether you are purchasing a property in the United States with a 30-year fixed-rate mortgage or securing a 25-year repayment mortgage in the United Kingdom. Our Mortgage Calculator gives you an instant, privacy-first breakdown of your estimated monthly payment, total interest paid over the life of the loan, and year-by-year amortization schedule—without requiring sign-ups or sending your financial numbers to any server.',
+                    'how_to_use' => [
+                        'Choose your preferred market mode (US or UK) or switch currency at the top of the page to match your local format.',
+                        'Enter the Home Price (property value) and set your Down Payment / Deposit either as a dollar/pound amount or as a percentage.',
+                        'Adjust the Loan Term in years (common terms are 15 or 30 years in the US, and 25 or 30 years in the UK) and your quoted annual Interest Rate (%).',
+                        'Optionally include annual Property Tax and Homeowners Insurance to view your full estimated monthly housing cost (often called PITI in the US).',
+                        'Review the donut chart and amortization schedule below to see how each year shifts more of your payment toward building home equity rather than paying interest.',
+                    ],
+                    'formula_title' => 'Standard Fixed-Rate Mortgage Formula',
+                    'formula' => 'M = P × [ r(1 + r)^n ] / [ (1 + r)^n − 1 ]',
+                    'formula_notes' => 'Where M is the monthly principal and interest payment, P is the principal loan amount (Home Price minus Down Payment), r is the monthly interest rate (annual APR divided by 12 and 100), and n is the total number of monthly payments (loan term in years × 12). If property tax and insurance are entered, 1/12th of each annual amount is added to M.',
+                    'example_title' => 'Worked Example: $350,000 US Home Purchase',
+                    'example' => 'Suppose you buy a home in the United States for $350,000 with a 20% down payment ($70,000), leaving a principal mortgage of $280,000. On a 30-year fixed-rate mortgage at 6.50% annual interest, your monthly rate r is 0.065 / 12 = 0.0054167 across n = 360 payments. Your monthly principal and interest payment is approximately $1,769.79. If annual property tax is $3,500 ($291.67/month) and home insurance is $1,200 ($100.00/month), your total estimated monthly outlay is $2,161.46. Over 30 years, total interest paid equals roughly $357,124. On the UK side, borrowing £225,000 on a £250,000 property (10% deposit) over 25 years at 4.75% results in a monthly repayment of roughly £1,282.77 before buildings insurance or council tax.',
+                    'faqs' => [
+                        [
+                            'question' => 'How much deposit or down payment do I need for a mortgage?',
+                            'answer' => 'In the US, conventional loans often accept 3% to 5% down, though putting down 20% avoids Private Mortgage Insurance (PMI). In the UK, first-time buyers typically need at least a 5% to 10% deposit, while larger deposits (15%–25%+) unlock lower loan-to-value (LTV) interest rates.',
+                        ],
+                        [
+                            'question' => 'Why is my interest share so high in the early years of a mortgage?',
+                            'answer' => 'With a standard amortizing mortgage, monthly interest is calculated on your remaining loan balance. Early on, the balance is at its highest, so most of your payment covers interest. As the principal declines, a progressively larger fraction of each monthly payment reduces the debt.',
+                        ],
+                        [
+                            'question' => 'Does this calculator include stamp duty or closing costs?',
+                            'answer' => 'No. It focuses on ongoing monthly repayments (principal, interest, optional property tax, and insurance). Remember to budget separately for UK Stamp Duty Land Tax (SDLT) or US closing costs, attorney fees, and inspection fees.',
+                        ],
+                        [
+                            'question' => 'Is it better to choose a 15-year or 30-year mortgage term?',
+                            'answer' => 'A shorter term like 15 or 20 years has higher monthly payments but dramatically lowers total interest paid and often comes with a slightly lower interest rate. A 30-year term keeps monthly cash flow manageable and gives you flexibility to overpay later.',
+                        ],
+                    ],
+                ],
+            ],
+
+            // 2. Compound Interest Calculator
+            [
+                'slug' => 'compound-interest-calculator',
+                'component' => 'CompoundInterestCalculator',
+                'name' => 'Compound Interest Calculator',
+                'h1' => 'Compound Interest Calculator',
+                'uk_h1' => 'Compound Interest Calculator (ISA & Savings)',
+                'meta_title' => 'Compound Interest Calculator — Growth & Contributions Table | CalcHub',
+                'uk_meta_title' => 'UK Compound Interest Calculator — Savings & ISA Growth (£) | CalcHub',
+                'meta_description' => 'Calculate how your investments grow with compound interest. Supports initial principal, monthly or annual contributions, compounding frequency, USD/GBP toggle, and year-by-year table.',
+                'uk_meta_description' => 'Free UK compound interest calculator for Stocks & Shares ISAs, pensions, and savings accounts. Model growth in GBP (£) with regular monthly contributions.',
+                'short_description' => 'Visualize long-term wealth growth with recurring contributions and compounding frequencies.',
+                'uk_short_description' => 'Project Stocks & Shares ISA and savings growth with monthly contributions and compound returns.',
+                'category' => 'finance',
+                'category_label' => 'Finance & Mortgage',
+                'badge' => 'High Impact',
+                'icon' => 'trending-up',
+                'keywords' => ['compound interest', 'investment', '401k', 'ISA', 'savings', 'APY', 'compounding', 'growth'],
+                'related' => ['sip-step-up-calculator', 'mortgage-calculator', 'loan-payment-calculator', 'percentage-calculator'],
+                'content' => [
+                    'intro' => 'Compound interest is the engine behind long-term wealth building in retirement accounts such as a US 401(k) or Roth IRA, and UK tax-advantaged accounts like a Stocks & Shares ISA or SIPP. Instead of earning returns solely on your original deposit, compounding generates returns on both your principal and previously accumulated gains. Our calculator projects your ending balance, total contributions, and earned interest—plus a full year-by-year growth schedule.',
+                    'how_to_use' => [
+                        'Enter your starting Principal (initial investment or current savings balance).',
+                        'Add a recurring Contribution amount and select whether you contribute monthly or annually.',
+                        'Set your expected Annual Interest Rate (%) and select how often interest compounds (Daily, Monthly, Quarterly, or Annually).',
+                        'Slide the Investment Horizon (Years) to observe how additional time accelerates compounding.',
+                        'Switch between USD ($), GBP (£), AUD, EUR, or INR anytime using the top navigation bar without losing your inputs.',
+                    ],
+                    'formula_title' => 'Compound Interest with Regular Contributions',
+                    'formula' => 'A = P(1 + r/n)^(nt) + PMT × [ ((1 + r/n)^(nt) − 1) / (r/n) ]',
+                    'formula_notes' => 'Here, A is the future value, P is the starting principal, r is the annual nominal interest rate (as a decimal), n is the number of compounding periods per year, t is the duration in years, and PMT is the equivalent periodic contribution made at the end of each compounding period.',
+                    'example_title' => 'Worked Example: US 401(k) / UK ISA Growth',
+                    'example' => 'Imagine starting with $10,000 in a diversified index fund (or a US 401(k) rollover) and contributing $500 every month for 20 years at a 7% annual return compounded monthly. Your total out-of-pocket contributions equal $130,000 ($10,000 initial + $120,000 monthly deposits). Because of compounding, your ending balance grows to approximately $300,851—meaning over $170,851 comes purely from investment growth. Similarly, a UK saver investing £500 per month into a Stocks & Shares ISA at 6% over 15 years accumulates over £145,000 on £90,000 contributed.',
+                    'faqs' => [
+                        [
+                            'question' => 'What is the difference between simple interest and compound interest?',
+                            'answer' => 'Simple interest is earned only on the original principal amount each year. Compound interest earns returns on both your principal and previously accrued interest, creating exponential growth over long time horizons.',
+                        ],
+                        [
+                            'question' => 'How much difference does compounding frequency make?',
+                            'answer' => 'More frequent compounding (monthly or daily vs annually) produces a slightly higher effective annual yield (APY/AER). However, at typical savings rates, your contribution amount and time invested have a much larger impact than compounding frequency alone.',
+                        ],
+                        [
+                            'question' => 'Does this account for inflation or taxes?',
+                            'answer' => 'This tool displays nominal future values before tax or inflation. To model real purchasing power, subtract your expected inflation rate (for example, 2.5% to 3%) from your annual return rate.',
+                        ],
+                        [
+                            'question' => 'What is a realistic annual return rate to enter?',
+                            'answer' => 'For high-yield savings accounts, rates typically track central bank benchmarks (often 3%–5%). For long-term diversified stock market index funds, financial planners frequently model 6%–8% nominal annual returns, noting that markets fluctuate year to year.',
+                        ],
+                    ],
+                ],
+            ],
+
+            // 3. Loan Payment Calculator
+            [
+                'slug' => 'loan-payment-calculator',
+                'component' => 'LoanPaymentCalculator',
+                'name' => 'Loan Payment Calculator',
+                'h1' => 'Personal, Auto & Home Loan Calculator',
+                'uk_h1' => 'Loan Repayment Calculator (Personal & Car Finance)',
+                'meta_title' => 'Loan Payment Calculator — Auto, Personal & Home Loan APR | CalcHub',
+                'uk_meta_title' => 'UK Loan Repayment Calculator — APR & Monthly Cost (£) | CalcHub',
+                'meta_description' => 'Calculate monthly loan payments, total interest payable, and total repayment cost for personal loans, car/auto finance, or fixed-rate home loans.',
+                'uk_meta_description' => 'Estimate monthly repayments for UK personal loans and car finance in GBP (£). Compare APRs, loan terms in months or years, and total interest payable.',
+                'short_description' => 'Calculate monthly payments and total interest for personal, auto, or fixed-rate loans.',
+                'uk_short_description' => 'Estimate monthly repayments and total APR interest for personal or car finance loans.',
+                'category' => 'finance',
+                'category_label' => 'Finance & Mortgage',
+                'badge' => null,
+                'icon' => 'credit-card',
+                'keywords' => ['loan', 'auto loan', 'car finance', 'personal loan', 'APR', 'EMI', 'monthly payment'],
+                'related' => ['mortgage-calculator', 'compound-interest-calculator', 'percentage-calculator', 'hourly-to-salary-calculator'],
+                'content' => [
+                    'intro' => 'Whether you are financing a car, consolidating credit card debt with a personal loan, or comparing lender quotes, understanding the true monthly payment and lifetime interest cost is essential before signing an agreement. Our Loan Payment Calculator computes exact fixed-rate repayments in seconds with both year and month tenure options.',
+                    'how_to_use' => [
+                        'Enter the total Loan Amount you plan to borrow.',
+                        'Input the lender’s quoted annual interest rate (APR %).',
+                        'Choose whether to enter the Loan Term in Years or Months, then set your repayment duration.',
+                        'Compare the Monthly Payment, Total Interest Payable, and Total Cost to see how shorter terms save money.',
+                        'Use the Principal vs. Interest visual breakdown to verify whether the loan fits comfortably within your monthly budget.',
+                    ],
+                    'formula_title' => 'Amortizing Loan Payment Formula',
+                    'formula' => 'Payment = P × [ r(1 + r)^n ] / [ (1 + r)^n − 1 ]',
+                    'formula_notes' => 'P is the borrowed principal, r is the monthly interest rate (APR / 12 / 100), and n is the total number of monthly payments. When the interest rate is 0% (such as promotional 0% APR car finance), the monthly payment simplifies directly to P / n.',
+                    'example_title' => 'Worked Example: $25,000 Auto Loan at 7.2% APR',
+                    'example' => 'Suppose you take out a $25,000 auto loan over 5 years (60 months) at an APR of 7.2%. Your monthly interest rate is 0.072 / 12 = 0.006. Plugging into the formula gives a monthly payment of $497.39. Across 60 months, you repay $29,843.55 in total—meaning $4,843.55 goes to interest. Shortening the term to 3 years (36 months) increases the monthly payment to $774.22, but slashes total interest paid to just $2,871.93, saving you nearly $1,972.',
+                    'faqs' => [
+                        [
+                            'question' => 'What is the difference between interest rate and APR?',
+                            'answer' => 'The nominal interest rate is strictly the percentage charged on the principal balance. APR (Annual Percentage Rate) reflects the broader yearly cost of borrowing, typically including mandatory lender origination fees.',
+                        ],
+                        [
+                            'question' => 'How can I reduce the total interest I pay on a loan?',
+                            'answer' => 'You can reduce total interest by choosing a shorter loan term, making a larger upfront deposit, improving your credit score to qualify for a lower APR, or making extra principal repayments if your lender charges no early repayment fee.',
+                        ],
+                        [
+                            'question' => 'Does this calculator support 0% APR finance offers?',
+                            'answer' => 'Yes. Set the APR to 0% and the calculator accurately divides the loan principal evenly across the selected number of months.',
+                        ],
+                    ],
+                ],
+            ],
+
+            // 4. SIP Step-Up Calculator
+            [
+                'slug' => 'sip-step-up-calculator',
+                'component' => 'SipStepUpCalculator',
+                'name' => 'Step-Up SIP & Investment Calculator',
+                'h1' => 'Investment & Step-Up SIP Calculator',
+                'uk_h1' => 'Step-Up Investment & Regular Savings Calculator',
+                'meta_title' => 'Step-Up SIP Calculator — Annual Increase Investment Planner | CalcHub',
+                'uk_meta_title' => 'Step-Up Investment Calculator — Annual Contribution Growth (£) | CalcHub',
+                'meta_description' => 'Calculate future wealth from monthly investments with an annual percentage step-up. Compare Invested Amount, Estimated Returns, and Total Value instantly.',
+                'uk_meta_description' => 'Model monthly investments that increase every year with inflation or pay rises. See total contributed, estimated growth, and ending value in GBP (£).',
+                'short_description' => 'Project long-term wealth when you increase your monthly investment automatically every year.',
+                'uk_short_description' => 'Calculate returns when you boost your monthly ISA or fund contributions each year.',
+                'category' => 'finance',
+                'category_label' => 'Finance & Mortgage',
+                'badge' => null,
+                'icon' => 'bar-chart-3',
+                'keywords' => ['SIP', 'step-up', 'monthly investment', 'index fund', 'mutual fund', 'top-up', 'wealth'],
+                'related' => ['compound-interest-calculator', 'mortgage-calculator', 'hourly-to-salary-calculator', 'percentage-calculator'],
+                'content' => [
+                    'intro' => 'As your career progresses and your salary grows, keeping your monthly investment amount flat leaves significant compounding potential on the table. A Step-Up SIP (Systematic Investment Plan)—also known as escalating monthly contributions in the US and UK—automatically increases your monthly contribution by a fixed percentage each year, aligning your wealth-building pace with your income growth.',
+                    'how_to_use' => [
+                        'Set your starting Monthly Investment amount (for example, $500 or £400 per month).',
+                        'Choose your Annual Step-Up (%)—most investors align this with typical annual pay raises of 5% to 10%.',
+                        'Enter your Expected Annual Return (%) based on your asset allocation (e.g., 7%–10% for broad equity index funds).',
+                        'Select your Time Period in years to inspect your Total Invested Amount, Estimated Returns, and Final Corpus.',
+                        'Compare the step-up result against a flat monthly investment to quantify the extra wealth generated by annual increases.',
+                    ],
+                    'formula_title' => 'Step-Up Monthly Investment Method',
+                    'formula' => 'FV = Σ [ PMT_y × (1 + r_m)^(N − k) ]  where PMT_y = PMT_1 × (1 + s)^(y − 1)',
+                    'formula_notes' => 'Each month k in year y invests a stepped-up amount PMT_y that grows by step-up rate s every 12 months. Each monthly installment compounds at the monthly rate r_m = annual_return / 12 / 100 for the remaining months until the end of the total period N (years × 12).',
+                    'example_title' => 'Worked Example: Increasing Monthly Contributions by 10% Yearly',
+                    'example' => 'Suppose you invest $500 per month starting today at an expected annual return of 8% over 15 years. With no annual increase, you invest $90,000 and end with roughly $173,019. If you add a 10% annual step-up (investing $500/mo in Year 1, $550/mo in Year 2, $605/mo in Year 3, and so on), your total invested amount rises to $190,635, and your final portfolio jumps to approximately $306,422—generating an additional $133,403 in future value simply by channeling a slice of annual raises into investments.',
+                    'faqs' => [
+                        [
+                            'question' => 'Why should I step up my monthly investments every year?',
+                            'answer' => 'Annual step-ups protect your savings rate against inflation and harness salary growth automatically. Small yearly increases of 5% to 10% feel painless in your budget yet substantially enlarge your retirement or ISA nest egg.',
+                        ],
+                        [
+                            'question' => 'Is a step-up calculator only for Indian mutual funds?',
+                            'answer' => 'No. While the term "SIP" is widely used in India, the exact same strategy applies to US 401(k) auto-escalation features, automated brokerage recurring buys, and UK monthly Stocks & Shares ISA direct debits.',
+                        ],
+                        [
+                            'question' => 'What happens if I set the step-up rate to 0%?',
+                            'answer' => 'Setting the annual step-up to 0% turns this into a standard constant monthly investment calculator, making it easy to compare flat vs escalating savings plans side by side.',
+                        ],
+                    ],
+                ],
+            ],
+
+            // 5. Stripe Fee Calculator
+            [
+                'slug' => 'stripe-fee-calculator',
+                'component' => 'StripeFeeCalculator',
+                'name' => 'Stripe Fee Calculator',
+                'h1' => 'Stripe Fee Calculator (US, UK, AU, EU & India)',
+                'uk_h1' => 'Stripe UK Fee Calculator — Exact Payout & Reverse Charge (£)',
+                'meta_title' => 'Stripe Fee Calculator (2026) — US, UK, AU, EU & Reverse Invoice | CalcHub',
+                'uk_meta_title' => 'Stripe UK Fee Calculator — 1.5% + 20p & Reverse Invoice | CalcHub',
+                'meta_description' => 'Calculate exact Stripe card processing fees for US, UK, Australia, EU, and India. Includes custom rate inputs and reverse calculation to receive an exact net payout.',
+                'uk_meta_description' => 'Calculate Stripe UK processing fees (1.5% + 20p UK cards, 2.5% + 20p EEA, 3.25% + 20p international) and find out exactly how much to invoice.',
+                'short_description' => 'Calculate Stripe processing fees by country and reverse-calculate invoices for an exact net payout.',
+                'uk_short_description' => 'Calculate Stripe UK fees and reverse-calculate how much to bill clients to receive the exact £ amount.',
+                'category' => 'freelance',
+                'category_label' => 'Freelance & Tax',
+                'badge' => 'Popular',
+                'icon' => 'zap',
+                'keywords' => ['stripe', 'stripe fee', 'freelance', 'invoice', 'processing fee', 'payout', 'reverse fee'],
+                'related' => ['vat-gst-calculator', 'razorpay-fee-calculator', 'hourly-to-salary-calculator', 'percentage-calculator'],
+                'content' => [
+                    'intro' => 'Whether you run a SaaS product, sell digital goods, or send freelance invoices, Stripe card processing fees quietly eat into your margins on every transaction. Our Stripe Fee Calculator supports standard domestic presets for the United States, United Kingdom, Australia, European Union, and India/International—plus custom percentage and fixed fee inputs—so you always know your exact net payout or the exact amount to bill a client.',
+                    'how_to_use' => [
+                        'Select your Stripe account country/region (US, UK, Australia, EU, or India/International) to prefill standard card processing rates.',
+                        'Choose between Standard mode (enter the Invoice Amount to see fees deducted and Net Payout) or Reverse mode (enter your Desired Payout to calculate how much to charge).',
+                        'Optionally enable Custom Fee Rates if you have negotiated volume pricing, international card surcharges, or currency conversion fees.',
+                        'Copy the exact breakdown directly into your client quote, invoice, or pricing spreadsheet with one click.',
+                    ],
+                    'formula_title' => 'Standard & Reverse Stripe Fee Formulas',
+                    'formula' => 'Fee = (Amount × p) + F    |    Charge = (Target + F) / (1 − p)',
+                    'formula_notes' => 'Where p is the percentage fee as a decimal (for example, 0.029 for 2.9%), F is the fixed transaction fee (e.g., $0.30 in the US or £0.20 in the UK), Amount is the invoice total, and Target is the exact net amount you want deposited into your bank account.',
+                    'example_title' => 'Worked Example: Billing a $1,000 US Client Invoice',
+                    'example' => 'For a standard domestic US card transaction (2.9% + $0.30), charging a client $1,000 results in a Stripe fee of ($1,000 × 0.029) + $0.30 = $29.30, leaving you with a net payout of $970.70. If you instead want to receive exactly $1,000 net, use the reverse formula: ($1,000 + $0.30) / (1 − 0.029) = $1,030.18. Charging $1,030.18 incurs a fee of $30.18, depositing exactly $1,000.00 into your account. In the UK at 1.5% + £0.20, a £1,000 invoice costs £15.20 in fees.',
+                    'faqs' => [
+                        [
+                            'question' => 'Why is the reverse fee slightly higher than simply adding 2.9%?',
+                            'answer' => 'Because Stripe charges its percentage fee on the entire gross amount paid by the customer—including the fee portion itself. Dividing by (1 − p) solves that circular math accurately so you receive the exact target payout.',
+                        ],
+                        [
+                            'question' => 'Do Stripe fees vary for international cards or currency conversion?',
+                            'answer' => 'Yes. Stripe typically adds an extra percentage surcharge (commonly +1.5% for international cards and +1%–2% if currency conversion is required). You can add those directly using the custom percentage field.',
+                        ],
+                        [
+                            'question' => 'Does Stripe refund processing fees when you issue a refund?',
+                            'answer' => 'In most regions, including the US and UK, Stripe does not return the original processing fee when you refund a customer payment. Keeping track of fees helps you price refunds accurately.',
+                        ],
+                        [
+                            'question' => 'Is it legal to pass Stripe processing fees on to clients?',
+                            'answer' => 'Rules vary by jurisdiction (for example, credit card surcharging is banned or restricted in certain US states, the UK consumer market, and parts of the EU). For B2B freelance work, many professionals simply build the estimated fee into their quoted invoice rate.',
+                        ],
+                    ],
+                ],
+            ],
+
+            // 6. VAT / GST Calculator
+            [
+                'slug' => 'vat-gst-calculator',
+                'component' => 'VatGstCalculator',
+                'name' => 'VAT & GST Calculator',
+                'h1' => 'VAT & GST Calculator (UK, AU, India & Custom)',
+                'uk_h1' => 'UK VAT Calculator — Add or Remove 20% / 5% VAT (£)',
+                'meta_title' => 'VAT & GST Calculator — Add or Remove UK VAT, AU & India GST | CalcHub',
+                'uk_meta_title' => 'UK VAT Calculator (20% & 5%) — Add or Remove VAT Online | CalcHub',
+                'meta_description' => 'Fast VAT & GST calculator with presets for UK VAT (20%/5%), Australia GST (10%), India GST (5%/12%/18%/28%), and custom rates. Add or remove tax instantly.',
+                'uk_meta_description' => 'Free UK VAT calculator. Instantly add 20% standard VAT or 5% reduced rate to net prices, or extract VAT from gross totals in GBP (£).',
+                'short_description' => 'Add or remove VAT and GST using UK (20%/5%), Australia (10%), India, or custom tax rates.',
+                'uk_short_description' => 'Quickly add 20% or 5% UK VAT to net prices, or calculate net price excluding VAT from gross totals.',
+                'category' => 'freelance',
+                'category_label' => 'Freelance & Tax',
+                'badge' => 'UK Essential',
+                'icon' => 'percent',
+                'keywords' => ['VAT', 'GST', 'UK VAT', '20%', 'tax calculator', 'exclude VAT', 'add VAT', 'sales tax'],
+                'related' => ['stripe-fee-calculator', 'percentage-calculator', 'razorpay-fee-calculator', 'hourly-to-salary-calculator'],
+                'content' => [
+                    'intro' => 'Adding or stripping out Value Added Tax (VAT) or Goods and Services Tax (GST) is one of the most frequent daily tasks for business owners, accountants, bookkeepers, and freelancers. Our VAT & GST Calculator provides one-click presets for UK VAT (20% standard and 5% reduced), Australia GST (10%), India GST slabs (5%, 12%, 18%, 28%), plus a custom rate input for EU VAT or local sales tax.',
+                    'how_to_use' => [
+                        'Choose Add Tax (Net → Gross) if you have a price excluding tax and need the final invoice total, or Remove Tax (Gross → Net) if you want to extract the tax from a tax-inclusive receipt.',
+                        'Click a quick preset button for UK VAT, Australia GST, or India GST, or type any custom percentage rate.',
+                        'Enter your Net or Gross amount—the Net Price, Tax Amount, and Gross Total update instantaneously.',
+                        'Click Copy Result to paste the exact figures directly into your accounting software or invoice.',
+                    ],
+                    'formula_title' => 'Adding & Removing VAT / GST Formulas',
+                    'formula' => 'Gross = Net × (1 + r)    |    Net = Gross / (1 + r)',
+                    'formula_notes' => 'Where r is the tax rate as a decimal (for instance, 0.20 for 20% UK VAT). When removing 20% VAT from a gross price, do not subtract 20% of the gross price—instead divide by 1.20 (which equals 1/6th of the gross amount as tax).',
+                    'example_title' => 'Worked Example: UK 20% Standard VAT Calculation',
+                    'example' => 'Suppose you are a UK contractor invoicing a client £1,200 excluding VAT (net) at the 20% standard rate. Multiply £1,200 × 0.20 = £240 VAT, giving a gross invoice total of £1,440. Conversely, if a receipt shows a gross total of £1,200 including 20% VAT, the net amount before tax is £1,200 / 1.20 = £1,000, and the VAT portion is £200. For a 10% Australia GST inclusive price of A$110, dividing by 1.10 yields A$100 net and A$10 GST.',
+                    'faqs' => [
+                        [
+                            'question' => 'Why can’t I just subtract 20% from a VAT-inclusive price?',
+                            'answer' => 'Because the 20% VAT was originally calculated on the smaller net price, not the gross total. For example, subtracting 20% from £120 gives £96—which is wrong. Dividing £120 by 1.20 gives the true net price of £100.',
+                        ],
+                        [
+                            'question' => 'What are the current UK VAT rates?',
+                            'answer' => 'The UK has three primary VAT rates: Standard rate (20%) for most goods and services, Reduced rate (5%) for items like home energy and child car seats, and Zero rate (0%) for most food, books, and children’s clothing.',
+                        ],
+                        [
+                            'question' => 'Can I use this calculator for US state sales tax?',
+                            'answer' => 'Yes. Select the Custom rate option, enter your combined state and local sales tax rate (for example, 8.25%), and switch your currency to USD ($).',
+                        ],
+                    ],
+                ],
+            ],
+
+            // 7. Razorpay Fee Calculator
+            [
+                'slug' => 'razorpay-fee-calculator',
+                'component' => 'RazorpayFeeCalculator',
+                'name' => 'Razorpay Fee Calculator',
+                'h1' => 'Razorpay Fee & Settlement Calculator',
+                'uk_h1' => 'Razorpay Payment Gateway Fee Calculator',
+                'meta_title' => 'Razorpay Fee Calculator — Domestic, International & GST Breakdown | CalcHub',
+                'uk_meta_title' => 'Razorpay Fee Calculator — Merchant vs Customer Pays | CalcHub',
+                'meta_description' => 'Calculate exact Razorpay transaction fees, 18% GST on fees, and bank settlement amount. Supports standard & international cards and "Who bears the fee" toggle.',
+                'uk_meta_description' => 'Free Razorpay fee calculator with domestic & international card options, GST on gateway fees, and exact settlement breakdowns.',
+                'short_description' => 'Calculate Razorpay gateway fees, GST on fees, and net settlement with customer-pays toggle.',
+                'uk_short_description' => 'Estimate Razorpay domestic or international processing fees and net settlement payouts.',
+                'category' => 'freelance',
+                'category_label' => 'Freelance & Tax',
+                'badge' => null,
+                'icon' => 'wallet',
+                'keywords' => ['razorpay', 'payment gateway', 'settlement', 'TDR', 'GST on fee', 'INR', 'merchant'],
+                'related' => ['stripe-fee-calculator', 'vat-gst-calculator', 'percentage-calculator', 'hourly-to-salary-calculator'],
+                'content' => [
+                    'intro' => 'If you sell online products, courses, or services in India—or collect cross-border international card payments using Razorpay—knowing the exact settlement amount after gateway charges and GST on fees helps keep your pricing profitable. This calculator lets you toggle between standard domestic rates (2%), international cards (3%), or custom rates, and switch who absorbs the fee.',
+                    'how_to_use' => [
+                        'Enter your Order / Base Amount (the default currency works great in INR ₹ or any supported currency).',
+                        'Select your Payment Method preset: Standard Domestic (2%), International / Amex (3%), or Custom Rate.',
+                        'Keep the 18% GST on Gateway Fee toggle enabled (standard in India) or adjust it to 0% if applicable.',
+                        'Switch "Who bears the fee?" between Merchant Absorbs (deducted from settlement) and Customer Pays (grossed up so you receive the full base amount).',
+                    ],
+                    'formula_title' => 'Razorpay Fee & GST on Fee Formula',
+                    'formula' => 'Effective Rate e = r × (1 + g)    |    Customer Pays Gross = Base / (1 − e)',
+                    'formula_notes' => 'Where r is the gateway fee rate (e.g., 2% = 0.02), and g is the GST rate applied strictly to the gateway fee (18% = 0.18). Thus the effective fee rate on a 2% domestic transaction is 2% × 1.18 = 2.36%.',
+                    'example_title' => 'Worked Example: ₹10,000 Domestic Transaction',
+                    'example' => 'On a ₹10,000 order using standard domestic payment (2% fee + 18% GST on the fee), the gateway fee is ₹200 and GST on that fee is ₹36, totaling ₹236 in charges. If the merchant absorbs the fee, the net bank settlement is ₹9,764. If the customer bears the fee, dividing ₹10,000 by (1 − 0.0236) yields a total charge of ₹10,241.70 so that ₹10,000.00 settles cleanly to the merchant.',
+                    'faqs' => [
+                        [
+                            'question' => 'Is GST charged on the full order amount or just the Razorpay fee?',
+                            'answer' => 'Razorpay charges 18% GST only on the payment gateway processing fee itself—not on your entire product or service price. You remain responsible for any GST due on your underlying sale.',
+                        ],
+                        [
+                            'question' => 'What is the effective Razorpay fee for international cards?',
+                            'answer' => 'At the standard 3% international card rate plus 18% GST on the fee, the effective deduction is 3% × 1.18 = 3.54% of the transaction value.',
+                        ],
+                        [
+                            'question' => 'Can I customize the rate for negotiated enterprise plans?',
+                            'answer' => 'Yes. Select the Custom Rate option to enter any percentage fee and fixed fee negotiated with your payment provider.',
+                        ],
+                    ],
+                ],
+            ],
+
+            // 8. Hourly to Salary Calculator
+            [
+                'slug' => 'hourly-to-salary-calculator',
+                'component' => 'HourlyToSalaryCalculator',
+                'name' => 'Hourly to Salary Calculator',
+                'h1' => 'Hourly to Salary Converter (US & UK)',
+                'uk_h1' => 'UK Hourly Rate to Annual Salary Calculator (£)',
+                'meta_title' => 'Hourly to Salary Calculator (USD & GBP) — Annual, Monthly & Bi-Weekly | CalcHub',
+                'uk_meta_title' => 'UK Hourly to Annual Salary Calculator — Convert £/hr to Gross Pay | CalcHub',
+                'meta_description' => 'Convert hourly wages to annual, monthly, bi-weekly, weekly, and daily gross pay. Customize hours per week and weeks per year with USD ($) & GBP (£) toggle.',
+                'uk_meta_description' => 'Free UK hourly rate to annual salary converter in GBP (£). Adjust hours per week and working weeks to view gross annual, monthly, and weekly pay.',
+                'short_description' => 'Convert hourly rates into daily, weekly, bi-weekly, monthly, and annual gross salary.',
+                'uk_short_description' => 'Convert an hourly wage in GBP (£) to annual, monthly, weekly, and daily gross salary.',
+                'category' => 'salary',
+                'category_label' => 'Salary & Work',
+                'badge' => 'Popular',
+                'icon' => 'clock',
+                'keywords' => ['hourly to salary', 'annual salary', 'wage converter', 'bi-weekly', 'gross pay', 'freelance rate', 'UK salary'],
+                'related' => ['percentage-calculator', 'mortgage-calculator', 'stripe-fee-calculator', 'compound-interest-calculator'],
+                'content' => [
+                    'intro' => 'Comparing a salaried job offer against an hourly contract or freelance rate can be tricky—especially when working hours or paid holiday weeks differ. Our Hourly to Salary Converter translates any hourly wage into exact daily, weekly, bi-weekly, semi-monthly, monthly, and annual gross pay figures so you can evaluate US and UK job offers apples-to-apples.',
+                    'how_to_use' => [
+                        'Enter your Hourly Rate (toggle USD $, GBP £, AUD A$, EUR €, or INR ₹ anytime).',
+                        'Adjust Hours per Week—full-time is typically 40 hours in the US and 37.5 to 40 hours in the UK.',
+                        'Set Paid Weeks per Year (52 weeks if paid vacation is included; reduce to 48–50 weeks for unpaid contractor time off).',
+                        'Switch direction to Salary → Hourly if you already know your annual salary and want to find your true hourly rate.',
+                    ],
+                    'formula_title' => 'Hourly to Annual Gross Pay Formula',
+                    'formula' => 'Annual Salary = Hourly Rate × Hours per Week × Weeks per Year',
+                    'formula_notes' => 'Monthly gross pay is calculated as Annual Salary / 12, bi-weekly (fortnightly) as Annual Salary / 26, weekly as Annual Salary / 52 (or Hourly × Hours/Week when working 52 weeks), and daily assuming a standard 5-day workweek.',
+                    'example_title' => 'Worked Example: £50,000 UK Annual Salary vs. $35/hr US Wage',
+                    'example' => 'In the UK, a £50,000 gross annual salary across a standard 37.5-hour week (52 weeks, 1,950 hours/year) equals approximately £25.64 per hour, £961.54 per week, and £4,166.67 per month before Income Tax and National Insurance. In the US, earning $35.00 per hour for 40 hours per week across 52 weeks equals $72,800 per year gross—or $6,066.67 per month and $2,800.00 bi-weekly.',
+                    'faqs' => [
+                        [
+                            'question' => 'How many working hours are in a standard full-time year?',
+                            'answer' => 'In the United States, a standard 40-hour week for 52 weeks totals 2,080 hours per year. In the United Kingdom, many full-time contracts are 37.5 hours per week, which equals 1,950 hours per year.',
+                        ],
+                        [
+                            'question' => 'Does this calculator show gross pay or take-home pay after tax?',
+                            'answer' => 'It calculates gross (pre-tax) compensation. Actual net take-home pay depends on your federal/state tax brackets and FICA in the US, or Income Tax, National Insurance, and pension contributions shown on your UK payslip.',
+                        ],
+                        [
+                            'question' => 'How should freelancers account for unpaid time off?',
+                            'answer' => 'Independent contractors do not receive paid sick days or holidays. Reduce the "Weeks per Year" slider to 48 or 46 weeks to see what your real annual gross income looks like after accounting for vacation and holidays.',
+                        ],
+                    ],
+                ],
+            ],
+
+            // 9. Percentage Calculator
+            [
+                'slug' => 'percentage-calculator',
+                'component' => 'PercentageCalculator',
+                'name' => 'Percentage Calculator',
+                'h1' => 'All-in-One Percentage Calculator',
+                'uk_h1' => 'Percentage Calculator — % Of, % Change & Difference',
+                'meta_title' => 'Percentage Calculator — X% of Y, % Increase & Decrease | CalcHub',
+                'uk_meta_title' => 'Free Percentage Calculator — Calculate % Change, Increase & Of | CalcHub',
+                'meta_description' => 'Fast all-in-one percentage calculator: find X% of Y, what percentage X is of Y, and percentage increase or decrease between two numbers.',
+                'uk_meta_description' => 'Calculate percentages instantly: find X% of a number, what percent X is of Y, and percentage increase or decrease with step-by-step formulas.',
+                'short_description' => 'Solve all three everyday percentage calculations in one clean, instant interface.',
+                'uk_short_description' => 'Find X% of Y, what percentage X is of Y, and % increase or decrease instantly.',
+                'category' => 'salary',
+                'category_label' => 'Salary & Work',
+                'badge' => null,
+                'icon' => 'percent',
+                'keywords' => ['percentage', 'percent increase', 'percent decrease', 'discount', 'tip', 'markup', 'ratio'],
+                'related' => ['vat-gst-calculator', 'hourly-to-salary-calculator', 'compound-interest-calculator', 'mortgage-calculator'],
+                'content' => [
+                    'intro' => 'Percentages show up everywhere—checking a 20% retail discount, calculating a salary raise, measuring investment returns, or computing tax and tip totals. Rather than forcing you to flip between tabs, our All-in-One Percentage Calculator displays the three most useful percentage formulas simultaneously with live results as you type.',
+                    'how_to_use' => [
+                        'Use "What is X% of Y?" to calculate discounts, sales tips, commissions, or deposits.',
+                        'Use "X is what % of Y?" to find test scores, budget shares, or savings rates relative to total income.',
+                        'Use "% Increase / Decrease" to measure price changes, year-over-year revenue growth, or salary raises from an old value to a new value.',
+                        'Click Copy on any individual card to grab the clean formatted result immediately.',
+                    ],
+                    'formula_title' => 'Core Percentage Formulas',
+                    'formula' => 'Part = (X / 100) × Y   |   Pct = (X / Y) × 100   |   Change = ((New − Old) / |Old|) × 100',
+                    'formula_notes' => 'Dividing by zero is safely handled so you never see NaN or Infinity errors. Negative numbers are also supported cleanly for profit-and-loss comparisons.',
+                    'example_title' => 'Worked Examples: Everyday US & UK Scenarios',
+                    'example' => '1) Tip or Discount: What is 15% of $240? (15 / 100) × 240 = $36.00. 2) Savings Rate: Saving £750 per month from a £3,000 net monthly paycheque/payslip equals (750 / 3,000) × 100 = 25%. 3) Salary Raise: Moving from a $60,000 salary to $67,500 represents a percentage increase of ((67,500 − 60,000) / 60,000) × 100 = +12.5%.',
+                    'faqs' => [
+                        [
+                            'question' => 'What is the difference between percentage change and percentage points?',
+                            'answer' => 'Moving an interest rate from 4% to 5% is an increase of 1 percentage point, but a 25% relative percentage increase (because 1 is 25% of 4).',
+                        ],
+                        [
+                            'question' => 'How do I calculate a percentage decrease after a discount?',
+                            'answer' => 'Enter the original price in the "From" field and the discounted sale price in the "To" field inside the Percentage Change calculator to see the exact percent saved.',
+                        ],
+                        [
+                            'question' => 'Why is a 50% drop followed by a 50% gain not back to the start?',
+                            'answer' => 'Because the second percentage applies to the smaller base value. A $100 investment losing 50% falls to $50; gaining 50% of $50 only brings it back to $75.',
+                        ],
+                    ],
+                ],
+            ],
+
+            // 10. Cricket Net Run Rate Calculator
+            [
+                'slug' => 'net-run-rate-calculator',
+                'component' => 'NetRunRateCalculator',
+                'name' => 'Net Run Rate (NRR) Calculator',
+                'h1' => 'Cricket Net Run Rate (NRR) Calculator',
+                'uk_h1' => 'Cricket Net Run Rate (NRR) Calculator',
+                'meta_title' => 'Cricket Net Run Rate (NRR) Calculator — Accurate Overs & All-Out Rule | CalcHub',
+                'uk_meta_title' => 'Cricket Net Run Rate (NRR) Calculator — ICC Overs Formula | CalcHub',
+                'meta_description' => 'Calculate cricket Net Run Rate accurately with ball-by-ball over decimals (e.g., 19.4 overs = 19 + 4/6) and official ICC all-out innings rules.',
+                'uk_meta_description' => 'Free cricket NRR calculator supporting T20, ODI, and tournament tables. Correctly converts cricket over notation (.1–.5) and handles all-out innings.',
+                'short_description' => 'Compute cricket NRR accurately with over decimals (19.4 = 19 + 4/6) and all-out rules.',
+                'uk_short_description' => 'Calculate cricket Net Run Rate with true ball-by-ball overs conversion and ICC all-out rules.',
+                'category' => 'everyday',
+                'category_label' => 'Everyday & Sports',
+                'badge' => null,
+                'icon' => 'trophy',
+                'keywords' => ['net run rate', 'NRR', 'cricket', 'T20', 'ODI', 'IPL', 'World Cup', 'overs'],
+                'related' => ['percentage-calculator', 'age-calculator', 'hourly-to-salary-calculator', 'compound-interest-calculator'],
+                'content' => [
+                    'intro' => 'In T20 leagues, ODI bilaterals, and ICC World Cup tournaments, Net Run Rate (NRR) is the primary tie-breaker when teams finish level on points. Standard spreadsheets often calculate NRR incorrectly because they treat 19.4 overs as 19.40 instead of 19 and 4/6 overs. Our calculator implements exact cricket ball-by-ball math plus the official ICC all-out innings adjustment.',
+                    'how_to_use' => [
+                        'Enter the Total Runs Scored and Overs Faced by your team (use standard notation like 19.4 for 19 overs and 4 balls).',
+                        'Enter the Total Runs Conceded and Overs Bowled against your team.',
+                        'Toggle "Team was bowled all out" if an innings ended early with all 10 wickets lost—and enter the Match Overs Limit (e.g., 20 for T20 or 50 for ODI).',
+                        'View your exact Batting Run Rate, Bowling Run Rate, and Net Run Rate formatted to 3 decimal places.',
+                    ],
+                    'formula_title' => 'Official ICC Net Run Rate Formula',
+                    'formula' => 'NRR = (Total Runs Scored / Overs Faced) − (Total Runs Conceded / Overs Bowled)',
+                    'formula_notes' => 'Cricket overs are base-6 for balls: each ".1" represents 1/6th of an over (19.4 overs = 19 + 4/6 = 19.6667 overs). Per ICC rules, if a team is bowled out before completing its full quota of overs, the full allocated overs (e.g., 20.0 or 50.0) are used in the denominator instead of the actual overs faced.',
+                    'example_title' => 'Worked Example: T20 Match with 19.4 Overs Chase',
+                    'example' => 'Suppose Team A scores 178 runs in 20.0 overs, and Team B chases down 179 in 19.4 overs (19 + 4/6 = 19.6667 overs). Team B’s batting run rate is 179 / 19.6667 = 9.102, while its bowling run rate is 178 / 20.0 = 8.900. Subtracting the two gives Team B an NRR of +0.202 (and Team A an NRR of −0.202). If Team A had instead been bowled out for 150 in 17.2 overs, Team A’s batting rate would still be divided by the full 20.0 overs (7.500), not 17.333.',
+                    'faqs' => [
+                        [
+                            'question' => 'Why does 19.4 overs not equal 19.4 mathematically?',
+                            'answer' => 'Because each cricket over has 6 legal deliveries, not 10. Therefore, .4 means 4 balls out of 6 (0.6667 of an over), making 19.4 overs equal to 19.6667 in decimal math.',
+                        ],
+                        [
+                            'question' => 'What happens to NRR when a team is bowled all out?',
+                            'answer' => 'Under official ICC playing conditions, if a team loses all 10 wickets before its maximum overs are completed, its run rate is calculated using the full quota of overs allocated for the match (e.g., 20 overs in T20, 50 in ODI).',
+                        ],
+                        [
+                            'question' => 'Can I enter tournament totals across multiple matches?',
+                            'answer' => 'Yes! Simply add total runs scored across all matches, total overs faced (correctly summing balls into overs), total runs conceded, and total overs bowled to get the cumulative tournament NRR.',
+                        ],
+                    ],
+                ],
+            ],
+
+            // 11. Exact Age Calculator
+            [
+                'slug' => 'age-calculator',
+                'component' => 'AgeCalculator',
+                'name' => 'Age Calculator',
+                'h1' => 'Exact Age Calculator',
+                'uk_h1' => 'Exact Age Calculator (Years, Months & Days)',
+                'meta_title' => 'Exact Age Calculator — Years, Months, Days & Birthday Countdown | CalcHub',
+                'uk_meta_title' => 'Age Calculator — Calculate Exact Age & Next Birthday Countdown | CalcHub',
+                'meta_description' => 'Find your exact age in years, months, days, hours, and total days lived. Respects US (MM/DD/YYYY) and UK (DD/MM/YYYY) date formats plus birthday countdown.',
+                'uk_meta_description' => 'Calculate your exact age from date of birth in years, months, and days with UK DD/MM/YYYY formatting, total days lived, and next birthday countdown.',
+                'short_description' => 'Calculate exact age in years, months, and days with total days lived and birthday countdown.',
+                'uk_short_description' => 'Find your exact age in years, months, and days with UK date format and next birthday countdown.',
+                'category' => 'everyday',
+                'category_label' => 'Everyday & Sports',
+                'badge' => null,
+                'icon' => 'calendar',
+                'keywords' => ['age calculator', 'birthday', 'date of birth', 'days lived', 'exact age', 'countdown'],
+                'related' => ['net-run-rate-calculator', 'percentage-calculator', 'hourly-to-salary-calculator', 'compound-interest-calculator'],
+                'content' => [
+                    'intro' => 'Whether you are checking an eligibility cutoff date for a passport, school enrollment, pension/retirement milestone, or simply counting down to your next birthday, our Exact Age Calculator computes your precise age in years, months, and days—respecting leap years, varying month lengths, and both US (MM/DD/YYYY) and UK (DD/MM/YYYY) display formats.',
+                    'how_to_use' => [
+                        'Select your Date of Birth using the date picker.',
+                        'The "Calculate Age On" target date defaults to today, but you can pick any past or future date to check age at a specific milestone.',
+                        'Review your exact chronological age broken down into Years, Months, and Days, plus total months, weeks, days, and hours lived.',
+                        'Switch Region (US / UK / Global) in the header or footer to display formatted dates in MM/DD/YYYY or DD/MM/YYYY.',
+                    ],
+                    'formula_title' => 'Calendar-Aware Age Calculation Logic',
+                    'formula' => 'Age = (Y2 − Y1) years, (M2 − M1) months, (D2 − D1) days  (with month-length borrowing)',
+                    'formula_notes' => 'If the target day D2 is less than the birth day D1, the calculator borrows the exact number of days from the preceding calendar month (28, 29 in leap years, 30, or 31). If M2 is less than M1 after borrowing, 1 year is converted to 12 months.',
+                    'example_title' => 'Worked Example: Calculating Age on a Milestone Date',
+                    'example' => 'Suppose a person was born on March 15, 1990 (03/15/1990 in the US or 15/03/1990 in the UK) and wants to know their exact age on December 21, 2026. Subtracting the dates accurately yields 36 years, 9 months, and 6 days—which equals roughly 13,430 total days lived (accounting for 9 leap years between 1992 and 2024). Their next birthday falls on March 15, 2027, giving them an exact countdown in days.',
+                    'faqs' => [
+                        [
+                            'question' => 'Does this age calculator account for leap years accurately?',
+                            'answer' => 'Yes. Total days lived and month borrowing use JavaScript’s calendar-aware Gregorian date arithmetic, properly handling February 29 during leap years.',
+                        ],
+                        [
+                            'question' => 'How does it handle US vs UK date formats?',
+                            'answer' => 'Use the Region Selector (US / UK / Global) in the top bar or footer to toggle display dates between MM/DD/YYYY (US) and DD/MM/YYYY (UK).',
+                        ],
+                        [
+                            'question' => 'Can I calculate how old I will be on a future retirement date?',
+                            'answer' => 'Yes. Change the "Calculate Age On" date to any future year to verify your exact age on that milestone date.',
+                        ],
+                    ],
+                ],
+            ],
+        ];
+    }
+}

@@ -1,0 +1,168 @@
+<script setup>
+import { ref } from 'vue';
+import { Link } from '@inertiajs/vue3';
+import { ChevronDown, ArrowRight, BookOpen, Calculator, HelpCircle, Lightbulb } from 'lucide-vue-next';
+import AdSlot from '@/Components/AdSlot.vue';
+
+const props = defineProps({
+    content: { type: Object, required: true },
+    related: { type: Array, default: () => [] },
+    routePrefix: { type: String, default: '' },
+});
+
+const openFaq = ref(0);
+const toggleFaq = (idx) => {
+    openFaq.value = openFaq.value === idx ? -1 : idx;
+};
+</script>
+
+<template>
+    <div class="mt-8 space-y-8">
+        <!-- In-content AdSense slot between Calculator and Editorial Guide -->
+        <AdSlot variant="in-content" label="Sponsored · In-Content Ad Slot" />
+
+        <!-- Structured SEO Guide -->
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-xs space-y-8">
+            <div class="prose prose-slate dark:prose-invert max-w-none">
+                <p class="text-base leading-relaxed text-slate-600 dark:text-slate-300">
+                    {{ content.intro }}
+                </p>
+            </div>
+
+            <!-- How to Use -->
+            <section class="space-y-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400">
+                        <BookOpen class="h-4 w-4" />
+                    </div>
+                    <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        How to Use This Calculator
+                    </h2>
+                </div>
+                <ol class="space-y-2.5 pl-1">
+                    <li
+                        v-for="(step, idx) in content.how_to_use"
+                        :key="idx"
+                        class="flex items-start gap-3 text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300"
+                    >
+                        <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300">
+                            {{ idx + 1 }}
+                        </span>
+                        <span>{{ step }}</span>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Formula Used -->
+            <section class="space-y-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
+                        <Calculator class="h-4 w-4" />
+                    </div>
+                    <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        Formula Used
+                    </h2>
+                </div>
+                <div class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-950/70 p-4 sm:p-5">
+                    <div class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2">
+                        {{ content.formula_title }}
+                    </div>
+                    <code class="block text-sm sm:text-base font-mono font-semibold text-brand-700 dark:text-brand-300 break-words">
+                        {{ content.formula }}
+                    </code>
+                    <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                        {{ content.formula_notes }}
+                    </p>
+                </div>
+            </section>
+
+            <!-- Worked Example -->
+            <section class="space-y-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400">
+                        <Lightbulb class="h-4 w-4" />
+                    </div>
+                    <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        Worked Example
+                    </h2>
+                </div>
+                <div class="rounded-xl border-l-4 border-brand-500 bg-brand-50/50 dark:bg-brand-950/30 p-4 sm:p-5">
+                    <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1.5">
+                        {{ content.example_title }}
+                    </h3>
+                    <p class="text-sm sm:text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
+                        {{ content.example }}
+                    </p>
+                </div>
+            </section>
+
+            <!-- Frequently Asked Questions -->
+            <section class="space-y-3 pt-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400">
+                        <HelpCircle class="h-4 w-4" />
+                    </div>
+                    <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        Frequently Asked Questions
+                    </h2>
+                </div>
+
+                <div class="divide-y divide-slate-200 dark:divide-slate-800 rounded-xl border border-slate-200 dark:border-slate-800">
+                    <div v-for="(faq, idx) in content.faqs" :key="idx">
+                        <button
+                            type="button"
+                            :aria-expanded="openFaq === idx"
+                            @click="toggleFaq(idx)"
+                            class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-sm sm:text-[15px] text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50 transition cursor-pointer"
+                        >
+                            <span>{{ faq.question }}</span>
+                            <ChevronDown
+                                :class="[
+                                    'h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200',
+                                    openFaq === idx ? 'rotate-180 text-brand-600' : '',
+                                ]"
+                            />
+                        </button>
+                        <div
+                            v-show="openFaq === idx"
+                            class="px-5 pb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300"
+                        >
+                            {{ faq.answer }}
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </article>
+
+        <!-- Related Calculators Internal Linking Grid -->
+        <section v-if="related && related.length" class="space-y-4">
+            <h2 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+                Related Calculators
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Link
+                    v-for="item in related"
+                    :key="item.slug"
+                    :href="`${routePrefix}/calculators/${item.slug}`"
+                    class="group flex flex-col justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-xs transition hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm"
+                >
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-wide text-brand-600 dark:text-brand-400">
+                            {{ item.category_label }}
+                        </span>
+                        <h3 class="mt-1 text-base font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
+                            {{ item.name }}
+                        </h3>
+                        <p class="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400 line-clamp-2">
+                            {{ item.short_description }}
+                        </p>
+                    </div>
+                    <div class="mt-3 flex items-center gap-1 text-xs font-semibold text-brand-600 dark:text-brand-400">
+                        <span>Open calculator</span>
+                        <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </div>
+                </Link>
+            </div>
+        </section>
+    </div>
+</template>
