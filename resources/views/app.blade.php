@@ -12,6 +12,9 @@
     <link rel="alternate icon" href="/favicon.ico">
     <link rel="apple-touch-icon" href="/favicon.svg">
     <meta name="theme-color" content="#1665e8">
+    <meta name="google-adsense-account" content="ca-pub-7211778841091994">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7211778841091994"
+        crossorigin="anonymous"></script>
     @if(!empty($seo['canonical']))
     <link rel="canonical" href="{{ $seo['canonical'] }}">
     @endif
