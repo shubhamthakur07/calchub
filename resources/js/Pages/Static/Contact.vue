@@ -10,16 +10,55 @@ const name = ref('');
 const email = ref('');
 const subject = ref('Calculator Suggestion');
 const message = ref('');
+const botcheck = ref(false);
+const sending = ref(false);
 const submitted = ref(false);
 const error = ref('');
 
-const handleSubmit = () => {
+const WEB3FORMS_KEY = '973d155a-d24a-405b-b860-734c97a2a82b';
+
+const handleSubmit = async () => {
     error.value = '';
     if (!name.value.trim() || !email.value.includes('@') || message.value.trim().length < 10) {
         error.value = 'Please fill in your name, a valid email address, and a message of at least 10 characters.';
         return;
     }
-    submitted.value = true;
+
+    if (botcheck.value) {
+        submitted.value = true;
+        return;
+    }
+
+    sending.value = true;
+    try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+            },
+            body: JSON.stringify({
+                access_key: WEB3FORMS_KEY,
+                from_name: 'SmartCalcTech Contact Form',
+                subject: `[SmartCalcTech] ${subject.value}`,
+                name: name.value.trim(),
+                email: email.value.trim(),
+                message: message.value.trim(),
+                botcheck: botcheck.value ? 'true' : '',
+            }),
+        });
+
+        const data = await response.json();
+        if (response.ok && data.success) {
+            submitted.value = true;
+        } else {
+            error.value = data.message || 'Unable to send your message right now. Please email us directly at contact@smartcalctech.com.';
+        }
+    } catch {
+        error.value = 'Network error while sending your message. Please try again or email contact@smartcalctech.com.';
+    } finally {
+        sending.value = false;
+    }
 };
 </script>
 
@@ -46,10 +85,9 @@ const handleSubmit = () => {
                     <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400">
                         <CheckCircle2 class="h-6 w-6" />
                     </div>
-                    <h2 class="text-xl font-bold text-slate-900 dark:text-white">Message Prepared!</h2>
+                    <h2 class="text-xl font-bold text-slate-900 dark:text-white">Message Sent!</h2>
                     <p class="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto">
-                        Thank you, {{ name }}. Your message is ready to send — for fastest response, please also email us directly at
-                        <a href="mailto:contact@smartcalctech.com" class="font-semibold text-brand-600 dark:text-brand-400 hover:underline">contact@smartcalctech.com</a>.
+                        Thank you, {{ name }}. Your message has been sent to our team and we will reply to <strong>{{ email }}</strong> shortly.
                     </p>
                     <button
                         type="button"
@@ -61,6 +99,7 @@ const handleSubmit = () => {
                 </div>
 
                 <form v-else @submit.prevent="handleSubmit" class="space-y-5">
+                    <input v-model="botcheck" type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
                     <div v-if="error" class="rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 px-4 py-3 text-sm text-rose-700 dark:text-rose-300">
                         {{ error }}
                     </div>
@@ -118,10 +157,11 @@ const handleSubmit = () => {
 
                     <button
                         type="submit"
-                        class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-brand-700 cursor-pointer"
+                        :disabled="sending"
+                        class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-brand-700 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                     >
                         <MessageSquare class="h-4 w-4" />
-                        <span>Send Message</span>
+                        <span>{{ sending ? 'Sending…' : 'Send Message' }}</span>
                     </button>
                 </form>
             </div>
