@@ -21,10 +21,10 @@ class CalcHubRoutesTest extends TestCase
         $uk->assertSee('hreflang="en-US"', false);
     }
 
-    public function test_all_eleven_calculators_render_in_us_and_uk_modes(): void
+    public function test_all_fifteen_calculators_render_in_us_and_uk_modes(): void
     {
         $calculators = CalculatorRegistry::all();
-        $this->assertCount(11, $calculators);
+        $this->assertCount(15, $calculators);
 
         foreach ($calculators as $calc) {
             $slug = $calc['slug'];
@@ -34,7 +34,7 @@ class CalcHubRoutesTest extends TestCase
             $usRes->assertSee('<html lang="en-US">', false);
             $usRes->assertSee('"@type":"FAQPage"', false);
             $usRes->assertSee('"@type":"WebApplication"', false);
-            $usRes->assertSee('rel="canonical"', false);
+            $usRes->assertSee('rel="canonical" href="https://smartcalctech.com/calculators/'.$slug.'"', false);
 
             $ukRes = $this->get("/uk/calculators/{$slug}");
             $ukRes->assertOk();
@@ -45,8 +45,10 @@ class CalcHubRoutesTest extends TestCase
 
     public function test_static_trust_pages_render(): void
     {
-        foreach (['/about', '/contact', '/privacy-policy', '/terms'] as $path) {
-            $this->get($path)->assertOk();
+        foreach (['/about', '/contact', '/privacy-policy', '/terms', '/disclaimer'] as $path) {
+            $res = $this->get($path);
+            $res->assertOk();
+            $res->assertSee('https://smartcalctech.com'.$path, false);
         }
     }
 
@@ -56,16 +58,20 @@ class CalcHubRoutesTest extends TestCase
         $sitemap->assertOk();
         $sitemap->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
         $sitemap->assertSee('<urlset', false);
-        $sitemap->assertSee('/calculators/mortgage-calculator', false);
-        $sitemap->assertSee('/calculators/stripe-fee-calculator', false);
-        $sitemap->assertSee('/privacy-policy', false);
+        $sitemap->assertSee('https://smartcalctech.com/calculators/mortgage-calculator', false);
+        $sitemap->assertSee('https://smartcalctech.com/calculators/auto-loan-calculator', false);
+        $sitemap->assertSee('https://smartcalctech.com/calculators/bmi-calorie-calculator', false);
+        $sitemap->assertSee('https://smartcalctech.com/calculators/tip-calculator', false);
+        $sitemap->assertSee('https://smartcalctech.com/calculators/discount-sales-tax-calculator', false);
+        $sitemap->assertSee('https://smartcalctech.com/disclaimer', false);
+        $sitemap->assertSee('https://smartcalctech.com/privacy-policy', false);
 
         $xml = simplexml_load_string($sitemap->getContent());
         $this->assertNotFalse($xml, 'sitemap.xml must be valid XML');
 
         $robots = $this->get('/robots.txt');
         $robots->assertOk();
-        $robots->assertSee('Sitemap:', false);
+        $robots->assertSee('Sitemap: https://smartcalctech.com/sitemap.xml', false);
     }
 
     public function test_unknown_calculator_returns_404(): void

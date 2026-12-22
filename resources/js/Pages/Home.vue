@@ -21,6 +21,10 @@ import {
     Landmark,
     Briefcase,
     Compass,
+    Car,
+    HeartPulse,
+    Utensils,
+    Tag,
 } from 'lucide-vue-next';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import { useLocale } from '@/composables/useLocale';
@@ -51,6 +55,10 @@ const iconMap = {
     receipt: Receipt,
     briefcase: Briefcase,
     compass: Compass,
+    car: Car,
+    'heart-pulse': HeartPulse,
+    utensils: Utensils,
+    tag: Tag,
 };
 
 const filteredCalculators = computed(() => {
@@ -66,7 +74,7 @@ const filteredCalculators = computed(() => {
 
 const calcsInCat = (catId) => filteredCalculators.value.filter((c) => c.category === catId);
 
-const quickTags = ['Mortgage', 'Stripe Fee', 'UK VAT', 'Hourly to Salary', 'Compound Interest', 'NRR'];
+const quickTags = ['Mortgage', 'Auto Loan', 'BMI', 'Tip', 'Discount', 'Stripe Fee', 'UK VAT', 'Salary'];
 </script>
 
 <template>
@@ -202,7 +210,7 @@ const quickTags = ['Mortgage', 'Stripe Fee', 'UK VAT', 'Hourly to Salary', 'Comp
         <section class="mt-16 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 sm:p-10 shadow-xs">
             <div class="max-w-2xl mb-8">
                 <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                    Why Use CalcHub’s Free Calculators?
+                    Why Use SmartCalcTech’s Free Calculators?
                 </h2>
                 <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
                     Designed for speed, clarity, and everyday accuracy across the United States, United Kingdom, and worldwide.

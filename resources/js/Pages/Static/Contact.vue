@@ -25,7 +25,7 @@ const handleSubmit = () => {
 
 <template>
     <Head>
-        <title>{{ seo?.title || 'Contact CalcHub' }}</title>
+        <title>{{ seo?.title || 'Contact SmartCalcTech' }}</title>
         <meta name="description" :content="seo?.description" />
     </Head>
 
@@ -48,7 +48,8 @@ const handleSubmit = () => {
                     </div>
                     <h2 class="text-xl font-bold text-slate-900 dark:text-white">Message Prepared!</h2>
                     <p class="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto">
-                        Thank you, {{ name }}. This demo instance uses a client-side contact form — in production, connect this form to your preferred email endpoint (e.g., Formspree, Mailgun, or Laravel Mail).
+                        Thank you, {{ name }}. Your message is ready to send — for fastest response, please also email us directly at
+                        <a href="mailto:contact@smartcalctech.com" class="font-semibold text-brand-600 dark:text-brand-400 hover:underline">contact@smartcalctech.com</a>.
                     </p>
                     <button
                         type="button"
@@ -127,7 +128,7 @@ const handleSubmit = () => {
 
             <div class="flex items-center gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 p-5 text-sm text-slate-600 dark:text-slate-300">
                 <Mail class="h-5 w-5 text-brand-600 dark:text-brand-400 shrink-0" />
-                <span>Direct editorial inquiries: <strong>hello@calchub.example</strong> (placeholder — update in production).</span>
+                <span>Direct editorial &amp; advertising inquiries: <a href="mailto:contact@smartcalctech.com" class="font-semibold text-brand-600 dark:text-brand-400 hover:underline">contact@smartcalctech.com</a></span>
             </div>
         </div>
     </AppLayout>

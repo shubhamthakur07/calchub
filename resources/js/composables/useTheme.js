@@ -14,7 +14,7 @@ export function useTheme() {
         if (typeof window !== 'undefined') {
             document.documentElement.classList.toggle('dark', dark);
             try {
-                localStorage.setItem('calchub-theme', dark ? 'dark' : 'light');
+                localStorage.setItem('smartcalctech-theme', dark ? 'dark' : 'light');
             } catch {
                 // ignore
             }

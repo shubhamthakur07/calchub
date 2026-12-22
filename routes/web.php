@@ -24,6 +24,7 @@ Route::get('/about', [PageController::class, 'staticPage'])->defaults('page', 'a
 Route::get('/contact', [PageController::class, 'staticPage'])->defaults('page', 'contact')->name('contact');
 Route::get('/privacy-policy', [PageController::class, 'staticPage'])->defaults('page', 'privacy-policy')->name('privacy');
 Route::get('/terms', [PageController::class, 'staticPage'])->defaults('page', 'terms')->name('terms');
+Route::get('/disclaimer', [PageController::class, 'staticPage'])->defaults('page', 'disclaimer')->name('disclaimer');
 
 // SEO Discovery Routes
 Route::get('/sitemap.xml', [PageController::class, 'sitemap'])->name('sitemap');

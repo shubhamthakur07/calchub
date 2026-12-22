@@ -3,6 +3,7 @@ import { ref, computed } from 'vue';
 export const CURRENCIES = {
     USD: { code: 'USD', symbol: '$', label: 'USD ($)', locale: 'en-US' },
     GBP: { code: 'GBP', symbol: '£', label: 'GBP (£)', locale: 'en-GB' },
+    CAD: { code: 'CAD', symbol: 'C$', label: 'CAD (C$)', locale: 'en-CA' },
     AUD: { code: 'AUD', symbol: 'A$', label: 'AUD (A$)', locale: 'en-AU' },
     EUR: { code: 'EUR', symbol: '€', label: 'EUR (€)', locale: 'de-DE' },
     INR: { code: 'INR', symbol: '₹', label: 'INR (₹)', locale: 'en-IN' },
@@ -21,8 +22,8 @@ let initialized = false;
 export function useLocale(initialRouteRegion = null) {
     if (!initialized && typeof window !== 'undefined') {
         try {
-            const savedRegion = localStorage.getItem('calchub-region');
-            const savedCurrency = localStorage.getItem('calchub-currency');
+            const savedRegion = localStorage.getItem('smartcalctech-region') || localStorage.getItem('calchub-region');
+            const savedCurrency = localStorage.getItem('smartcalctech-currency') || localStorage.getItem('calchub-currency');
 
             if (initialRouteRegion === 'UK') {
                 region.value = 'UK';
@@ -50,8 +51,8 @@ export function useLocale(initialRouteRegion = null) {
         }
         if (typeof window !== 'undefined') {
             try {
-                localStorage.setItem('calchub-region', region.value);
-                localStorage.setItem('calchub-currency', currency.value);
+                localStorage.setItem('smartcalctech-region', region.value);
+                localStorage.setItem('smartcalctech-currency', currency.value);
                 document.documentElement.lang = REGIONS[nextRegion].lang;
             } catch {
                 // ignore
@@ -64,7 +65,7 @@ export function useLocale(initialRouteRegion = null) {
         currency.value = nextCurrency;
         if (typeof window !== 'undefined') {
             try {
-                localStorage.setItem('calchub-currency', nextCurrency);
+                localStorage.setItem('smartcalctech-currency', nextCurrency);
             } catch {
                 // ignore
             }

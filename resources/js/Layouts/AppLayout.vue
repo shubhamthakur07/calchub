@@ -112,7 +112,7 @@ onUnmounted(() => {
                             <Calculator class="h-5 w-5" />
                         </span>
                         <span>
-                            Calc<span class="text-brand-600 dark:text-brand-400">Hub</span>
+                            SmartCalc<span class="text-brand-600 dark:text-brand-400">Tech</span>
                             <span
                                 v-if="routeRegion === 'UK'"
                                 class="ml-1.5 rounded-md bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300"
@@ -332,7 +332,7 @@ onUnmounted(() => {
                             <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white">
                                 <Calculator class="h-4 w-4" />
                             </span>
-                            <span>Calc<span class="text-brand-600 dark:text-brand-400">Hub</span></span>
+                            <span>SmartCalc<span class="text-brand-600 dark:text-brand-400">Tech</span></span>
                         </Link>
                         <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
                             Fast, accurate, 100% browser-based calculators built for US, UK, and global users. Your inputs never leave your device.
@@ -421,6 +421,11 @@ onUnmounted(() => {
                                     Terms of Service
                                 </Link>
                             </li>
+                            <li>
+                                <Link href="/disclaimer" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition">
+                                    Disclaimer
+                                </Link>
+                            </li>
                             <li class="pt-2 border-t border-slate-100 dark:border-slate-800">
                                 <Link :href="routeRegion === 'UK' ? '/' : '/uk'" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">
                                     {{ routeRegion === 'UK' ? 'Switch to US Edition (USD $)' : 'Visit UK Edition (GBP £)' }}
@@ -431,7 +436,7 @@ onUnmounted(() => {
                 </div>
 
                 <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-                    <p>© {{ new Date().getFullYear() }} CalcHub. All rights reserved. Calculations run 100% locally in your browser.</p>
+                    <p>© {{ new Date().getFullYear() }} SmartCalcTech (smartcalctech.com). All rights reserved. Calculations run 100% locally in your browser.</p>
                     <p class="text-center sm:text-right">
                         For informational purposes only — not financial, legal, or tax advice.
                     </p>

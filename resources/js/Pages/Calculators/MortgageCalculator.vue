@@ -23,6 +23,7 @@ const loanTermYears = ref(props.region === 'UK' ? 25 : 30);
 const interestRate = ref(props.region === 'UK' ? 4.75 : 6.5);
 const annualPropertyTax = ref(props.region === 'UK' ? 0 : 3500);
 const annualInsurance = ref(props.region === 'UK' ? 350 : 1200);
+const pmiRate = ref(0.5);
 const showFullSchedule = ref(false);
 
 const switchMarket = (mode) => {
@@ -35,6 +36,7 @@ const switchMarket = (mode) => {
         interestRate.value = 4.75;
         annualPropertyTax.value = 0;
         annualInsurance.value = 350;
+        pmiRate.value = 0;
     } else {
         setCurrency('USD');
         homePrice.value = 350000;
@@ -43,6 +45,7 @@ const switchMarket = (mode) => {
         interestRate.value = 6.5;
         annualPropertyTax.value = 3500;
         annualInsurance.value = 1200;
+        pmiRate.value = 0.5;
     }
 };
 
@@ -69,7 +72,12 @@ const monthlyPI = computed(() => {
 
 const monthlyTax = computed(() => safeNum(annualPropertyTax.value, 0, 0) / 12);
 const monthlyInsurance = computed(() => safeNum(annualInsurance.value, 0, 0) / 12);
-const totalMonthly = computed(() => monthlyPI.value + monthlyTax.value + monthlyInsurance.value);
+const pmiApplies = computed(() => marketMode.value === 'US' && safeNum(downPaymentPct.value, 0, 0, 99) < 20 && safeNum(pmiRate.value, 0, 0, 5) > 0);
+const monthlyPmi = computed(() => {
+    if (!pmiApplies.value) return 0;
+    return (loanPrincipal.value * (safeNum(pmiRate.value, 0, 0, 5) / 100)) / 12;
+});
+const totalMonthly = computed(() => monthlyPI.value + monthlyTax.value + monthlyInsurance.value + monthlyPmi.value);
 
 const totalMonths = computed(() => Math.max(1, Math.round(safeNum(loanTermYears.value, 30, 1, 50) * 12)));
 const totalPaymentsPI = computed(() => monthlyPI.value * totalMonths.value);
@@ -138,6 +146,7 @@ const copyText = computed(() =>
         `${marketMode.value === 'UK' ? 'Deposit' : 'Down Payment'} (${downPaymentPct.value}%): ${fmtCurrency(depositAmount.value, 0)}`,
         `Loan Amount: ${fmtCurrency(loanPrincipal.value, 0)}`,
         `Monthly Principal & Interest: ${fmtCurrency(monthlyPI.value)}`,
+        ...(monthlyPmi.value > 0 ? [`Est. Monthly PMI: ${fmtCurrency(monthlyPmi.value)}`] : []),
         `Est. Total Monthly Payment: ${fmtCurrency(totalMonthly.value)}`,
         `Total Interest Paid: ${fmtCurrency(totalInterest.value, 0)}`,
         `Total Cost (with Deposit): ${fmtCurrency(totalCostWithDeposit.value, 0)}`,
@@ -248,6 +257,17 @@ const copyText = computed(() =>
                             :step="50"
                         />
                     </div>
+                    <div v-if="marketMode === 'US'" class="space-y-1">
+                        <NumberInput
+                            v-model="pmiRate"
+                            label="Est. PMI Rate (yr)"
+                            :hint="downPaymentPct < 20 ? `${fmtCurrency(monthlyPmi)}/mo (<20% down)` : 'Waived at 20%+ down'"
+                            suffix="%"
+                            :min="0"
+                            :max="3"
+                            :step="0.05"
+                        />
+                    </div>
                 </div>
 
                 <CopyResetBar :copy-text="copyText" @reset="reset" />
@@ -266,6 +286,7 @@ const copyText = computed(() =>
                         Principal &amp; Interest: {{ fmtCurrency(monthlyPI) }}
                         <span v-if="monthlyTax > 0"> + Tax {{ fmtCurrency(monthlyTax) }}</span>
                         <span v-if="monthlyInsurance > 0"> + Ins. {{ fmtCurrency(monthlyInsurance) }}</span>
+                        <span v-if="monthlyPmi > 0"> + PMI {{ fmtCurrency(monthlyPmi) }}</span>
                     </p>
 
                     <div class="mt-4 grid grid-cols-3 gap-3 border-t border-slate-200 dark:border-slate-800 pt-4 text-center sm:text-left">

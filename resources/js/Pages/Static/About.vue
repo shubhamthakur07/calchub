@@ -8,7 +8,7 @@ defineProps({ seo: Object });
 
 <template>
     <Head>
-        <title>{{ seo?.title || 'About CalcHub' }}</title>
+        <title>{{ seo?.title || 'About SmartCalcTech' }}</title>
         <meta name="description" :content="seo?.description" />
     </Head>
 
@@ -20,7 +20,7 @@ defineProps({ seo: Object });
                     Fast, Transparent Calculators Built for Everyday Decisions
                 </h1>
                 <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                    CalcHub was built with a simple conviction: everyday financial, tax, freelance, and utility calculators should be instantaneous, clutter-free, and genuinely private.
+                    SmartCalcTech (smartcalctech.com) was built with a simple conviction: everyday financial, tax, health, freelance, and utility calculators should be instantaneous, clutter-free, and genuinely private.
                 </p>
             </header>
 
@@ -45,7 +45,7 @@ defineProps({ seo: Object });
             <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-5 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
                 <h2 class="text-xl font-bold text-slate-900 dark:text-white">Our Editorial &amp; Accuracy Standards</h2>
                 <p>
-                    Every tool on CalcHub publishes the exact mathematical formula used, along with step-by-step instructions and realistic worked examples for United States and United Kingdom readers. We regularly review payment gateway rates (such as Stripe domestic fees), statutory tax presets (such as UK 20% VAT and Australia 10% GST), and sporting standards (such as ICC cricket Net Run Rate rules).
+                    Every tool on SmartCalcTech publishes the exact mathematical formula used, along with step-by-step instructions and realistic worked examples for United States, United Kingdom, and Canada readers. We regularly review payment gateway rates (such as Stripe domestic fees), statutory tax presets (such as UK 20% VAT and Australia 10% GST), and sporting standards (such as ICC cricket Net Run Rate rules).
                 </p>
 
                 <ul class="space-y-2.5 pt-2">

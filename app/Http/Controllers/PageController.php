@@ -13,7 +13,12 @@ class PageController extends Controller
 {
     private function baseUrl(Request $request): string
     {
-        return rtrim(config('app.url') ?: $request->getSchemeAndHttpHost(), '/');
+        $configured = rtrim((string) config('app.url'), '/');
+        if ($configured !== '' && ! str_contains($configured, 'localhost') && ! str_contains($configured, '127.0.0.1') && ! str_contains($configured, 'onrender.com')) {
+            return $configured;
+        }
+
+        return 'https://smartcalctech.com';
     }
 
     private function shareSeo(array $seo): void
@@ -30,11 +35,11 @@ class PageController extends Controller
         $seo = [
             'lang' => $isUk ? 'en-GB' : 'en-US',
             'title' => $isUk
-                ? 'CalcHub UK — Free Mortgage, VAT, Salary & Finance Calculators (£)'
-                : 'CalcHub — Free Online Mortgage, Finance, Tax & Salary Calculators',
+                ? 'SmartCalcTech UK — Free Mortgage, VAT, Salary & Finance Calculators (£)'
+                : 'SmartCalcTech — Free Online Mortgage, Finance, Tax & Salary Calculators',
             'description' => $isUk
-                ? 'Fast, privacy-first UK online calculators built for accuracy. Estimate mortgage repayments, UK VAT (20%/5%), Stripe UK fees, hourly to annual salary (£), and compound interest.'
-                : 'Fast, 100% browser-based calculators for US and UK users. Calculate mortgages, compound interest, loan payments, Stripe fees, VAT/GST, hourly to salary, percentages, and more.',
+                ? 'Fast, privacy-first UK online calculators built for accuracy. Estimate mortgage repayments, UK VAT (20%/5%), Stripe UK fees, hourly to annual salary (£), BMI, and compound interest.'
+                : 'Fast, 100% browser-based calculators for US, UK & Canada users. Calculate mortgages, auto loans, compound interest, BMI/TDEE, Stripe fees, VAT/GST, hourly salary, tip, discounts, and more.',
             'canonical' => $canonical,
             'hreflang' => [
                 'en-US' => "{$base}/",
@@ -46,9 +51,9 @@ class PageController extends Controller
                 [
                     '@context' => 'https://schema.org',
                     '@type' => 'WebSite',
-                    'name' => 'CalcHub',
+                    'name' => 'SmartCalcTech',
                     'url' => $base,
-                    'description' => 'Free, instant, browser-based financial, freelance, salary, and everyday calculators.',
+                    'description' => 'Free, instant, browser-based financial, freelance, salary, health, and everyday calculators.',
                 ],
             ],
         ];
@@ -148,27 +153,33 @@ class PageController extends Controller
         $pages = [
             'about' => [
                 'component' => 'Static/About',
-                'title' => 'About CalcHub — Fast, Free & Private Online Calculators',
-                'description' => 'Learn about CalcHub, our mission to provide transparent, 100% browser-based financial, tax, and everyday calculators for US, UK, and global users.',
+                'title' => 'About SmartCalcTech — Fast, Free & Private Online Calculators',
+                'description' => 'Learn about SmartCalcTech (smartcalctech.com), our mission to provide transparent, 100% browser-based financial, tax, health, and everyday calculators for US, UK, and Canada users.',
                 'path' => '/about',
             ],
             'contact' => [
                 'component' => 'Static/Contact',
-                'title' => 'Contact CalcHub — Feedback, Corrections & Suggestions',
-                'description' => 'Get in touch with the CalcHub editorial and engineering team for calculator suggestions, formula questions, or partnership inquiries.',
+                'title' => 'Contact SmartCalcTech — Feedback, Corrections & Suggestions',
+                'description' => 'Get in touch with the SmartCalcTech editorial and engineering team at contact@smartcalctech.com for calculator suggestions, formula questions, or partnership inquiries.',
                 'path' => '/contact',
             ],
             'privacy-policy' => [
                 'component' => 'Static/PrivacyPolicy',
-                'title' => 'Privacy Policy — CalcHub (GDPR, UK GDPR & AdSense Ready)',
-                'description' => 'Read the CalcHub Privacy Policy detailing our zero-storage client-side calculations, cookie preferences, UK/EU GDPR rights, and advertising disclosures.',
+                'title' => 'Privacy Policy — SmartCalcTech (GDPR, UK GDPR & AdSense Ready)',
+                'description' => 'Read the SmartCalcTech Privacy Policy detailing our zero-storage client-side calculations, cookies, Google AdSense advertising disclosures, and GDPR/CCPA rights.',
                 'path' => '/privacy-policy',
             ],
             'terms' => [
                 'component' => 'Static/Terms',
-                'title' => 'Terms of Service — CalcHub',
-                'description' => 'Review the terms of use, informational accuracy notice, and liability disclaimers for CalcHub online calculators.',
+                'title' => 'Terms of Service — SmartCalcTech',
+                'description' => 'Review the terms of use, informational accuracy notice, and liability disclaimers for SmartCalcTech online calculators.',
                 'path' => '/terms',
+            ],
+            'disclaimer' => [
+                'component' => 'Static/Disclaimer',
+                'title' => 'Disclaimer — SmartCalcTech',
+                'description' => 'Read the SmartCalcTech disclaimer stating that all calculators are for informational and educational purposes only, not financial, medical, tax, or legal advice.',
+                'path' => '/disclaimer',
             ],
         ];
 
@@ -221,7 +232,7 @@ class PageController extends Controller
             ];
         }
 
-        foreach (['/about', '/contact', '/privacy-policy', '/terms'] as $path) {
+        foreach (['/about', '/contact', '/privacy-policy', '/terms', '/disclaimer'] as $path) {
             $urls[] = [
                 'loc' => "{$base}{$path}",
                 'priority' => '0.5',

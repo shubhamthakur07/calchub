@@ -7,7 +7,7 @@ defineProps({ seo: Object });
 
 <template>
     <Head>
-        <title>{{ seo?.title || 'Terms of Service — CalcHub' }}</title>
+        <title>{{ seo?.title || 'Terms of Service — SmartCalcTech' }}</title>
         <meta name="description" :content="seo?.description" />
     </Head>
 
@@ -18,20 +18,20 @@ defineProps({ seo: Object });
                 <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                     Terms of Service
                 </h1>
-                <p class="mt-1 text-xs text-slate-500">Last updated: December 2026</p>
+                <p class="mt-1 text-xs text-slate-500">Last updated: December 2026 · smartcalctech.com</p>
             </header>
 
             <section class="space-y-2">
                 <h2 class="text-lg font-bold text-slate-900 dark:text-white">1. Acceptance of Terms</h2>
                 <p>
-                    By accessing and using CalcHub, you accept and agree to be bound by these Terms of Service. If you do not agree with any part of these terms, please discontinue use of the website.
+                    By accessing and using SmartCalcTech (<code>https://smartcalctech.com</code>), you accept and agree to be bound by these Terms of Service. If you do not agree with any part of these terms, please discontinue use of the website.
                 </p>
             </section>
 
             <section class="space-y-2">
                 <h2 class="text-lg font-bold text-slate-900 dark:text-white">2. Informational Purpose Only (No Financial Advice)</h2>
                 <p>
-                    All calculators, formulas, worked examples, and guides on CalcHub are provided strictly for <strong>educational and informational purposes</strong>. Nothing on this site constitutes financial, mortgage, investment, legal, or tax advice. Always verify critical figures with a qualified financial advisor, certified public accountant (CPA), FCA-regulated mortgage adviser, or official lender statement.
+                    All calculators, formulas, worked examples, and guides on SmartCalcTech are provided strictly for <strong>educational and informational purposes</strong>. Nothing on this site constitutes financial, mortgage, investment, medical, legal, or tax advice. Always verify critical figures with a qualified financial advisor, certified public accountant (CPA), FCA-regulated mortgage adviser, or official lender statement.
                 </p>
             </section>
 
@@ -45,14 +45,14 @@ defineProps({ seo: Object });
             <section class="space-y-2">
                 <h2 class="text-lg font-bold text-slate-900 dark:text-white">4. Limitation of Liability</h2>
                 <p>
-                    CalcHub is provided "as is" without warranties of any kind. Under no circumstances shall CalcHub or its contributors be liable for any direct, indirect, incidental, or consequential loss arising from reliance on calculations or content displayed on this site.
+                    SmartCalcTech is provided "as is" without warranties of any kind. Under no circumstances shall SmartCalcTech or its contributors be liable for any direct, indirect, incidental, or consequential loss arising from reliance on calculations or content displayed on this site.
                 </p>
             </section>
 
             <section class="space-y-2">
                 <h2 class="text-lg font-bold text-slate-900 dark:text-white">5. Intellectual Property</h2>
                 <p>
-                    Original editorial guides, interface design, and source code on CalcHub remain the property of their respective owners. You may freely use the calculators for personal or business calculations and copy result summaries.
+                    Original editorial guides, interface design, and source code on SmartCalcTech remain the property of their respective owners. You may freely use the calculators for personal or business calculations and copy result summaries.
                 </p>
             </section>
         </article>

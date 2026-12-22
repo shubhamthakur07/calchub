@@ -31,9 +31,10 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'site' => [
-                'name' => 'CalcHub',
+                'name' => 'SmartCalcTech',
+                'domain' => 'smartcalctech.com',
                 'tagline' => 'Fast, Accurate, Free Online Calculators',
-                'url' => rtrim(config('app.url', $request->getSchemeAndHttpHost()), '/'),
+                'url' => 'https://smartcalctech.com',
                 'routeRegion' => $isUk ? 'UK' : 'US',
                 'lang' => $isUk ? 'en-GB' : 'en-US',
                 'categories' => CalculatorRegistry::categories(),
