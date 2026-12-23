@@ -18,7 +18,7 @@ class CalculatorRegistry
                 'id' => 'freelance',
                 'name' => 'Freelance & Tax',
                 'short_name' => 'Freelance & Tax',
-                'description' => 'Estimate Stripe & Razorpay processing fees, reverse-calculate invoice totals, and add or remove VAT/GST.',
+                'description' => 'Estimate Stripe & Razorpay processing fees, reverse-calculate invoice totals, add or remove VAT/GST, and estimate self-employment taxes.',
                 'icon' => 'receipt',
             ],
             [
@@ -32,7 +32,7 @@ class CalculatorRegistry
                 'id' => 'everyday',
                 'name' => 'Everyday & Sports',
                 'short_name' => 'Everyday',
-                'description' => 'Calculate BMI & daily calories, tips and bill splits, retail discounts with sales tax, exact age, and cricket Net Run Rate.',
+                'description' => 'Calculate BMI & daily calories, tips and bill splits, retail discounts with sales tax, exact age, cricket Net Run Rate, and AI token costs.',
                 'icon' => 'compass',
             ],
         ];
@@ -110,7 +110,7 @@ class CalculatorRegistry
                 'badge' => 'Popular',
                 'icon' => 'home',
                 'keywords' => ['mortgage', 'home loan', 'repayment', 'amortization', 'down payment', 'deposit', 'property tax', 'PITI', 'UK', 'US'],
-                'related' => ['loan-payment-calculator', 'compound-interest-calculator', 'hourly-to-salary-calculator', 'percentage-calculator'],
+                'related' => ['loan-payment-calculator', 'compound-interest-calculator', 'hourly-to-salary-calculator', 'percentage-calculator', 'mortgage-overpayment-calculator'],
                 'content' => [
                     'intro' => 'Buying a home is typically the largest financial commitment you will ever make, whether you are purchasing a property in the United States with a 30-year fixed-rate mortgage or securing a 25-year repayment mortgage in the United Kingdom. Our Mortgage Calculator gives you an instant, privacy-first breakdown of your estimated monthly payment, total interest paid over the life of the loan, and year-by-year amortization schedule—without requiring sign-ups or sending your financial numbers to any server.',
                     'how_to_use' => [
@@ -223,7 +223,7 @@ class CalculatorRegistry
                     'intro' => 'Whether you are financing a car, consolidating credit card debt with a personal loan, or comparing lender quotes, understanding the true monthly payment and lifetime interest cost is essential before signing an agreement. Our Loan Payment Calculator computes exact fixed-rate repayments in seconds with both year and month tenure options.',
                     'how_to_use' => [
                         'Enter the total Loan Amount you plan to borrow.',
-                        'Input the lender’s quoted annual interest rate (APR %).',
+                        'Input the lender\'s quoted annual interest rate (APR %).',
                         'Choose whether to enter the Loan Term in Years or Months, then set your repayment duration.',
                         'Compare the Monthly Payment, Total Interest Payable, and Total Cost to see how shorter terms save money.',
                         'Use the Principal vs. Interest visual breakdown to verify whether the loan fits comfortably within your monthly budget.',
@@ -318,7 +318,7 @@ class CalculatorRegistry
                 'badge' => 'Popular',
                 'icon' => 'zap',
                 'keywords' => ['stripe', 'stripe fee', 'freelance', 'invoice', 'processing fee', 'payout', 'reverse fee'],
-                'related' => ['vat-gst-calculator', 'razorpay-fee-calculator', 'hourly-to-salary-calculator', 'percentage-calculator'],
+                'related' => ['vat-gst-calculator', 'razorpay-fee-calculator', 'hourly-to-salary-calculator', 'percentage-calculator', 'freelance-tax-estimator'],
                 'content' => [
                     'intro' => 'Whether you run a SaaS product, sell digital goods, or send freelance invoices, Stripe card processing fees quietly eat into your margins on every transaction. Our Stripe Fee Calculator supports standard domestic presets for the United States, United Kingdom, Australia, European Union, and India/International—plus custom percentage and fixed fee inputs—so you always know your exact net payout or the exact amount to bill a client.',
                     'how_to_use' => [
@@ -371,7 +371,7 @@ class CalculatorRegistry
                 'badge' => 'UK Essential',
                 'icon' => 'percent',
                 'keywords' => ['VAT', 'GST', 'UK VAT', '20%', 'tax calculator', 'exclude VAT', 'add VAT', 'sales tax'],
-                'related' => ['stripe-fee-calculator', 'percentage-calculator', 'razorpay-fee-calculator', 'hourly-to-salary-calculator'],
+                'related' => ['stripe-fee-calculator', 'percentage-calculator', 'razorpay-fee-calculator', 'hourly-to-salary-calculator', 'freelance-tax-estimator'],
                 'content' => [
                     'intro' => 'Adding or stripping out Value Added Tax (VAT) or Goods and Services Tax (GST) is one of the most frequent daily tasks for business owners, accountants, bookkeepers, and freelancers. Our VAT & GST Calculator provides one-click presets for UK VAT (20% standard and 5% reduced), Australia GST (10%), India GST slabs (5%, 12%, 18%, 28%), plus a custom rate input for EU VAT or local sales tax.',
                     'how_to_use' => [
@@ -387,12 +387,12 @@ class CalculatorRegistry
                     'example' => 'Suppose you are a UK contractor invoicing a client £1,200 excluding VAT (net) at the 20% standard rate. Multiply £1,200 × 0.20 = £240 VAT, giving a gross invoice total of £1,440. Conversely, if a receipt shows a gross total of £1,200 including 20% VAT, the net amount before tax is £1,200 / 1.20 = £1,000, and the VAT portion is £200. For a 10% Australia GST inclusive price of A$110, dividing by 1.10 yields A$100 net and A$10 GST.',
                     'faqs' => [
                         [
-                            'question' => 'Why can’t I just subtract 20% from a VAT-inclusive price?',
+                            'question' => 'Why can\'t I just subtract 20% from a VAT-inclusive price?',
                             'answer' => 'Because the 20% VAT was originally calculated on the smaller net price, not the gross total. For example, subtracting 20% from £120 gives £96—which is wrong. Dividing £120 by 1.20 gives the true net price of £100.',
                         ],
                         [
                             'question' => 'What are the current UK VAT rates?',
-                            'answer' => 'The UK has three primary VAT rates: Standard rate (20%) for most goods and services, Reduced rate (5%) for items like home energy and child car seats, and Zero rate (0%) for most food, books, and children’s clothing.',
+                            'answer' => 'The UK has three primary VAT rates: Standard rate (20%) for most goods and services, Reduced rate (5%) for items like home energy and child car seats, and Zero rate (0%) for most food, books, and children\'s clothing.',
                         ],
                         [
                             'question' => 'Can I use this calculator for US state sales tax?',
@@ -469,7 +469,7 @@ class CalculatorRegistry
                 'badge' => 'Popular',
                 'icon' => 'clock',
                 'keywords' => ['hourly to salary', 'annual salary', 'wage converter', 'bi-weekly', 'gross pay', 'freelance rate', 'UK salary'],
-                'related' => ['percentage-calculator', 'mortgage-calculator', 'stripe-fee-calculator', 'compound-interest-calculator'],
+                'related' => ['percentage-calculator', 'mortgage-calculator', 'stripe-fee-calculator', 'compound-interest-calculator', 'freelance-tax-estimator'],
                 'content' => [
                     'intro' => 'Comparing a salaried job offer against an hourly contract or freelance rate can be tricky—especially when working hours or paid holiday weeks differ. Our Hourly to Salary Converter translates any hourly wage into exact daily, weekly, bi-weekly, semi-monthly, monthly, and annual gross pay figures so you can evaluate US and UK job offers apples-to-apples.',
                     'how_to_use' => [
@@ -580,7 +580,7 @@ class CalculatorRegistry
                     'formula' => 'NRR = (Total Runs Scored / Overs Faced) − (Total Runs Conceded / Overs Bowled)',
                     'formula_notes' => 'Cricket overs are base-6 for balls: each ".1" represents 1/6th of an over (19.4 overs = 19 + 4/6 = 19.6667 overs). Per ICC rules, if a team is bowled out before completing its full quota of overs, the full allocated overs (e.g., 20.0 or 50.0) are used in the denominator instead of the actual overs faced.',
                     'example_title' => 'Worked Example: T20 Match with 19.4 Overs Chase',
-                    'example' => 'Suppose Team A scores 178 runs in 20.0 overs, and Team B chases down 179 in 19.4 overs (19 + 4/6 = 19.6667 overs). Team B’s batting run rate is 179 / 19.6667 = 9.102, while its bowling run rate is 178 / 20.0 = 8.900. Subtracting the two gives Team B an NRR of +0.202 (and Team A an NRR of −0.202). If Team A had instead been bowled out for 150 in 17.2 overs, Team A’s batting rate would still be divided by the full 20.0 overs (7.500), not 17.333.',
+                    'example' => 'Suppose Team A scores 178 runs in 20.0 overs, and Team B chases down 179 in 19.4 overs (19 + 4/6 = 19.6667 overs). Team B\'s batting run rate is 179 / 19.6667 = 9.102, while its bowling run rate is 178 / 20.0 = 8.900. Subtracting the two gives Team B an NRR of +0.202 (and Team A an NRR of −0.202). If Team A had instead been bowled out for 150 in 17.2 overs, Team A\'s batting rate would still be divided by the full 20.0 overs (7.500), not 17.333.',
                     'faqs' => [
                         [
                             'question' => 'Why does 19.4 overs not equal 19.4 mathematically?',
@@ -633,7 +633,7 @@ class CalculatorRegistry
                     'faqs' => [
                         [
                             'question' => 'Does this age calculator account for leap years accurately?',
-                            'answer' => 'Yes. Total days lived and month borrowing use JavaScript’s calendar-aware Gregorian date arithmetic, properly handling February 29 during leap years.',
+                            'answer' => 'Yes. Total days lived and month borrowing use JavaScript\'s calendar-aware Gregorian date arithmetic, properly handling February 29 during leap years.',
                         ],
                         [
                             'question' => 'How does it handle US vs UK date formats?',
@@ -687,7 +687,7 @@ class CalculatorRegistry
                         ],
                         [
                             'question' => 'How does a trade-in reduce sales tax?',
-                            'answer' => 'In most US states (with a few exceptions such as California), you only pay sales tax on the difference between the new car’s price and your trade-in allowance. Our calculator applies that standard rule automatically.',
+                            'answer' => 'In most US states (with a few exceptions such as California), you only pay sales tax on the difference between the new car\'s price and your trade-in allowance. Our calculator applies that standard rule automatically.',
                         ],
                         [
                             'question' => 'How much should I put down on a car loan?',
@@ -775,7 +775,7 @@ class CalculatorRegistry
                 'keywords' => ['tip calculator', 'bill split', 'gratuity', 'restaurant tip', '15%', '18%', '20%', 'service charge'],
                 'related' => ['discount-sales-tax-calculator', 'percentage-calculator', 'vat-gst-calculator', 'age-calculator'],
                 'content' => [
-                    'intro' => 'Whether you are dining out with friends in New York, Toronto, or London, splitting a check fairly with the right gratuity shouldn’t take mental gymnastics. Our Tip & Bill Split Calculator offers one-tap presets matching US norms (15%, 18%, 20%, 25%) and UK norms (10%, 12.5%, 15%, 20%), plus a handy round-up option for clean per-person payments.',
+                    'intro' => 'Whether you are dining out with friends in New York, Toronto, or London, splitting a check fairly with the right gratuity shouldn\'t take mental gymnastics. Our Tip & Bill Split Calculator offers one-tap presets matching US norms (15%, 18%, 20%, 25%) and UK norms (10%, 12.5%, 15%, 20%), plus a handy round-up option for clean per-person payments.',
                     'how_to_use' => [
                         'Enter the restaurant Bill Amount before tip (usually the pre-tax subtotal in the US/Canada).',
                         'Tap a quick tip percentage preset (15%, 18%, 20%, or 25% in the US) or enter a custom tip percentage.',
@@ -826,7 +826,7 @@ class CalculatorRegistry
                 'content' => [
                     'intro' => 'Knowing the real checkout price during a Black Friday sale, Boxing Day clearance, or promo-code stacking event takes more than guessing a quick percentage off—especially when US or Canadian sales tax applies at the register. Our Discount & Sales Tax Calculator computes your exact savings, discounted subtotal, sales tax, and final out-the-door price in milliseconds.',
                     'how_to_use' => [
-                        'Enter the item’s Original Price (sticker price).',
+                        'Enter the item\'s Original Price (sticker price).',
                         'Pick a quick discount preset (10%, 15%, 20%, 25%, 30%, or 50%) or type any custom Discount %.',
                         'Optionally enter an Extra Coupon % to model stacked promo codes accurately (applied sequentially, not simply added).',
                         'Add your local Sales Tax % (e.g., 8.25% in Texas or 13% HST in Ontario; leave at 0% if prices already include VAT in the UK).',
@@ -838,7 +838,7 @@ class CalculatorRegistry
                     'example' => 'A $150.00 jacket marked 25% off saves you $37.50, bringing the sale price to $112.50. Adding an 8.25% sales tax adds $9.28 at checkout, resulting in a final total of $121.78. If you also apply an extra 10% email sign-up coupon on top of the sale price, the subtotal drops by another $11.25 to $101.25 (an effective discount of 32.5% off the original price).',
                     'faqs' => [
                         [
-                            'question' => 'Why isn’t 20% off plus an extra 10% off equal to 30% off?',
+                            'question' => 'Why isn\'t 20% off plus an extra 10% off equal to 30% off?',
                             'answer' => 'Retailers apply the second coupon to the already-reduced price, not the original ticket price. On a $100 item, 20% off drops it to $80; taking 10% off $80 removes only $8, giving $72 (a 28% effective discount).',
                         ],
                         [
@@ -848,6 +848,225 @@ class CalculatorRegistry
                         [
                             'question' => 'Should UK shoppers enter 20% VAT here?',
                             'answer' => 'No. UK retail shelf prices already include 20% VAT, so leave Sales Tax at 0% unless you are pricing a business-to-business net quote.',
+                        ],
+                    ],
+                ],
+            ],
+
+            // 16. Freelance Tax Estimator (US 1099 / UK Self-Employed)
+            [
+                'slug' => 'freelance-tax-estimator',
+                'component' => 'FreelanceTaxCalculator',
+                'name' => 'Freelance Tax Estimator',
+                'h1' => 'Freelance Tax Estimator (US 1099 & UK Self-Employed)',
+                'uk_h1' => 'UK Self-Employed Tax Calculator — Income Tax & NICs (£)',
+                'meta_title' => 'Freelance Tax Estimator (2026) — US 1099 & UK Self-Employed Tax Calculator | SmartCalcTech',
+                'uk_meta_title' => 'UK Self-Employed Tax Calculator 2026/27 — Income Tax & National Insurance | SmartCalcTech',
+                'meta_description' => 'Estimate your 2026 tax bill as a US freelancer (1099) or UK sole trader. Covers federal/state income tax, self-employment tax, NICs, and personal allowance.',
+                'uk_meta_description' => 'Free UK self-employed tax calculator for 2026/27. Estimate Income Tax, Class 2 & Class 4 NICs, and take-home pay for sole traders.',
+                'short_description' => 'Estimate 2026 tax liability for US freelancers (1099) and UK sole traders including self-employment tax and NICs.',
+                'uk_short_description' => 'Calculate UK sole trader Income Tax and National Insurance for 2026/27 tax year.',
+                'category' => 'freelance',
+                'category_label' => 'Freelance & Tax',
+                'badge' => 'New',
+                'icon' => 'calculator',
+                'keywords' => ['freelance tax', 'self-employed tax', '1099 tax', 'sole trader', 'income tax', 'national insurance', 'self-employment tax', 'quarterly tax'],
+                'related' => ['stripe-fee-calculator', 'vat-gst-calculator', 'hourly-to-salary-calculator', 'percentage-calculator'],
+                'content' => [
+                    'intro' => 'Freelancers, contractors, and sole traders face a unique tax challenge: you are both the employer and the employee. In the US, 1099 contractors pay the full 15.3% self-employment tax (Social Security + Medicare) plus federal and state income taxes. In the UK, sole traders pay Income Tax on profits above the Personal Allowance plus Class 2 and Class 4 National Insurance Contributions (NICs). Our Freelance Tax Estimator models both regimes side-by-side with 2026/27 rates so you can plan quarterly payments, set aside the right amount, and avoid year-end surprises.',
+                    'how_to_use' => [
+                        'Select your tax jurisdiction: United States (1099) or United Kingdom (Self-Employed/Sole Trader).',
+                        'Enter your expected Annual Gross Revenue (total client billings before expenses).',
+                        'Enter your Annual Business Expenses (software, home office, travel, equipment, professional services, etc.).',
+                        'For US: optionally enter your State (for state income tax estimate) and Filing Status (Single, Married Filing Jointly, Head of Household).',
+                        'For UK: the calculator automatically applies the 2026/27 Personal Allowance (£12,570), Basic Rate (20% up to £50,270), Higher Rate (40% up to £125,140), Additional Rate (45% above £125,140), Class 2 NICs (£3.45/week if profits > £12,570), and Class 4 NICs (6% on £12,570–£50,270, 2% above £50,270).',
+                        'Review your Estimated Taxable Profit, Total Tax Liability, and Effective Tax Rate. Use the quarterly breakdown to plan estimated payments.',
+                    ],
+                    'formula_title' => 'US & UK Self-Employed Tax Formulas (2026)',
+                    'formula' => 'US: Taxable Profit = Revenue − Expenses  |  SE Tax = Taxable Profit × 0.9235 × 0.153  |  Income Tax = brackets(Federal) + State  |  UK: Taxable Profit = Revenue − Expenses  |  Income Tax = brackets(Profit − Personal Allowance)  |  Class 4 NICs = 6% (£12,570–£50,270) + 2% (>£50,270)  |  Class 2 NICs = £3.45/week if Profit > £12,570',
+                    'formula_notes' => 'US self-employment tax applies to 92.35% of net earnings (the "employer-equivalent" portion). The 15.3% rate splits into 12.4% Social Security (capped at $168,600 for 2024, $176,100 for 2025) and 2.9% Medicare (no cap, +0.9% Additional Medicare Tax on earnings >$200k single/$250k married). Federal brackets for 2024/25: 10%, 12%, 22%, 24%, 32%, 35%, 37%. UK 2026/27 rates shown above; Scottish taxpayers have different bands (starter, basic, intermediate, higher, advanced, top).',
+                    'example_title' => 'Worked Example: US Freelancer $120k Revenue vs. UK Sole Trader £80k Revenue',
+                    'example' => 'US: A freelancer with $120,000 revenue and $20,000 expenses has $100,000 net profit. SE tax = $100,000 × 0.9235 × 0.153 = $14,129. Federal income tax (single, 2024 brackets) ≈ $17,053. Total federal tax ≈ $31,182 (26.0% effective). UK: A sole trader with £80,000 revenue and £10,000 expenses has £70,000 profit. Personal Allowance £12,570 → taxable £57,430. Income Tax = (£37,700 × 20%) + (£19,730 × 40%) = £7,540 + £7,892 = £15,432. Class 4 NICs = (£37,700 × 6%) + (£19,730 × 2%) = £2,262 + £395 = £2,657. Class 2 NICs = £3.45 × 52 = £179. Total UK tax ≈ £18,268 (26.1% effective).',
+                    'faqs' => [
+                        [
+                            'question' => 'Do I need to pay quarterly estimated taxes in the US?',
+                            'answer' => 'Yes. If you expect to owe $1,000 or more in federal tax after withholding, the IRS requires quarterly estimated payments (April 15, June 15, Sept 15, Jan 15). Underpayment can trigger penalties. Use this calculator\'s quarterly breakdown to set aside the right amount each period.',
+                        ],
+                        [
+                            'question' => 'What expenses can I deduct as a freelancer/sole trader?',
+                            'answer' => 'Generally, any expense "wholly and exclusively" for business: software subscriptions, home office (simplified or actual method), equipment, professional indemnity insurance, accounting fees, marketing, travel, and training. Keep receipts for 6 years (UK) or 3+ years (US).',
+                        ],
+                        [
+                            'question' => 'How does the UK Personal Allowance taper work?',
+                            'answer' => 'For every £2 of adjusted net income above £100,000, your Personal Allowance reduces by £1. At £125,140+ income, the allowance is zero, creating an effective 60% marginal rate on the £100k–£125k band.',
+                        ],
+                        [
+                            'question' => 'Does this calculator handle VAT registration thresholds?',
+                            'answer' => 'No. This tool estimates Income Tax and NICs only. UK VAT registration is mandatory at £90,000 turnover (2024/25 threshold). Use our VAT/GST Calculator for VAT-specific calculations.',
+                        ],
+                    ],
+                ],
+            ],
+
+            // 17. UK Stamp Duty Land Tax (SDLT) Calculator
+            [
+                'slug' => 'stamp-duty-calculator',
+                'component' => 'StampDutyCalculator',
+                'name' => 'UK Stamp Duty Calculator',
+                'h1' => 'UK Stamp Duty Land Tax (SDLT) Calculator',
+                'uk_h1' => 'UK Stamp Duty Land Tax (SDLT) Calculator (£)',
+                'meta_title' => 'UK Stamp Duty Calculator 2026 — SDLT Rates, First-Time Buyer & Second Home | SmartCalcTech',
+                'uk_meta_title' => 'UK Stamp Duty Calculator 2026 — SDLT, First-Time Buyer Relief & Additional Property | SmartCalcTech',
+                'meta_description' => 'Calculate UK Stamp Duty Land Tax (SDLT) for 2026. Supports residential, first-time buyer relief, additional property surcharge (3%), and non-resident surcharge (2%).',
+                'uk_meta_description' => 'Free UK SDLT calculator with 2026 rates. Calculate stamp duty for home movers, first-time buyers (up to £425k relief), buy-to-let/second homes (+3%), and non-UK residents (+2%).',
+                'short_description' => 'Calculate UK SDLT with 2026 rates, first-time buyer relief, second home surcharge, and non-resident surcharge.',
+                'uk_short_description' => 'Calculate Stamp Duty Land Tax for residential purchases with all 2026 reliefs and surcharges.',
+                'category' => 'finance',
+                'category_label' => 'Finance & Mortgage',
+                'badge' => 'UK Essential',
+                'icon' => 'home',
+                'keywords' => ['stamp duty', 'SDLT', 'land tax', 'first-time buyer', 'second home', 'buy-to-let', 'property tax', 'UK property'],
+                'related' => ['mortgage-calculator', 'auto-loan-calculator', 'vat-gst-calculator', 'percentage-calculator'],
+                'content' => [
+                    'intro' => 'Stamp Duty Land Tax (SDLT) is the lump-sum tax paid when buying property or land in England and Northern Ireland above certain thresholds. Scotland uses Land and Buildings Transaction Tax (LBTT) and Wales uses Land Transaction Tax (LTT)—this calculator focuses on SDLT. As of 2026, the standard residential bands are: 0% up to £250,000; 5% on £250,001–£925,000; 10% on £925,001–£1.5M; 12% above £1.5M. First-time buyers pay 0% up to £425,000 and 5% on £425,001–£625,000 (no relief above £625k). Additional properties (buy-to-let, second homes) attract a 3% surcharge on each band. Non-UK residents pay an extra 2% surcharge. Our calculator handles all combinations instantly.',
+                    'how_to_use' => [
+                        'Enter the Property Purchase Price in GBP (£).',
+                        'Select Buyer Type: Home Mover (standard), First-Time Buyer, or Additional Property (buy-to-let/second home).',
+                        'Optionally toggle Non-UK Resident if the buyer has not been present in the UK for 183+ days in the prior 12 months.',
+                        'View the band-by-band breakdown showing the portion taxed at each rate, the subtotal per band, and the total SDLT payable.',
+                        'Use the "Effective Rate" figure to compare the total tax as a percentage of the purchase price.',
+                    ],
+                    'formula_title' => 'SDLT Band Calculation (2026 Rates)',
+                    'formula' => 'Total SDLT = Σ [ (min(Price, Band Upper) − Band Lower) × Band Rate ]  +  (Additional Property ? 3% × Price : 0)  +  (Non-UK Resident ? 2% × Price : 0)',
+                    'formula_notes' => 'Standard residential bands (2026): £0–£250,000 @ 0%; £250,001–£925,000 @ 5%; £925,001–£1,500,000 @ 10%; >£1,500,000 @ 12%. First-time buyer bands: £0–£425,000 @ 0%; £425,001–£625,000 @ 5%; no relief above £625,000 (reverts to standard bands). Additional property surcharge: 3% on the full purchase price (applied to each band). Non-resident surcharge: 2% on the full purchase price. Both surcharges stack (up to 5% extra on top of standard rates).',
+                    'example_title' => 'Worked Example: £600,000 Home Mover vs. First-Time Buyer vs. Buy-to-Let',
+                    'example' => 'Home Mover buying £600,000: £0–£250k @ 0% = £0; £250k–£600k @ 5% = £17,500. Total = £17,500 (2.9% effective). First-Time Buyer buying £600,000: £0–£425k @ 0% = £0; £425k–£600k @ 5% = £8,750. Total = £8,750 (1.5% effective) — saving £8,750. Additional Property (buy-to-let) buying £600,000: Standard £17,500 + 3% surcharge (£18,000) = £35,500 (5.9% effective). Non-UK Resident buying £600,000 as Additional Property: £35,500 + 2% surcharge (£12,000) = £47,500 (7.9% effective).',
+                    'faqs' => [
+                        [
+                            'question' => 'Does this calculator work for Scotland or Wales?',
+                            'answer' => 'No. Scotland uses Land and Buildings Transaction Tax (LBTT) with different bands and rates. Wales uses Land Transaction Tax (LTT). This calculator is for England and Northern Ireland SDLT only.',
+                        ],
+                        [
+                            'question' => 'What counts as a "first-time buyer" for SDLT relief?',
+                            'answer' => 'You must never have owned a residential property anywhere in the world (including inherited property). If buying jointly, all purchasers must qualify. The relief applies up to £625,000 purchase price; above that, standard rates apply on the full amount.',
+                        ],
+                        [
+                            'question' => 'When is the 3% additional property surcharge triggered?',
+                            'answer' => 'When you buy a second residential property (including buy-to-let, holiday home, or helping a family member) and you already own one or more residential properties anywhere in the world. The surcharge is 3% on the entire purchase price, not just the amount above a threshold.',
+                        ],
+                        [
+                            'question' => 'Can I claim a refund of the 3% surcharge if I sell my old main residence?',
+                            'answer' => 'Yes. If you sell your previous main residence within 36 months of buying the new one, you can apply for a refund of the 3% surcharge from HMRC. The refund is not automatic—you must submit a claim.',
+                        ],
+                    ],
+                ],
+            ],
+
+            // 18. Mortgage Overpayment / Early Payoff Calculator
+            [
+                'slug' => 'mortgage-overpayment-calculator',
+                'component' => 'MortgageOverpaymentCalculator',
+                'name' => 'Mortgage Overpayment Calculator',
+                'h1' => 'Mortgage Overpayment & Early Payoff Calculator (US & UK)',
+                'uk_h1' => 'Mortgage Overpayment Calculator — Early Payoff & Interest Saved (£)',
+                'meta_title' => 'Mortgage Overpayment Calculator — Extra Payments, Interest Saved & Payoff Date | SmartCalcTech',
+                'uk_meta_title' => 'UK Mortgage Overpayment Calculator — Lump Sum & Monthly Extra Payments (£) | SmartCalcTech',
+                'meta_description' => 'Calculate how extra mortgage payments reduce your term and save interest. Supports one-time lump sums, recurring monthly overpayments, and annual overpayments in USD ($) and GBP (£).',
+                'uk_meta_description' => 'Free UK mortgage overpayment calculator. See how lump sums or regular extra payments shorten your mortgage term and reduce total interest in GBP (£).',
+                'short_description' => 'See how extra mortgage payments (lump sum or monthly) reduce your loan term and save thousands in interest.',
+                'uk_short_description' => 'Calculate interest saved and months shaved off your UK mortgage with extra payments.',
+                'category' => 'finance',
+                'category_label' => 'Finance & Mortgage',
+                'badge' => 'High Impact',
+                'icon' => 'trending-down',
+                'keywords' => ['mortgage overpayment', 'early payoff', 'extra payment', 'lump sum', 'interest saved', 'mortgage freedom', 'overpay mortgage'],
+                'related' => ['mortgage-calculator', 'loan-payment-calculator', 'compound-interest-calculator', 'auto-loan-calculator'],
+                'content' => [
+                    'intro' => 'Making overpayments on your mortgage is one of the highest-return, risk-free financial moves available. Every extra dollar or pound goes directly toward principal, slashing the interest that would otherwise compound over decades. Our Mortgage Overpayment Calculator lets you model one-time lump sums (bonus, inheritance, tax refund), recurring monthly overpayments, or annual overpayments—and instantly see your new payoff date, total interest saved, and months removed from the term. Works for both US (30-year fixed) and UK (25-year repayment) mortgages with USD ($) and GBP (£) toggles.',
+                    'how_to_use' => [
+                        'Enter your Original Loan Amount, Interest Rate (%), and Original Term (years).',
+                        'Enter the Current Remaining Balance and Remaining Term (years/months) — or leave blank to calculate from original terms.',
+                        'Add a One-Time Lump Sum Overpayment (e.g., $10,000 bonus) with the month/year it will be applied.',
+                        'Add a Recurring Monthly Overpayment amount (e.g., $200 extra per month) starting from a selected month.',
+                        'Optionally add an Annual Overpayment (e.g., $5,000 each January).',
+                        'Compare the Original Schedule vs. Overpayment Schedule: new payoff date, months saved, total interest saved, and revised amortization.',
+                    ],
+                    'formula_title' => 'Mortgage Amortization with Overpayments',
+                    'formula' => 'New Balance_t = max(0, Balance_{t-1} × (1 + r) − RegularPayment − Overpayment_t)  |  Interest Saved = Σ Original_Interest_t − Σ New_Interest_t  |  Months Saved = Original_Term_Months − New_Term_Months',
+                    'formula_notes' => 'Each month, interest accrues on the remaining balance at the monthly rate r = APR/12/100. The regular payment covers interest first, then principal. Any overpayment (lump sum, recurring, or annual) is applied entirely to principal immediately after the regular payment. The loop continues until balance reaches zero. Some UK lenders cap annual overpayments at 10% of the outstanding balance without Early Repayment Charges (ERCs)—check your mortgage terms.',
+                    'example_title' => 'Worked Example: $300,000 US Mortgage at 6.5% with $200/mo Extra',
+                    'example' => 'Original: $300,000 at 6.5% over 30 years → monthly P&I = $1,896.20. Total interest = $382,632. With $200/mo extra from month 1: new payoff = 22 years 11 months (85 months early). Total interest = $267,841. Interest saved = $114,791. In the UK: £250,000 at 4.75% over 25 years → monthly = £1,418. With £150/mo extra: payoff in 19 years 2 months (69 months early), saving ~£48,000 in interest. A one-time £20,000 lump sum at year 5 saves ~£32,000 and cuts 4 years off the term.',
+                    'faqs' => [
+                        [
+                            'question' => 'Are there penalties for overpaying my mortgage?',
+                            'answer' => 'Many US mortgages have no prepayment penalty. In the UK, most fixed-rate deals allow up to 10% of the outstanding balance per year without Early Repayment Charges (ERCs). Exceeding this can trigger fees of 1%–5% of the overpaid amount. Check your mortgage offer or ask your lender.',
+                        ],
+                        [
+                            'question' => 'Should I overpay my mortgage or invest the money?',
+                            'answer' => 'Mathematically, if your mortgage rate is higher than your expected investment return (after tax and risk), overpaying wins. Psychologically, many prefer the guaranteed return and debt freedom. A balanced approach: overpay enough to clear the mortgage by retirement while still investing for growth.',
+                        ],
+                        [
+                            'question' => 'Does the calculator account for Early Repayment Charges (ERCs)?',
+                            'answer' => 'No. This tool assumes penalty-free overpayments. If your deal has ERCs, subtract the estimated charge from the "Interest Saved" figure to get a net benefit. Most UK fixed deals allow 10%/year penalty-free.',
+                        ],
+                        [
+                            'question' => 'Can I model an offset mortgage with this calculator?',
+                            'answer' => 'Not directly. Offset mortgages link your savings to your mortgage balance so you only pay interest on the difference. For a rough estimate, treat your offset savings as a lump-sum overpayment applied at the start.',
+                        ],
+                    ],
+                ],
+            ],
+
+            // 19. AI Token & API Cost Calculator
+            [
+                'slug' => 'ai-token-cost-calculator',
+                'component' => 'AiTokenCostCalculator',
+                'name' => 'AI Token Cost Calculator',
+                'h1' => 'AI Token & API Cost Calculator (OpenAI, Anthropic, Google, etc.)',
+                'uk_h1' => 'AI Token & API Cost Calculator (OpenAI, Anthropic, Google, etc.)',
+                'meta_title' => 'AI Token Cost Calculator 2026 — OpenAI, Anthropic, Google, Mistral Pricing | SmartCalcTech',
+                'uk_meta_title' => 'AI Token Cost Calculator 2026 — Estimate LLM API Costs in USD/GBP | SmartCalcTech',
+                'meta_description' => 'Estimate LLM API costs for OpenAI (GPT-4o, GPT-4o-mini), Anthropic (Claude 3.5 Sonnet/Haiku), Google (Gemini 1.5 Pro/Flash), and Mistral. Calculate input/output token costs, cached tokens, and batch discounts.',
+                'uk_meta_description' => 'Free AI token cost calculator for developers. Compare 2026 pricing across OpenAI, Anthropic, Google, Mistral, and custom models. Supports USD ($) and GBP (£) with cached token and batch discounts.',
+                'short_description' => 'Calculate API costs for GPT-4o, Claude 3.5, Gemini 1.5, and other LLMs. Compare input/output token pricing with cached/batch discounts.',
+                'uk_short_description' => 'Estimate LLM API costs across major providers with 2026 pricing in USD and GBP.',
+                'category' => 'everyday',
+                'category_label' => 'Everyday & Sports',
+                'badge' => 'New',
+                'icon' => 'cpu',
+                'keywords' => ['AI token cost', 'LLM pricing', 'OpenAI pricing', 'Anthropic pricing', 'Claude pricing', 'Gemini pricing', 'GPT-4o cost', 'token calculator', 'API cost'],
+                'related' => ['percentage-calculator', 'compound-interest-calculator', 'hourly-to-salary-calculator', 'freelance-tax-estimator'],
+                'content' => [
+                    'intro' => 'As AI-powered features become standard in apps, SaaS products, and internal tools, estimating LLM API costs is critical for budgeting and pricing. Token pricing varies wildly across providers: GPT-4o charges $2.50/1M input + $10/1M output; GPT-4o-mini is $0.15/1M + $0.60/1M; Claude 3.5 Sonnet is $3/1M + $15/1M; Gemini 1.5 Flash is $0.075/1M + $0.30/1M. Many providers offer 50%–75% discounts on cached prompt tokens and 50% discounts on batch/async processing. Our calculator lets you compare models side-by-side, model cached vs. fresh tokens, and project monthly costs at scale.',
+                    'how_to_use' => [
+                        'Select an AI Provider/Model preset (OpenAI GPT-4o, GPT-4o-mini, Anthropic Claude 3.5 Sonnet/Haiku, Google Gemini 1.5 Pro/Flash, Mistral Large/Small, or Custom).',
+                        'Enter your Estimated Monthly Input Tokens (tokens sent to the model) and Output Tokens (tokens generated by the model).',
+                        'Optionally enable Cached Prompt Tokens % (e.g., 50% if using prompt caching on repeated system prompts) and Batch/Async Discount % (50% for OpenAI/Anthropic batch APIs).',
+                        'Toggle currency between USD ($) and GBP (£) — GBP rates use a configurable USD/GBP exchange rate (default 0.79).',
+                        'Review the Monthly Cost Breakdown: input cost, output cost, cached savings, batch savings, and total.',
+                        'Use the "Compare Models" view to see all providers side-by-side for your token volumes.',
+                    ],
+                    'formula_title' => 'LLM API Cost Formula (2026 Pricing)',
+                    'formula' => 'Input Cost = (Input Tokens / 1,000,000) × Input Price × (1 − Cached% × Cached Discount)  |  Output Cost = (Output Tokens / 1,000,000) × Output Price × (1 − Batch Discount)  |  Total = Input Cost + Output Cost',
+                    'formula_notes' => '2026 reference prices (per 1M tokens): GPT-4o $2.50/$10.00; GPT-4o-mini $0.15/$0.60; GPT-4-turbo $10.00/$30.00; Claude 3.5 Sonnet $3.00/$15.00; Claude 3.5 Haiku $0.25/$1.25; Claude 3 Opus $15.00/$75.00; Gemini 1.5 Pro $1.25/$5.00; Gemini 1.5 Flash $0.075/$0.30; Mistral Large 2 $2.00/$6.00; Mistral Small $0.20/$0.60. Cached prompt discount: OpenAI 50%, Anthropic 90% (on cache write), Google 75%. Batch discount: OpenAI 50%, Anthropic 50%. Prices change frequently — verify on provider pricing pages before budgeting.',
+                    'example_title' => 'Worked Example: Chat App with 10M Input / 2M Output Tokens/Month',
+                    'example' => 'A chat application sends 10M input tokens and receives 2M output tokens monthly. With GPT-4o-mini ($0.15/$0.60): Input = 10 × $0.15 = $1.50; Output = 2 × $0.60 = $1.20; Total = $2.70/mo. With GPT-4o ($2.50/$10): Input = 10 × $2.50 = $25; Output = 2 × $10 = $20; Total = $45/mo. With 50% cached prompts on GPT-4o: Input = 10 × $2.50 × 0.5 = $12.50; Total = $32.50/mo (28% savings). With Claude 3.5 Haiku ($0.25/$1.25): Total = $5.00/mo. At £/$ 0.79, GPT-4o-mini costs ~£2.13/mo vs GPT-4o ~£35.55/mo.',
+                    'faqs' => [
+                        [
+                            'question' => 'How accurate are these prices?',
+                            'answer' => 'Prices are based on publicly announced 2026 rates from each provider. They can change without notice (e.g., OpenAI dropped GPT-4o prices in August 2024). Always verify on the provider\'s official pricing page before making financial commitments.',
+                        ],
+                        [
+                            'question' => 'What are "cached tokens" and how do they save money?',
+                            'answer' => 'Cached tokens let you reuse a large system prompt (e.g., your app\'s instructions, few-shot examples, RAG context) across many API calls without paying full price each time. OpenAI caches the prompt prefix and charges 50% for cached input tokens. Anthropic charges 10% for cache writes and 50% for cache reads. Google offers 75% off cached tokens.',
+                        ],
+                        [
+                            'question' => 'Should I use batch/async APIs for cost savings?',
+                            'answer' => 'If your workload tolerates latency (minutes to 24 hours), batch APIs offer 50% off both input and output tokens on OpenAI and Anthropic. Ideal for bulk classification, summarization, embedding generation, and offline processing. Not suitable for real-time chat.',
+                        ],
+                        [
+                            'question' => 'How do I estimate tokens for my use case?',
+                            'answer' => 'Rough rule: 1 token ≈ 0.75 English words ≈ 4 characters. A typical chat message is 50–200 tokens. Use the provider\'s tokenizer (e.g., tiktoken for OpenAI) on your actual prompts for precise counts. This calculator accepts raw token counts — pair it with a tokenizer tool for best results.',
                         ],
                     ],
                 ],

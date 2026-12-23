@@ -21,10 +21,10 @@ class CalcHubRoutesTest extends TestCase
         $uk->assertSee('hreflang="en-US"', false);
     }
 
-    public function test_all_fifteen_calculators_render_in_us_and_uk_modes(): void
+    public function test_all_nineteen_calculators_render_in_us_and_uk_modes(): void
     {
         $calculators = CalculatorRegistry::all();
-        $this->assertCount(15, $calculators);
+        $this->assertCount(19, $calculators);
 
         foreach ($calculators as $calc) {
             $slug = $calc['slug'];

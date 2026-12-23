@@ -253,7 +253,7 @@ onUnmounted(() => {
                             type="button"
                             @click="mobileMenuOpen = !mobileMenuOpen"
                             aria-label="Toggle navigation menu"
-                            class="flex lg:hidden h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200"
+                            class="flex lg:hidden h-11 w-11 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200"
                         >
                             <X v-if="mobileMenuOpen" class="h-5 w-5" />
                             <Menu v-else class="h-5 w-5" />
@@ -273,19 +273,19 @@ onUnmounted(() => {
                         v-model="searchQuery"
                         type="search"
                         placeholder="Search calculators…"
-                        class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 py-2 pl-9 pr-3 text-sm"
+                        class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 py-3 pl-9 pr-3 text-base font-medium"
                     />
                 </div>
 
-                <div class="flex items-center gap-2">
-                    <Globe class="h-4 w-4 text-slate-400" />
+                <div class="flex flex-wrap items-center gap-2">
+                    <Globe class="h-4 w-4 text-slate-400 shrink-0" />
                     <button
                         v-for="r in Object.values(regions)"
                         :key="r.code"
                         type="button"
                         @click="handleRegionChange(r.code)"
                         :class="[
-                            'rounded-lg px-2.5 py-1 text-xs font-semibold transition',
+                            'rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer min-h-[44px]',
                             region === r.code
                                 ? 'bg-brand-600 text-white'
                                 : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300',
@@ -304,7 +304,7 @@ onUnmounted(() => {
                         :key="calc.slug"
                         :href="`${routePrefix}/calculators/${calc.slug}`"
                         @click="mobileMenuOpen = false"
-                        class="block rounded-xl px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                        class="block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 min-h-[44px] flex items-center"
                     >
                         {{ calc.name }}
                     </Link>
@@ -349,7 +349,7 @@ onUnmounted(() => {
                                     type="button"
                                     @click="handleRegionChange(r.code)"
                                     :class="[
-                                        'rounded-lg px-2.5 py-1 text-xs font-semibold transition cursor-pointer',
+                                        'rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer min-h-[44px]',
                                         region === r.code
                                             ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
                                             : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white',

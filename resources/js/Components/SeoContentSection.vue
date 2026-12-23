@@ -10,19 +10,19 @@ const props = defineProps({
     routePrefix: { type: String, default: '' },
 });
 
-const openFaq = ref(0);
+const openFaq = ref(-1);
 const toggleFaq = (idx) => {
     openFaq.value = openFaq.value === idx ? -1 : idx;
 };
 </script>
 
 <template>
-    <div class="mt-8 space-y-8">
+    <div class="mt-8 space-y-8 px-4 sm:px-6">
         <!-- In-content AdSense slot between Calculator and Editorial Guide -->
         <AdSlot variant="in-content" label="Sponsored · In-Content Ad Slot" />
 
         <!-- Structured SEO Guide -->
-        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-xs space-y-8">
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 md:p-8 shadow-xs space-y-8">
             <div class="prose prose-slate dark:prose-invert max-w-none">
                 <p class="text-base leading-relaxed text-slate-600 dark:text-slate-300">
                     {{ content.intro }}
@@ -32,7 +32,7 @@ const toggleFaq = (idx) => {
             <!-- How to Use -->
             <section class="space-y-3">
                 <div class="flex items-center gap-2.5">
-                    <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400">
+                    <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400">
                         <BookOpen class="h-4 w-4" />
                     </div>
                     <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -56,18 +56,18 @@ const toggleFaq = (idx) => {
             <!-- Formula Used -->
             <section class="space-y-3">
                 <div class="flex items-center gap-2.5">
-                    <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
+                    <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
                         <Calculator class="h-4 w-4" />
                     </div>
                     <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                         Formula Used
                     </h2>
                 </div>
-                <div class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-950/70 p-4 sm:p-5">
+                <div class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-950/70 p-4 sm:p-5 overflow-hidden">
                     <div class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2">
                         {{ content.formula_title }}
                     </div>
-                    <code class="block text-sm sm:text-base font-mono font-semibold text-brand-700 dark:text-brand-300 break-words">
+                    <code class="block text-sm sm:text-base font-mono font-semibold text-brand-700 dark:text-brand-300 break-words overflow-x-auto whitespace-pre-wrap">
                         {{ content.formula }}
                     </code>
                     <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -79,7 +79,7 @@ const toggleFaq = (idx) => {
             <!-- Worked Example -->
             <section class="space-y-3">
                 <div class="flex items-center gap-2.5">
-                    <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400">
+                    <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400">
                         <Lightbulb class="h-4 w-4" />
                     </div>
                     <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -99,7 +99,7 @@ const toggleFaq = (idx) => {
             <!-- Frequently Asked Questions -->
             <section class="space-y-3 pt-2">
                 <div class="flex items-center gap-2.5">
-                    <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400">
+                    <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400">
                         <HelpCircle class="h-4 w-4" />
                     </div>
                     <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -113,19 +113,19 @@ const toggleFaq = (idx) => {
                             type="button"
                             :aria-expanded="openFaq === idx"
                             @click="toggleFaq(idx)"
-                            class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-sm sm:text-[15px] text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50 transition cursor-pointer"
+                            class="flex w-full items-center justify-between gap-4 px-4 sm:px-5 py-4 text-left font-semibold text-sm sm:text-[15px] text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50 transition cursor-pointer min-h-[44px]"
                         >
-                            <span>{{ faq.question }}</span>
+                            <span class="pr-4">{{ faq.question }}</span>
                             <ChevronDown
                                 :class="[
-                                    'h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200',
+                                    'h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 flex-shrink-0',
                                     openFaq === idx ? 'rotate-180 text-brand-600' : '',
                                 ]"
                             />
                         </button>
                         <div
                             v-show="openFaq === idx"
-                            class="px-5 pb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300"
+                            class="px-4 sm:px-5 pb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300"
                         >
                             {{ faq.answer }}
                         </div>
@@ -139,7 +139,7 @@ const toggleFaq = (idx) => {
             <h2 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
                 Related Calculators
             </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <Link
                     v-for="item in related"
                     :key="item.slug"

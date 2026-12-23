@@ -25,6 +25,8 @@ import {
     HeartPulse,
     Utensils,
     Tag,
+    X,
+    Filter,
 } from 'lucide-vue-next';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import { useLocale } from '@/composables/useLocale';
@@ -39,6 +41,8 @@ const props = defineProps({
 const { isUK } = useLocale(props.region);
 const routePrefix = computed(() => (props.region === 'UK' ? '/uk' : ''));
 const query = ref('');
+const activeCategory = ref('all');
+const showSearchResults = ref(false);
 
 const iconMap = {
     home: Home,
@@ -61,20 +65,36 @@ const iconMap = {
     tag: Tag,
 };
 
+const categoryTabs = computed(() => [
+    { id: 'all', label: 'All Calculators', icon: Home },
+    { id: 'finance', label: 'Finance & Mortgage', icon: Landmark },
+    { id: 'freelance', label: 'Freelance & Tax', icon: Receipt },
+    { id: 'salary', label: 'Salary & Work', icon: Briefcase },
+    { id: 'everyday', label: 'Everyday & Tech', icon: Compass },
+]);
+
 const filteredCalculators = computed(() => {
     const q = query.value.trim().toLowerCase();
-    if (!q) return props.calculators;
-    return props.calculators.filter(
+    let calcs = props.calculators;
+    
+    if (activeCategory.value !== 'all') {
+        calcs = calcs.filter(c => c.category === activeCategory.value);
+    }
+    
+    if (!q) return calcs;
+    
+    return calcs.filter(
         (c) =>
             c.name.toLowerCase().includes(q) ||
             c.short_description.toLowerCase().includes(q) ||
+            (c.uk_short_description || '').toLowerCase().includes(q) ||
             (c.keywords || []).some((k) => k.toLowerCase().includes(q))
     );
 });
 
 const calcsInCat = (catId) => filteredCalculators.value.filter((c) => c.category === catId);
 
-const quickTags = ['Mortgage', 'Auto Loan', 'BMI', 'Tip', 'Discount', 'Stripe Fee', 'UK VAT', 'Salary'];
+const quickTags = ['Mortgage', 'Auto Loan', 'BMI', 'Tip', 'Discount', 'Stripe Fee', 'UK VAT', 'Salary', 'SDLT', 'AI Tokens', 'Freelance Tax'];
 </script>
 
 <template>
@@ -85,70 +105,105 @@ const quickTags = ['Mortgage', 'Auto Loan', 'BMI', 'Tip', 'Discount', 'Stripe Fe
 
     <AppLayout>
         <!-- Hero Section -->
-        <section class="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white via-brand-50/40 to-slate-50 dark:from-slate-900 dark:via-brand-950/30 dark:to-slate-950 px-6 py-12 sm:px-10 sm:py-16 text-center shadow-xs">
+        <section class="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white via-brand-50/40 to-slate-50 dark:from-slate-900 dark:via-brand-950/30 dark:to-slate-950 px-4 sm:px-6 py-10 sm:py-14 text-center shadow-xs animate-fade-in">
             <div class="mx-auto max-w-3xl">
-                <div class="inline-flex items-center gap-2 rounded-full border border-brand-200 dark:border-brand-800 bg-white/80 dark:bg-slate-900/80 px-3.5 py-1 text-xs font-semibold text-brand-700 dark:text-brand-300 mb-5">
+                <div class="inline-flex items-center gap-2 rounded-full border border-brand-200 dark:border-brand-800 bg-white/80 dark:bg-slate-900/80 px-3 py-1 text-xs font-semibold text-brand-700 dark:text-brand-300 mb-5 animate-slide-up">
                     <span>{{ props.region === 'UK' ? '🇬🇧 UK Edition (GBP £ · DD/MM/YYYY)' : '🇺🇸 US & UK Ready · 100% Free & Private' }}</span>
                 </div>
 
-                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight animate-slide-up delay-100">
                     {{ props.region === 'UK'
                         ? 'Smart Financial & Tax Calculators Built for the UK'
                         : 'Fast, Free Calculators for Finance, Tax & Everyday Math' }}
                 </h1>
 
-                <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+                <p class="mt-4 text-sm sm:text-base md:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto animate-slide-up delay-200">
                     {{ props.region === 'UK'
                         ? 'Estimate mortgage repayments, UK VAT (20%/5%), Stripe UK fees, hourly to annual salary (£), and compound ISA growth instantaneously in your browser.'
                         : 'Plan mortgages, compound investments, freelance payment fees, VAT/GST, hourly wages, and everyday calculations — zero sign-ups, zero server delays.' }}
                 </p>
 
-                <!-- Quick Search Box -->
-                <div class="mt-8 mx-auto max-w-xl relative">
-                    <Search class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
-                    <input
-                        v-model="query"
-                        type="search"
-                        placeholder="Search mortgage, Stripe fee, VAT, salary, age…"
-                        aria-label="Search all calculators"
-                        class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 py-3.5 pl-12 pr-4 text-base text-slate-900 dark:text-white shadow-sm focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15"
-                    />
-                </div>
+                <!-- Search & Filter Bar -->
+                <div class="mt-8 mx-auto max-w-2xl animate-slide-up delay-300">
+                    <div class="relative">
+                        <div class="absolute left-4 top-1/2 -translate-y-1/2 z-10 pointer-events-none">
+                            <Search class="h-5 w-5 text-slate-400" />
+                        </div>
+                        <input
+                            v-model="query"
+                            type="search"
+                            placeholder="Search mortgage, Stripe fee, VAT, salary, age…"
+                            aria-label="Search all calculators"
+                            @focus="showSearchResults = true"
+                            @blur="setTimeout(() => showSearchResults = false, 200)"
+                            class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 py-3.5 pl-12 pr-12 text-base font-medium text-slate-900 dark:text-white shadow-sm focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15 transition"
+                        />
+                        <button
+                            v-if="query"
+                            @click="query = ''"
+                            class="absolute right-4 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                            aria-label="Clear search"
+                        >
+                            <X class="h-5 w-5 text-slate-400" />
+                        </button>
+                    </div>
 
-                <!-- Quick Suggestion Pills -->
-                <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
-                    <button
-                        v-for="tag in quickTags"
-                        :key="tag"
-                        type="button"
-                        @click="query = query === tag ? '' : tag"
-                        :class="[
-                            'rounded-full px-3 py-1 text-xs font-medium transition cursor-pointer',
-                            query === tag
-                                ? 'bg-brand-600 text-white'
-                                : 'bg-white/90 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-brand-400',
-                        ]"
-                    >
-                        {{ tag }}
-                    </button>
+                    <!-- Category Tabs -->
+                    <div class="mt-4 flex flex-wrap gap-2 justify-center" role="tablist" aria-label="Calculator categories">
+                        <button
+                            v-for="tab in categoryTabs"
+                            :key="tab.id"
+                            type="button"
+                            role="tab"
+                            :aria-selected="activeCategory === tab.id"
+                            @click="activeCategory = tab.id; query = ''"
+                            :class="[
+                                'inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200 cursor-pointer min-h-[44px]',
+                                activeCategory === tab.id
+                                    ? 'bg-brand-600 text-white shadow-sm'
+                                    : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/20',
+                            ]"
+                        >
+                            <component :is="iconMap[tab.icon] || Home" class="h-4 w-4" />
+                            {{ tab.label }}
+                        </button>
+                    </div>
+
+                    <!-- Quick Suggestion Pills -->
+                    <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+                        <button
+                            v-for="tag in quickTags"
+                            :key="tag"
+                            type="button"
+                            @click="query = query === tag ? '' : tag"
+                            :class="[
+                                'rounded-full px-3 py-1.5 text-xs font-medium transition cursor-pointer min-h-[44px]',
+                                query === tag
+                                    ? 'bg-brand-600 text-white'
+                                    : 'bg-white/90 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-brand-400',
+                            ]"
+                        >
+                            {{ tag }}
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- Categorized Calculator Grid -->
-        <div class="mt-12 space-y-12">
+        <div class="mt-10 space-y-10 animate-fade-in">
             <template v-if="filteredCalculators.length">
-                <section v-for="cat in categories" :key="cat.id" v-show="calcsInCat(cat.id).length > 0" class="space-y-4">
+                <section v-for="cat in categories" :key="cat.id" v-show="calcsInCat(cat.id).length > 0" class="space-y-4 animate-slide-up stagger">
                     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
                         <div class="flex items-center gap-3">
-                            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400">
                                 <component :is="iconMap[cat.icon] || Landmark" class="h-5 w-5" />
                             </span>
-                            <div>
-                                <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                            <div class="min-w-0">
+                                <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white truncate">
                                     {{ cat.name }}
                                 </h2>
-                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 truncate">
                                     {{ cat.description }}
                                 </p>
                             </div>
@@ -160,11 +215,11 @@ const quickTags = ['Mortgage', 'Auto Loan', 'BMI', 'Tip', 'Discount', 'Stripe Fe
                             v-for="calc in calcsInCat(cat.id)"
                             :key="calc.slug"
                             :href="`${routePrefix}/calculators/${calc.slug}`"
-                            class="group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-md"
+                            class="group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-lg"
                         >
                             <div>
                                 <div class="flex items-start justify-between gap-2">
-                                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-brand-600 dark:text-brand-400 group-hover:bg-brand-600 group-hover:text-white transition">
+                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-brand-600 dark:text-brand-400 group-hover:bg-brand-600 group-hover:text-white transition">
                                         <component :is="iconMap[calc.icon] || Landmark" class="h-5 w-5" />
                                     </span>
                                     <span
@@ -207,10 +262,10 @@ const quickTags = ['Mortgage', 'Auto Loan', 'BMI', 'Tip', 'Discount', 'Stripe Fe
         </div>
 
         <!-- Why Use Our Free Calculators Section -->
-        <section class="mt-16 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 sm:p-10 shadow-xs">
-            <div class="max-w-2xl mb-8">
+        <section class="mt-14 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 md:p-10 shadow-xs animate-fade-in">
+            <div class="max-w-2xl mb-8 text-center">
                 <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                    Why Use SmartCalcTech’s Free Calculators?
+                    Why Use SmartCalcTech's Free Calculators?
                 </h2>
                 <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
                     Designed for speed, clarity, and everyday accuracy across the United States, United Kingdom, and worldwide.
@@ -218,8 +273,8 @@ const quickTags = ['Mortgage', 'Auto Loan', 'BMI', 'Tip', 'Discount', 'Stripe Fe
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="space-y-2">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400">
+                <div class="space-y-2 group">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 group-hover:scale-110 transition-transform duration-300">
                         <Zap class="h-5 w-5" />
                     </div>
                     <h3 class="font-bold text-slate-900 dark:text-white">Instant Results</h3>
@@ -228,8 +283,8 @@ const quickTags = ['Mortgage', 'Auto Loan', 'BMI', 'Tip', 'Discount', 'Stripe Fe
                     </p>
                 </div>
 
-                <div class="space-y-2">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
+                <div class="space-y-2 group">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform duration-300">
                         <ShieldCheck class="h-5 w-5" />
                     </div>
                     <h3 class="font-bold text-slate-900 dark:text-white">100% Private</h3>
@@ -238,8 +293,8 @@ const quickTags = ['Mortgage', 'Auto Loan', 'BMI', 'Tip', 'Discount', 'Stripe Fe
                     </p>
                 </div>
 
-                <div class="space-y-2">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400">
+                <div class="space-y-2 group">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform duration-300">
                         <Globe class="h-5 w-5" />
                     </div>
                     <h3 class="font-bold text-slate-900 dark:text-white">US, UK &amp; Global Ready</h3>
@@ -248,8 +303,8 @@ const quickTags = ['Mortgage', 'Auto Loan', 'BMI', 'Tip', 'Discount', 'Stripe Fe
                     </p>
                 </div>
 
-                <div class="space-y-2">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400">
+                <div class="space-y-2 group">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 group-hover:scale-110 transition-transform duration-300">
                         <Smartphone class="h-5 w-5" />
                     </div>
                     <h3 class="font-bold text-slate-900 dark:text-white">Mobile-First &amp; Accessible</h3>
