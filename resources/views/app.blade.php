@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="google-site-verification" content="EzKGDe7nMDF5sVWvIbOYGVuV6Db-grkGKdyxscr7rJg" />
+    <meta name="msvalidate.01" content="BE9F3F3679031C0476481D8CC30B61F4" />
 
     <title inertia>{{ $seo['title'] ?? 'SmartCalcTech — Free Online Finance, Tax & Everyday Calculators' }}</title>
     <meta name="description" content="{{ $seo['description'] ?? 'Fast, accurate, 100% browser-based calculators for US, UK & Canada users. Mortgage, auto loan, compound interest, BMI, Stripe fees, VAT/GST, salary, tip, and more.' }}">
