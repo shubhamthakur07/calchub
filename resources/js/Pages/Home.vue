@@ -94,7 +94,7 @@ const filteredCalculators = computed(() => {
 
 const calcsInCat = (catId) => filteredCalculators.value.filter((c) => c.category === catId);
 
-const quickTags = ['Mortgage', 'Auto Loan', 'BMI', 'Tip', 'Discount', 'Stripe Fee', 'UK VAT', 'Salary', 'SDLT', 'AI Tokens', 'Freelance Tax'];
+const quickTags = ['Mortgage', 'No Tax on Tips', 'No Tax on Overtime', 'Auto Loan', 'BMI', 'Tip', 'Stripe Fee', 'UK VAT', 'Salary', 'SDLT', 'Freelance Tax'];
 </script>
 
 <template>

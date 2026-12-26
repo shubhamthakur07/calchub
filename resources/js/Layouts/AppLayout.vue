@@ -15,6 +15,7 @@ import {
 import { useLocale } from '@/composables/useLocale';
 import { useTheme } from '@/composables/useTheme';
 import AdSlot from '@/Components/AdSlot.vue';
+import BuyMeACoffeeButton from '@/Components/BuyMeACoffeeButton.vue';
 
 const props = defineProps({
     showTopAd: { type: Boolean, default: true },
@@ -437,9 +438,12 @@ onUnmounted(() => {
 
                 <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
                     <p>© {{ new Date().getFullYear() }} SmartCalcTech (smartcalctech.com). All rights reserved. Calculations run 100% locally in your browser.</p>
-                    <p class="text-center sm:text-right">
-                        For informational purposes only — not financial, legal, or tax advice.
-                    </p>
+                    <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3">
+                        <BuyMeACoffeeButton variant="button" />
+                        <p class="text-center sm:text-right">
+                            For informational purposes only — not financial, legal, or tax advice.
+                        </p>
+                    </div>
                 </div>
             </div>
         </footer>

@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue';
+import { Link } from '@inertiajs/vue3';
 import CalculatorLayout from '@/Components/CalculatorLayout.vue';
 import NumberInput from '@/Components/NumberInput.vue';
 import CopyResetBar from '@/Components/CopyResetBar.vue';
@@ -14,6 +15,7 @@ const props = defineProps({
 });
 
 const { activeCurrency, fmtCurrency } = useLocale(props.region);
+const routePrefix = computed(() => (props.region === 'UK' ? '/uk' : ''));
 
 const billAmount = ref(120);
 const tipPercent = ref(props.region === 'UK' ? 12.5 : 18);
@@ -54,6 +56,18 @@ const copyText = computed(() =>
 
 <template>
     <CalculatorLayout :calculator="calculator" :related="related" :seo="seo" :region="region">
+        <div class="mb-6 rounded-xl border border-brand-200 dark:border-brand-800/60 bg-brand-50/70 dark:bg-brand-950/30 px-4 py-3 text-xs sm:text-sm text-brand-900 dark:text-brand-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span>
+                This tool splits restaurant bill tips (15%, 18%, 20%). Looking for the US federal tax deduction on tip income?
+            </span>
+            <Link
+                :href="`${routePrefix}/calculators/no-tax-on-tips-calculator`"
+                class="font-semibold text-brand-700 dark:text-brand-300 underline underline-offset-2 whitespace-nowrap hover:text-brand-800 dark:hover:text-brand-100"
+            >
+                No Tax on Tips Calculator →
+            </Link>
+        </div>
+
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div class="space-y-5">
                 <NumberInput

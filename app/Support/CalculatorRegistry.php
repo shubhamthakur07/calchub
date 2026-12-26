@@ -559,7 +559,7 @@ class CalculatorRegistry
                 'badge' => 'Popular',
                 'icon' => 'clock',
                 'keywords' => ['hourly to salary', 'annual salary', 'wage converter', 'bi-weekly', 'gross pay', 'freelance rate', 'UK salary'],
-                'related' => ['percentage-calculator', 'mortgage-calculator', 'stripe-fee-calculator', 'compound-interest-calculator', 'freelance-tax-estimator'],
+                'related' => ['no-tax-on-overtime-calculator', 'freelance-tax-estimator', 'percentage-calculator', 'no-tax-on-tips-calculator'],
                 'content' => [
                     'intro' => 'Comparing a salaried offer to an hourly contract is frustrating when the numbers don\'t line up. This converter translates any hourly rate into annual, monthly, bi-weekly, weekly, and daily gross pay—so you can evaluate US and UK job offers on equal footing. Adjust hours/week and paid weeks/year to match reality (contractors don\'t get paid vacation).',
                     'how_to_use' => [
@@ -939,7 +939,7 @@ class CalculatorRegistry
                 'badge' => 'New',
                 'icon' => 'utensils',
                 'keywords' => ['tip calculator', 'bill split', 'gratuity', 'restaurant tip', '15%', '18%', '20%', 'service charge'],
-                'related' => ['discount-sales-tax-calculator', 'percentage-calculator', 'vat-gst-calculator', 'age-calculator'],
+                'related' => ['no-tax-on-tips-calculator', 'discount-sales-tax-calculator', 'percentage-calculator', 'vat-gst-calculator'],
                 'content' => [
                     'intro' => 'Splitting a restaurant bill shouldn\'t require a math degree. This calculator gives you US presets (15%, 18%, 20%, 25%) and UK presets (10%, 12.5%, 15%, 20%), plus a round-up option for clean cash/Venmo/Monzo payments. Enter the pre-tax subtotal, pick your tip, set the headcount, and everyone knows what they owe.',
                     'how_to_use' => [
@@ -1303,6 +1303,135 @@ class CalculatorRegistry
                         [
                             'question' => 'What\'s the difference between input and output token pricing?',
                             'answer' => 'Input tokens = what you send to the model (prompts, context, RAG docs). Output tokens = what the model generates back. Output is typically 3–5x more expensive because generation is compute-heavy.',
+                        ],
+                    ],
+                ],
+            ],
+
+            // 20. No Tax on Tips Calculator (US Federal Deduction, 2025–2028)
+            [
+                'slug' => 'no-tax-on-tips-calculator',
+                'component' => 'NoTaxOnTipsCalculator',
+                'name' => 'No Tax on Tips Calculator',
+                'h1' => 'No Tax on Tips Calculator (2025–2028 Federal Deduction)',
+                'uk_h1' => 'US No Tax on Tips Calculator (2025–2028 Deduction)',
+                'meta_title' => 'No Tax on Tips Calculator (2025–2028) — Estimate IRS Tip Deduction & Savings | SmartCalcTech',
+                'uk_meta_title' => 'US No Tax on Tips Calculator (2025–2028) — Federal Deduction Estimator | SmartCalcTech',
+                'meta_description' => 'Estimate your federal income tax savings under the US No Tax on Tips deduction (2025–2028). Models the $25,000 cap, MAGI phaseout ($150k/$300k), filing status, and FICA rules.',
+                'uk_meta_description' => 'Estimate US federal income tax savings under the 2025–2028 No Tax on Tips deduction. Includes the $25,000 cap, MAGI phaseout, and FICA clarification.',
+                'short_description' => 'Estimate your US federal tax savings on qualified tips ($25,000 cap, MAGI phaseout, 2025–2028).',
+                'uk_short_description' => 'Estimate US federal income tax savings on qualified tip income under 2025–2028 IRS rules.',
+                'category' => 'freelance',
+                'category_label' => 'Freelance & Tax',
+                'badge' => 'New',
+                'icon' => 'wallet',
+                'keywords' => ['no tax on tips', 'tip tax deduction', 'IRS tip deduction', 'OBBBA', 'qualified tips', '25000 tip deduction', '2025', '2026', 'MAGI phaseout', 'federal tax savings', 'W-2 tips', 'FICA'],
+                'related' => ['no-tax-on-overtime-calculator', 'hourly-to-salary-calculator', 'freelance-tax-estimator', 'tip-calculator'],
+                'content' => [
+                    'intro' => 'This is NOT a restaurant bill tip splitter—it estimates your federal income tax savings under the US "No Tax on Tips" deduction enacted for tax years 2025 through 2028. Eligible workers who receive voluntary, reported tips can deduct up to $25,000 per tax return from federal taxable income. Even though it is nicknamed "no tax on tips," it is a federal income tax deduction only: Social Security and Medicare (FICA) taxes and most state income taxes still apply.',
+                    'how_to_use' => [
+                        'Choose your filing status (Single / Head of Household, Married Filing Jointly, or Married Filing Separately—note that MFS is ineligible).',
+                        'Select whether you are a W-2 employee or self-employed (self-employed deductions cannot exceed net business income).',
+                        'Enter your total annual qualified voluntary tips reported on W-2, 1099-NEC/MISC/K, or Form 4137. Do not include mandatory service charges or auto-gratuities.',
+                        'Enter your Modified Adjusted Gross Income (MAGI) to apply the IRS phaseout ($150,000 Single / $300,000 Married Filing Jointly).',
+                        'Select your marginal federal income tax bracket (10% to 37%) to estimate your annual federal tax savings.',
+                        'Review your allowed deduction, phaseout reduction, estimated federal savings, and the FICA/state taxes that still apply.',
+                    ],
+                    'formula_title' => 'No Tax on Tips Deduction Formula (2025–2028)',
+                    'formula' => 'Allowed Deduction = max(0, min(Qualified Tips, $25,000, Self-Employed Net Cap) − Phaseout)  |  Est. Federal Savings = Allowed Deduction × Marginal Rate',
+                    'formula_notes' => 'Phaseout reduces the deduction by $100 for each $1,000 (or fraction thereof) of MAGI above $150,000 (Single/HOH) or $300,000 (Married Filing Jointly). The $25,000 cap is per tax return—joint filers share a single $25,000 cap even if both spouses earn tips. Married Filing Separately filers receive $0.',
+                    'example_title' => 'Worked Example: Server Earning $18,000 in Reported Tips',
+                    'example' => 'A single server with $52,000 total MAGI (including $18,000 in qualified reported tips) is well below the $150,000 phaseout threshold. They can deduct the full $18,000 from federal taxable income. At a 12% marginal federal tax bracket, that saves about $2,160 in federal income tax. However, they still owe 7.65% employee FICA ($1,377) on those tips plus any applicable state income tax.',
+                    'tips' => [
+                        'Looking to split a restaurant bill? Use our separate Tip & Bill Split Calculator instead.',
+                        'Mandatory service charges and automatic large-party gratuities do NOT count as qualified tips—only voluntary customer tips count.',
+                        'Unreported cash tips are ineligible. Tips must appear on W-2, 1099-NEC/MISC/K, or Form 4137.',
+                        'Married couples must file jointly to claim the deduction, and the $25,000 cap applies per return (not per spouse).',
+                    ],
+                    'faqs' => [
+                        [
+                            'question' => 'Is this different from a restaurant bill tip calculator?',
+                            'answer' => 'Yes. A bill tip calculator helps diners figure out 15%, 18%, or 20% gratuity at a restaurant. This No Tax on Tips Calculator helps tipped workers estimate their US federal income tax deduction and savings under the 2025–2028 tax law.',
+                        ],
+                        [
+                            'question' => 'Does "No Tax on Tips" eliminate Social Security and Medicare (FICA) taxes?',
+                            'answer' => 'No. It is strictly a federal income tax deduction. Employees and self-employed workers still pay FICA (Social Security and Medicare) taxes on all tip income, and state or local income taxes may still apply depending on your state.',
+                        ],
+                        [
+                            'question' => 'What is the maximum deduction and who qualifies?',
+                            'answer' => 'Up to $25,000 per tax return for tax years 2025–2028. Only voluntary cash, card, check, or tip-pool gratuities in qualifying IRS occupations qualify. Mandatory service charges and auto-gratuities do not.',
+                        ],
+                        [
+                            'question' => 'How does the MAGI phaseout work?',
+                            'answer' => 'The deduction decreases by $100 for every $1,000 (or part thereof) your Modified Adjusted Gross Income exceeds $150,000 (Single/HOH) or $300,000 (Married Filing Jointly). It fully phases out at $400,000 (Single) or $550,000 (MFJ).',
+                        ],
+                        [
+                            'question' => 'Can I claim this if I take the standard deduction?',
+                            'answer' => 'Yes. The qualified tips deduction reduces your federal taxable income whether you take the standard deduction or itemize your deductions.',
+                        ],
+                    ],
+                ],
+            ],
+
+            // 21. No Tax on Overtime Calculator (US Federal Deduction, 2025–2028)
+            [
+                'slug' => 'no-tax-on-overtime-calculator',
+                'component' => 'NoTaxOnOvertimeCalculator',
+                'name' => 'No Tax on Overtime Calculator',
+                'h1' => 'No Tax on Overtime Calculator (2025–2028 Federal Deduction)',
+                'uk_h1' => 'US No Tax on Overtime Calculator (2025–2028 Deduction)',
+                'meta_title' => 'No Tax on Overtime Calculator (2025–2028) — FLSA Premium Deduction & Savings | SmartCalcTech',
+                'uk_meta_title' => 'US No Tax on Overtime Calculator (2025–2028) — Federal Deduction Estimator | SmartCalcTech',
+                'meta_description' => 'Calculate your US federal income tax savings under the No Tax on Overtime deduction (2025–2028). Computes only the FLSA 0.5x premium, $12,500/$25,000 caps, and MAGI phaseouts.',
+                'uk_meta_description' => 'Estimate US federal income tax savings under the 2025–2028 No Tax on Overtime deduction. Includes FLSA premium calculation, caps, and MAGI phaseout.',
+                'short_description' => 'Estimate federal tax savings on the FLSA overtime premium ($12,500 / $25,000 cap, 2025–2028).',
+                'uk_short_description' => 'Estimate US federal income tax savings on qualified FLSA overtime premium pay (2025–2028).',
+                'category' => 'freelance',
+                'category_label' => 'Freelance & Tax',
+                'badge' => 'New',
+                'icon' => 'clock',
+                'keywords' => ['no tax on overtime', 'overtime tax deduction', 'IRS overtime deduction', 'FLSA overtime premium', 'time and a half tax', '12500 overtime deduction', '25000 overtime deduction', 'OBBBA', '2025', '2026', 'MAGI phaseout'],
+                'related' => ['no-tax-on-tips-calculator', 'hourly-to-salary-calculator', 'freelance-tax-estimator', 'percentage-calculator'],
+                'content' => [
+                    'intro' => 'Under the US "No Tax on Overtime" federal tax deduction (tax years 2025–2028), eligible W-2 hourly workers can deduct the qualified overtime premium portion of their pay from federal taxable income—up to $12,500 for single filers or $25,000 for married couples filing jointly. Crucially, ONLY the extra "half" in time-and-a-half pay (the 0.5× FLSA premium) qualifies—not your regular hourly wage for those hours. FICA payroll taxes and most state income taxes still apply.',
+                    'how_to_use' => [
+                        'Pick an input mode: enter your Regular Hourly Rate and Overtime Hours, OR enter your Total 1.5× Overtime Pay / exact W-2 Qualified Overtime Premium.',
+                        'Choose your filing status (Single / Head of Household: $12,500 cap; Married Filing Jointly: $25,000 cap; Married Filing Separately is ineligible).',
+                        'Enter your Modified Adjusted Gross Income (MAGI) to calculate any phaseout reduction above $150,000 (Single) or $300,000 (MFJ).',
+                        'Select your marginal federal income tax bracket (10% to 37%) to estimate annual federal income tax savings.',
+                        'Compare your total overtime pay, regular base portion (still taxed), qualified 0.5× premium, allowed deduction, and estimated savings.',
+                    ],
+                    'formula_title' => 'FLSA Overtime Premium & Deduction Formula (2025–2028)',
+                    'formula' => 'Qualified Premium = 0.5 × Regular Rate × Annual OT Hours  (or 1/3 of Total 1.5× OT Pay)  |  Allowed Deduction = max(0, min(Qualified Premium, Cap) − Phaseout)',
+                    'formula_notes' => 'Cap is $12,500 (Single / Head of Household) or $25,000 (Married Filing Jointly). Phaseout reduces the deduction by $100 per $1,000 (or fraction thereof) of MAGI above $150,000 (Single/HOH) or $300,000 (MFJ). Deduction reaches $0 at $275,000 (Single) or $550,000 (MFJ).',
+                    'example_title' => 'Worked Example: $30/hr Worker Averaging 8 Overtime Hours/Week',
+                    'example' => 'At $30/hr regular rate, your 1.5× overtime rate is $45/hr. Working 8 OT hours/week for 50 weeks (400 OT hours) earns $18,000 in total overtime pay. Only the $15/hr FLSA premium portion qualifies: 400 × $15 = $6,000 qualified deduction (the other $12,000 is regular base pay and remains taxable). At a 22% marginal federal tax bracket, that saves about $1,320 in federal income tax. Employee FICA (7.65%) still applies to the full $18,000.',
+                    'tips' => [
+                        'Double-time or employer-voluntary overtime beyond the FLSA 0.5× requirement generally only qualifies for the federal 0.5× premium portion.',
+                        'Exempt salaried employees and 1099 independent contractors generally do not qualify for FLSA overtime.',
+                        'Check Box 14 or your employer\'s W-2 reporting statement for your exact qualified overtime premium amount.',
+                        'Pair this with our Hourly to Salary Calculator to estimate your total annual gross pay.',
+                    ],
+                    'faqs' => [
+                        [
+                            'question' => 'Is ALL of my overtime pay tax-free?',
+                            'answer' => 'No. Only the FLSA overtime premium—the extra "half" in time-and-a-half pay (1/3 of total 1.5× overtime pay)—is deductible. Your regular base hourly rate for those hours is still fully taxed as ordinary income.',
+                        ],
+                        [
+                            'question' => 'What is the maximum annual deduction?',
+                            'answer' => '$12,500 per year for Single or Head of Household filers, and $25,000 per year for Married Filing Jointly (combined). Married Filing Separately filers are not eligible.',
+                        ],
+                        [
+                            'question' => 'Do I still pay Social Security, Medicare, and state taxes on overtime?',
+                            'answer' => 'Yes. The deduction applies only to federal income tax. FICA payroll taxes (7.65% for employees) and applicable state/local income taxes still apply to 100% of your overtime earnings.',
+                        ],
+                        [
+                            'question' => 'When does the MAGI phaseout start?',
+                            'answer' => 'It starts at $150,000 MAGI for Single/HOH filers (phasing out completely at $275,000) and $300,000 MAGI for Married Filing Jointly (phasing out completely at $550,000), reducing by $100 for each $1,000 (or fraction thereof) over the threshold.',
+                        ],
+                        [
+                            'question' => 'How do I calculate the qualified premium if I only know total 1.5× overtime pay?',
+                            'answer' => 'Divide your total 1.5× overtime pay by 3. For example, if you earned $15,000 in total time-and-a-half overtime pay, $10,000 is your regular base pay and $5,000 is the qualified overtime premium.',
                         ],
                     ],
                 ],

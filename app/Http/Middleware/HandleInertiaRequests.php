@@ -39,6 +39,7 @@ class HandleInertiaRequests extends Middleware
                 'lang' => $isUk ? 'en-GB' : 'en-US',
                 'categories' => CalculatorRegistry::categories(),
                 'navCalculators' => CalculatorRegistry::summaryList(),
+                'supportUrl' => config('services.support.url', 'https://paypal.me/Thakur794'),
             ],
         ];
     }

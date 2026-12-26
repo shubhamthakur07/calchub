@@ -6,6 +6,7 @@ import AppLayout from '@/Layouts/AppLayout.vue';
 import AdSlot from '@/Components/AdSlot.vue';
 import SeoContentSection from '@/Components/SeoContentSection.vue';
 import ResultSummary from '@/Components/ResultSummary.vue';
+import BuyMeACoffeeButton from '@/Components/BuyMeACoffeeButton.vue';
 
 const props = defineProps({
     calculator: { type: Object, required: true },
@@ -71,6 +72,9 @@ const routePrefix = computed(() => (props.region === 'UK' ? '/uk' : ''));
                 <div v-if="showResultSummary && resultSummary && Object.keys(resultSummary).length" class="mt-6 animate-slide-up">
                     <ResultSummary v-bind="resultSummary" />
                 </div>
+
+                <!-- Subtle Dismissible Support Strip -->
+                <BuyMeACoffeeButton variant="strip" />
 
                 <!-- SEO Content, Formula, Example, FAQs, Related Links -->
                 <SeoContentSection
