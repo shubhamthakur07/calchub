@@ -173,6 +173,18 @@ onUnmounted(() => {
                                 </div>
                             </div>
                         </div>
+
+                        <Link
+                            href="/guides"
+                            :class="[
+                                'inline-flex items-center rounded-lg px-3 py-2 text-sm font-medium transition',
+                                page.url.startsWith('/guides')
+                                    ? 'bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 font-semibold'
+                                    : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800',
+                            ]"
+                        >
+                            Guides
+                        </Link>
                     </nav>
 
                     <!-- Right Controls: Search, Region, Currency, Theme -->
@@ -296,6 +308,16 @@ onUnmounted(() => {
                     </button>
                 </div>
 
+                <div class="border-t border-slate-100 dark:border-slate-800 pt-3">
+                    <Link
+                        href="/guides"
+                        @click="mobileMenuOpen = false"
+                        class="block rounded-xl px-3 py-2.5 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800 min-h-[44px] flex items-center"
+                    >
+                        Guides &amp; Tutorials
+                    </Link>
+                </div>
+
                 <div v-for="cat in categories" :key="cat.id" class="space-y-1">
                     <div class="text-xs font-bold uppercase tracking-wider text-slate-400 px-2 pt-2">
                         {{ cat.name }}
@@ -402,6 +424,11 @@ onUnmounted(() => {
                             Company &amp; Legal
                         </h3>
                         <ul class="space-y-2 text-sm">
+                            <li>
+                                <Link href="/guides" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition">
+                                    Guides &amp; Articles
+                                </Link>
+                            </li>
                             <li>
                                 <Link href="/about" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition">
                                     About Us

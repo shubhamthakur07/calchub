@@ -1,7 +1,7 @@
 <script setup>
-import { ref } from 'vue';
-import { Link } from '@inertiajs/vue3';
-import { ChevronDown, ArrowRight, BookOpen, Calculator, HelpCircle, Lightbulb } from 'lucide-vue-next';
+import { ref, computed } from 'vue';
+import { Link, usePage } from '@inertiajs/vue3';
+import { ChevronDown, ArrowRight, BookOpen, Calculator, HelpCircle, Lightbulb, ShieldCheck } from 'lucide-vue-next';
 import AdSlot from '@/Components/AdSlot.vue';
 
 const props = defineProps({
@@ -9,6 +9,9 @@ const props = defineProps({
     related: { type: Array, default: () => [] },
     routePrefix: { type: String, default: '' },
 });
+
+const page = usePage();
+const relatedGuides = computed(() => page.props.relatedGuides || []);
 
 const openFaq = ref(-1);
 const toggleFaq = (idx) => {
@@ -23,6 +26,14 @@ const toggleFaq = (idx) => {
 
         <!-- Structured SEO Guide -->
         <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 md:p-8 shadow-xs space-y-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4 text-xs text-slate-500 dark:text-slate-400">
+                <div class="inline-flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-400">
+                    <ShieldCheck class="h-4 w-4 shrink-0" />
+                    <span>Reviewed by SmartCalcTech Editorial Team · Verified Formula</span>
+                </div>
+                <span>Updated December 2026</span>
+            </div>
+
             <div class="prose prose-slate dark:prose-invert max-w-none">
                 <p class="text-base leading-relaxed text-slate-600 dark:text-slate-300">
                     {{ content.intro }}
@@ -133,6 +144,42 @@ const toggleFaq = (idx) => {
                 </div>
             </section>
         </article>
+
+        <!-- Related Editorial Guides -->
+        <section v-if="relatedGuides.length" class="space-y-4">
+            <div class="flex items-center justify-between gap-3">
+                <h2 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+                    In-Depth Guides &amp; Examples
+                </h2>
+                <Link href="/guides" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+                    Browse all guides →
+                </Link>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <Link
+                    v-for="g in relatedGuides"
+                    :key="g.slug"
+                    :href="`/guides/${g.slug}`"
+                    class="group flex flex-col justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-xs transition hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-sm"
+                >
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-wide text-brand-600 dark:text-brand-400">
+                            {{ g.category_label }} · {{ g.read_time }}
+                        </span>
+                        <h3 class="mt-1.5 text-sm font-bold leading-snug text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
+                            {{ g.title }}
+                        </h3>
+                        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
+                            {{ g.excerpt }}
+                        </p>
+                    </div>
+                    <div class="mt-3 flex items-center gap-1 text-xs font-semibold text-brand-600 dark:text-brand-400">
+                        <span>Read guide</span>
+                        <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </div>
+                </Link>
+            </div>
+        </section>
 
         <!-- Related Calculators Internal Linking Grid -->
         <section v-if="related && related.length" class="space-y-4">

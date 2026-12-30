@@ -19,6 +19,12 @@ Route::get('/uk/calculators/{slug}', [PageController::class, 'calculator'])
     ->where('slug', '[a-z0-9\-]+')
     ->name('uk.calculator.show');
 
+// Editorial Guides Hub (In-depth educational articles & worked examples)
+Route::get('/guides', [PageController::class, 'guides'])->name('guides.index');
+Route::get('/guides/{slug}', [PageController::class, 'guide'])
+    ->where('slug', '[a-z0-9\-]+')
+    ->name('guides.show');
+
 // Required Trust & Editorial Pages
 Route::get('/about', [PageController::class, 'staticPage'])->defaults('page', 'about')->name('about');
 Route::get('/contact', [PageController::class, 'staticPage'])->defaults('page', 'contact')->name('contact');

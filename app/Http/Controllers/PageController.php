@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Support\CalculatorRegistry;
+use App\Support\GuideRegistry;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\View;
@@ -65,6 +66,7 @@ class PageController extends Controller
             'seo' => $seo,
             'categories' => CalculatorRegistry::categories(),
             'calculators' => CalculatorRegistry::summaryList(),
+            'featuredGuides' => array_slice(GuideRegistry::summaryList(), 0, 6),
         ]);
     }
 
@@ -130,6 +132,7 @@ class PageController extends Controller
         $this->shareSeo($seo);
 
         $related = CalculatorRegistry::related($slug);
+        $relatedGuides = GuideRegistry::forCalculator($slug);
 
         return Inertia::render("Calculators/{$calc['component']}", [
             'region' => $isUk ? 'UK' : 'US',
@@ -145,6 +148,136 @@ class PageController extends Controller
                 'content' => $calc['content'],
             ],
             'related' => $related,
+            'relatedGuides' => $relatedGuides,
+        ]);
+    }
+
+    public function guides(Request $request): InertiaResponse
+    {
+        $base = $this->baseUrl($request);
+        $canonical = "{$base}/guides";
+
+        $seo = [
+            'lang' => 'en-US',
+            'title' => 'Financial, Tax & Everyday Guides — SmartCalcTech',
+            'description' => 'In-depth, easy-to-follow guides covering US & UK mortgages, compound interest, Stamp Duty (SDLT), freelance payment fees, VAT/GST, salaries, and nutrition math.',
+            'canonical' => $canonical,
+            'hreflang' => [
+                'en-US' => $canonical,
+                'en-GB' => $canonical,
+                'x-default' => $canonical,
+            ],
+            'og_type' => 'website',
+            'jsonLd' => [
+                [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'CollectionPage',
+                    'name' => 'SmartCalcTech Guides',
+                    'url' => $canonical,
+                    'description' => 'Original financial, tax, freelance, salary, and health guides with worked examples and interactive calculators.',
+                ],
+            ],
+        ];
+
+        $this->shareSeo($seo);
+
+        return Inertia::render('Guides/Index', [
+            'seo' => $seo,
+            'categories' => GuideRegistry::categories(),
+            'guides' => GuideRegistry::summaryList(),
+        ]);
+    }
+
+    public function guide(Request $request, string $slug): InertiaResponse
+    {
+        $guide = GuideRegistry::find($slug);
+        abort_if(! $guide, 404);
+
+        $base = $this->baseUrl($request);
+        $canonical = "{$base}/guides/{$slug}";
+
+        $faqEntities = array_map(fn ($faq) => [
+            '@type' => 'Question',
+            'name' => $faq['question'],
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => $faq['answer'],
+            ],
+        ], $guide['faqs'] ?? []);
+
+        $jsonLd = [
+            [
+                '@context' => 'https://schema.org',
+                '@type' => 'Article',
+                'headline' => $guide['title'],
+                'description' => $guide['meta_description'],
+                'author' => [
+                    '@type' => 'Organization',
+                    'name' => $guide['author'],
+                    'url' => $base,
+                ],
+                'publisher' => [
+                    '@type' => 'Organization',
+                    'name' => 'SmartCalcTech',
+                    'url' => $base,
+                ],
+                'mainEntityOfPage' => $canonical,
+                'datePublished' => '2026-12-30',
+                'dateModified' => '2026-12-30',
+            ],
+            [
+                '@context' => 'https://schema.org',
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => "{$base}/"],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Guides', 'item' => "{$base}/guides"],
+                    ['@type' => 'ListItem', 'position' => 3, 'name' => $guide['title'], 'item' => $canonical],
+                ],
+            ],
+        ];
+
+        if (! empty($faqEntities)) {
+            $jsonLd[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'FAQPage',
+                'mainEntity' => $faqEntities,
+            ];
+        }
+
+        $seo = [
+            'lang' => 'en-US',
+            'title' => $guide['meta_title'],
+            'description' => $guide['meta_description'],
+            'canonical' => $canonical,
+            'hreflang' => [
+                'en-US' => $canonical,
+                'en-GB' => $canonical,
+                'x-default' => $canonical,
+            ],
+            'og_type' => 'article',
+            'jsonLd' => $jsonLd,
+        ];
+
+        $this->shareSeo($seo);
+
+        $linkedCalculators = [];
+        foreach ($guide['related_calculators'] ?? [] as $calcSlug) {
+            $calc = CalculatorRegistry::find($calcSlug);
+            if ($calc) {
+                $linkedCalculators[] = [
+                    'slug' => $calc['slug'],
+                    'name' => $calc['name'],
+                    'short_description' => $calc['short_description'],
+                    'category_label' => $calc['category_label'],
+                ];
+            }
+        }
+
+        return Inertia::render('Guides/Show', [
+            'seo' => $seo,
+            'guide' => $guide,
+            'linkedCalculators' => $linkedCalculators,
+            'relatedGuides' => GuideRegistry::related($slug),
         ]);
     }
 
@@ -228,6 +361,20 @@ class PageController extends Controller
             $urls[] = [
                 'loc' => "{$base}/uk/calculators/{$calc['slug']}",
                 'priority' => '0.8',
+                'changefreq' => 'monthly',
+            ];
+        }
+
+        $urls[] = [
+            'loc' => "{$base}/guides",
+            'priority' => '0.9',
+            'changefreq' => 'weekly',
+        ];
+
+        foreach (GuideRegistry::all() as $guide) {
+            $urls[] = [
+                'loc' => "{$base}/guides/{$guide['slug']}",
+                'priority' => '0.85',
                 'changefreq' => 'monthly',
             ];
         }

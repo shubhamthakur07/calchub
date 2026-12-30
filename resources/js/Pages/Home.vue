@@ -261,6 +261,55 @@ const quickTags = ['Mortgage', 'No Tax on Tips', 'No Tax on Overtime', 'Auto Loa
             </div>
         </div>
 
+        <!-- Featured Editorial Guides -->
+        <section v-if="$page.props.featuredGuides && $page.props.featuredGuides.length" class="mt-14 space-y-5 animate-fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+                <div>
+                    <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        Guides &amp; Formula Walkthroughs
+                    </h2>
+                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                        In-depth articles explaining mortgages, taxes, freelance fees, salaries, and investing math with real examples.
+                    </p>
+                </div>
+                <Link
+                    href="/guides"
+                    class="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline shrink-0"
+                >
+                    <span>View all guides</span>
+                    <ArrowRight class="h-4 w-4" />
+                </Link>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <Link
+                    v-for="guide in $page.props.featuredGuides"
+                    :key="guide.slug"
+                    :href="`/guides/${guide.slug}`"
+                    class="group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-md"
+                >
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2 text-[11px] font-semibold">
+                            <span class="rounded-full bg-brand-50 dark:bg-brand-900/40 px-2.5 py-0.5 text-brand-700 dark:text-brand-300">
+                                {{ guide.category_label }}
+                            </span>
+                            <span class="text-slate-400">{{ guide.read_time }}</span>
+                        </div>
+                        <h3 class="text-base font-bold leading-snug text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
+                            {{ guide.title }}
+                        </h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2">
+                            {{ guide.excerpt }}
+                        </p>
+                    </div>
+                    <div class="mt-4 flex items-center gap-1 text-xs font-semibold text-brand-600 dark:text-brand-400">
+                        <span>Read guide</span>
+                        <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </div>
+                </Link>
+            </div>
+        </section>
+
         <!-- Why Use Our Free Calculators Section -->
         <section class="mt-14 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 md:p-10 shadow-xs animate-fade-in">
             <div class="max-w-2xl mb-8 text-center">
