@@ -1,0 +1,706 @@
+{
+  "mortgage-calculator": {
+    "how_it_works": "This mortgage calculator estimates your monthly home loan repayment by turning your property price, deposit or down payment, annual interest rate, and loan term into a clear amortization schedule. First, it subtracts your deposit from the purchase price to find the true loan principal you need to borrow. Next, it converts the annual interest rate into a monthly compounding rate and solves for the fixed monthly payment that brings your loan balance to zero on your final payment date. Optionally, you can include property taxes, homeowners insurance, HOA dues, or PMI so your estimate reflects real monthly out-of-pocket housing costs rather than principal and interest alone. Because all calculations run locally in your browser, you can safely test different rates, deposits, and 15-, 25-, or 30-year terms privately in seconds.",
+    "formula_title": "Standard Fixed-Rate Amortization Formula",
+    "formula": "M = P × [r(1 + r)^n] / [(1 + r)^n − 1]",
+    "formula_notes": "Where M is the monthly principal-and-interest payment, P is the loan principal (home price minus deposit), r is the monthly interest rate (annual APR ÷ 12), and n is the total number of monthly payments (loan years × 12).",
+    "example_title": "Step-by-Step Example: $400,000 Home with 20% Down at 6.5% APR (30 Years)",
+    "example_steps": [
+      "Subtract the 20% down payment: $400,000 − $80,000 = $320,000 loan principal (P).",
+      "Convert the 6.5% annual rate to a monthly decimal rate: r = 0.065 ÷ 12 = 0.0054167.",
+      "Calculate total monthly payments: n = 30 × 12 = 360 months.",
+      "Compute the compounding factor: (1 + 0.0054167)^360 ≈ 6.9918.",
+      "Plug into the formula: M = $320,000 × (0.0054167 × 6.9918) ÷ (6.9918 − 1) = $2,022.62/month.",
+      "Total paid over 30 years: $2,022.62 × 360 = $728,143 (of which $408,143 is total interest)."
+    ],
+    "example_result": "Estimated monthly principal & interest: $2,022.62 (plus any property tax, insurance, or HOA).",
+    "faqs": [
+      {
+        "question": "Does this mortgage calculator work for both US and UK loans?",
+        "answer": "Yes. Both US 30-year fixed mortgages and UK 25-year capital-and-interest repayment mortgages use the same monthly amortization formula. Use the region selector to switch cleanly between USD ($) and GBP (£)."
+      },
+      {
+        "question": "Why is most of my early mortgage payment interest?",
+        "answer": "Each month, interest is charged on your remaining loan balance. Early on, your balance is at its peak, so interest consumes most of the payment. As the principal falls, a growing share goes toward equity."
+      },
+      {
+        "question": "What happens if I put down less than 20% in the US?",
+        "answer": "Conventional US lenders normally require Private Mortgage Insurance (PMI) when your down payment is below 20%, which raises your monthly housing cost until your equity reaches 20%–22%."
+      },
+      {
+        "question": "Should I choose a 15-year or 30-year mortgage term?",
+        "answer": "A 15-year loan typically offers a lower interest rate and cuts total interest by more than half, while a 30-year loan keeps required monthly payments lower and gives you flexibility to overpay voluntarily."
+      },
+      {
+        "question": "Can I lower my monthly payment without refinancing?",
+        "answer": "Yes, in some cases you can request a mortgage recast after a lump-sum principal payment, remove PMI once you reach 20% equity, or appeal an inflated property tax assessment."
+      }
+    ]
+  },
+  "compound-interest-calculator": {
+    "how_it_works": "This compound interest calculator projects how an initial lump sum and optional recurring contributions grow over time when earned interest stays invested and generates additional interest of its own. You enter your starting balance, monthly or periodic deposit, expected annual return rate, time horizon in years, and compounding frequency (annually, quarterly, monthly, or daily). The tool then computes two separate totals: the cash you personally contributed and the investment growth earned purely through compounding. Because growth is exponential rather than linear, returns accelerate sharply during the later years of your timeline. Everything runs instantaneously in your browser with no account required, making it ideal for comparing savings accounts, index funds, retirement plans, or long-term education goals side by side.",
+    "formula_title": "Compound Interest with Recurring Contributions",
+    "formula": "A = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) − 1) / (r/n)]",
+    "formula_notes": "Where A is the future value, P is the starting principal, PMT is the recurring contribution per compounding period, r is the annual interest rate as a decimal, n is compounding periods per year, and t is the number of years.",
+    "example_title": "Step-by-Step Example: $10,000 Start + $250/Month at 7% for 20 Years",
+    "example_steps": [
+      "Identify inputs: P = $10,000, monthly PMT = $250, r = 0.07, n = 12, t = 20 years (240 months).",
+      "Compute monthly rate: r/n = 0.07 ÷ 12 = 0.0058333.",
+      "Grow the initial $10,000: $10,000 × (1.0058333)^240 ≈ $40,387.",
+      "Grow the $250/month deposits: $250 × [(4.0387 − 1) ÷ 0.0058333] ≈ $130,232.",
+      "Add both components: $40,387 + $130,232 = $170,619 total future value.",
+      "Subtract your total deposits ($10,000 + $60,000 = $70,000) to find ~$100,619 in compound interest."
+    ],
+    "example_result": "Future balance ≈ $170,619 from $70,000 contributed (~$100,619 earned in growth).",
+    "faqs": [
+      {
+        "question": "How is compound interest different from simple interest?",
+        "answer": "Simple interest only pays returns on your original principal. Compound interest pays returns on your principal plus all previously accumulated interest, creating accelerating growth over time."
+      },
+      {
+        "question": "What is the Rule of 72?",
+        "answer": "Divide 72 by your annual percentage return to estimate how many years it takes to double your money. At 6%, money doubles in roughly 12 years; at 8%, roughly 9 years."
+      },
+      {
+        "question": "How much difference does monthly vs daily compounding make?",
+        "answer": "Usually very little. Over 10 years at 6%, $10,000 compounded monthly reaches about $18,194 compared with $18,220 daily. Your return rate, fees, and time horizon matter far more."
+      },
+      {
+        "question": "Should I adjust my return rate for inflation?",
+        "answer": "Yes. If you expect a 7% nominal investment return and 2.5% inflation, run the calculator at 4.5% to see your projected future balance in today’s purchasing power."
+      },
+      {
+        "question": "Does compound interest apply to debt too?",
+        "answer": "Yes. Credit cards and many loans compound interest against you. Clearing high-APR debt delivers a guaranteed return equal to the interest rate avoided."
+      }
+    ]
+  },
+  "loan-payment-calculator": {
+    "how_it_works": "This loan payment calculator computes the fixed periodic payment, total interest cost, and full payoff total for personal loans, student loans, small-business loans, or equipment financing. Simply enter the amount you plan to borrow, the quoted annual percentage rate (APR), and your repayment length in months or years. The calculator converts the APR into a monthly rate and applies standard reducing-balance amortization so every payment covers that month’s accrued interest first and applies the remainder directly toward your loan principal. By tweaking the repayment term or interest rate, you can immediately see the classic trade-off: longer terms reduce monthly pressure on your budget but significantly increase total interest paid over the life of the loan.",
+    "formula_title": "Equal Monthly Installment (EMI) Formula",
+    "formula": "PMT = P × [r(1 + r)^n] / [(1 + r)^n − 1]",
+    "formula_notes": "Where PMT is the fixed monthly payment, P is the borrowed principal, r is the monthly interest rate (annual rate ÷ 12), and n is the total number of monthly installments.",
+    "example_title": "Step-by-Step Example: $15,000 Personal Loan at 9% APR for 3 Years",
+    "example_steps": [
+      "Set loan principal P = $15,000.",
+      "Convert 9% annual APR to monthly rate: r = 0.09 ÷ 12 = 0.0075.",
+      "Set total months: n = 3 × 12 = 36 installments.",
+      "Compute compounding factor: (1.0075)^36 ≈ 1.30865.",
+      "Apply formula: PMT = $15,000 × (0.0075 × 1.30865) ÷ (1.30865 − 1) = $477.00/month.",
+      "Total repaid: $477.00 × 36 = $17,172.00 ($2,172.00 total interest)."
+    ],
+    "example_result": "Fixed monthly payment: $477.00 with $2,172.00 total interest over 36 months.",
+    "faqs": [
+      {
+        "question": "What is the difference between interest rate and APR?",
+        "answer": "The interest rate is the base cost of borrowing the principal, while APR includes the interest rate plus mandatory lender origination or setup fees — giving a truer comparison between loan offers."
+      },
+      {
+        "question": "Why does extending a loan term cost so much more?",
+        "answer": "A longer term means your principal shrinks more slowly each month, so interest is charged on a larger balance for more months."
+      },
+      {
+        "question": "Can I pay off a personal loan early to save interest?",
+        "answer": "Usually yes, provided your contract has no prepayment penalty. Extra payments toward principal stop future interest from accruing on that portion immediately."
+      },
+      {
+        "question": "Does a soft credit check affect my loan quote?",
+        "answer": "No. Soft inquiries used for pre-qualification do not lower your credit score, allowing you to shop rates across multiple lenders safely."
+      }
+    ]
+  },
+  "sip-step-up-calculator": {
+    "how_it_works": "This step-up SIP (Systematic Investment Plan) calculator models how your wealth grows when you invest a fixed amount every month and automatically increase that contribution by a chosen percentage each year. Unlike a flat monthly investment plan, a step-up strategy mirrors real career progression — letting you channel part of every annual salary raise directly into long-term compounding without squeezing your day-to-day budget. The calculator iterates month by month across your chosen investment horizon, compounding returns on your running balance while bumping your monthly contribution upward at the start of each new year. It clearly separates total money invested, estimated capital gains, and the extra wealth boost created specifically by stepping up your contributions.",
+    "formula_title": "Annual Step-Up Monthly Compounding",
+    "formula": "Year k Contribution: PMT_k = PMT_1 × (1 + g)^(k − 1);  Balance_m = Balance_(m−1) × (1 + r/12) + PMT_k",
+    "formula_notes": "Where PMT_1 is your starting monthly investment, g is the annual step-up percentage, r is the expected annual return rate, and Balance_m compounds every month across the total duration.",
+    "example_title": "Step-by-Step Example: $500/Month with 10% Annual Step-Up at 10% Return (10 Years)",
+    "example_steps": [
+      "Year 1 monthly investment starts at $500 ($6,000 invested in Year 1).",
+      "Year 2 steps up by 10% to $550/month ($6,600 invested in Year 2).",
+      "Each subsequent year increases 10%, reaching roughly $1,179/month in Year 10.",
+      "Total cash contributed over 10 years: ~$95,625 (vs $60,000 without step-up).",
+      "Compounding monthly at ~10% annual return lifts the Year 10 ending balance to ~$144,400.",
+      "Estimated wealth gained above contributions: ~$48,775."
+    ],
+    "example_result": "Projected 10-year value ≈ $144,400 (substantially higher than a flat $500/month SIP at ~$102,400).",
+    "faqs": [
+      {
+        "question": "Why is a step-up SIP better than a fixed monthly SIP?",
+        "answer": "It automatically aligns your savings with rising income and protects your real savings rate against inflation, producing dramatically larger long-term wealth with minimal lifestyle strain."
+      },
+      {
+        "question": "What is a realistic annual step-up percentage?",
+        "answer": "Most investors pick between 5% and 10% per year to match typical annual raises or inflation adjustments."
+      },
+      {
+        "question": "Does this work for index funds and 401(k)/ISA contributions too?",
+        "answer": "Yes. Any recurring monthly investment that increases annually — including ETFs, mutual funds, Roth IRAs, or Stocks & Shares ISAs — follows the same compounding math."
+      },
+      {
+        "question": "Are investment returns guaranteed?",
+        "answer": "No. Equity returns fluctuate year to year. Treat the expected return input as a long-term average scenario and test both conservative and optimistic rates."
+      }
+    ]
+  },
+  "stripe-fee-calculator": {
+    "how_it_works": "This Stripe fee calculator helps freelancers, SaaS founders, and online stores calculate exact payment processing fees — or reverse-calculate how much to invoice so you keep your full target amount after fees are deducted. Stripe charges a percentage fee plus a small fixed fee per transaction, and those rates change depending on whether the card is domestic, international, or requires currency conversion. Simply choose your region or enter custom percentage and fixed rates, type your invoice amount, and toggle between 'Deduct fee from total' and 'Pass fee to customer'. Using the exact gross-up formula prevents the classic mistake of simply adding 2.9% on top of a bill and still losing money to processing costs.",
+    "formula_title": "Standard Fee & Reverse Gross-Up Formulas",
+    "formula": "Fee = (Amount × p) + f   |   Charge to Net Target = (Target + f) / (1 − p)",
+    "formula_notes": "Where p is the percentage fee as a decimal (e.g., 0.029 for 2.9%) and f is the fixed per-transaction fee (e.g., $0.30 in the US or £0.20 in the UK).",
+    "example_title": "Step-by-Step Example: Receiving Exactly $1,000 Net on Stripe US (2.9% + $0.30)",
+    "example_steps": [
+      "Identify desired net payout: Target = $1,000.00.",
+      "Set fee parameters: p = 0.029 (2.9%) and f = $0.30.",
+      "Apply reverse gross-up formula: ($1,000.00 + $0.30) ÷ (1 − 0.029).",
+      "Compute denominator: 1 − 0.029 = 0.971.",
+      "Divide: $1,000.30 ÷ 0.971 = $1,030.18 invoice total.",
+      "Verify: Stripe takes ($1,030.18 × 2.9%) + $0.30 = $30.18, leaving exactly $1,000.00."
+    ],
+    "example_result": "Invoice $1,030.18 to keep exactly $1,000.00 net after Stripe fees.",
+    "faqs": [
+      {
+        "question": "Why does adding 2.9% to $1,000 still leave me short?",
+        "answer": "Because Stripe charges 2.9% on the larger invoice total ($1,029.30), not just the original $1,000. Dividing by (1 − 0.029) solves that circular math cleanly."
+      },
+      {
+        "question": "Are Stripe UK fees different from US fees?",
+        "answer": "Yes. Standard UK domestic cards are typically lower (around 1.5% + £0.20), while EEA, international, and currency-conversion cards carry additional percentage charges."
+      },
+      {
+        "question": "Does Stripe refund processing fees when I issue a refund?",
+        "answer": "On standard accounts, Stripe generally does not return the original processing fee when you refund a customer payment."
+      },
+      {
+        "question": "Are payment processing fees tax-deductible?",
+        "answer": "In most countries (including the US, UK, Canada, and India), legitimate payment gateway fees count as deductible business expenses."
+      }
+    ]
+  },
+  "vat-gst-calculator": {
+    "how_it_works": "This VAT and GST calculator lets you accurately add consumption tax to a net price or extract the tax component from a tax-inclusive gross total in one click. It supports common international presets — including UK VAT (20% standard and 5% reduced), India GST (5%, 12%, 18%, 28%), Canada GST/HST, Australia GST (10%), and custom rates for any region or US sales tax jurisdiction. Many small business owners and freelancers lose track of invoice totals by mistakenly subtracting 20% from a gross VAT-inclusive figure instead of dividing by 1.20. This tool removes rounding errors completely by displaying the net amount, exact tax owed, and final gross total clearly so you can copy figures straight onto invoices or tax returns.",
+    "formula_title": "Tax-Exclusive (Add) & Tax-Inclusive (Remove) Formulas",
+    "formula": "Add Tax: Gross = Net × (1 + r)   |   Remove Tax: Net = Gross / (1 + r)",
+    "formula_notes": "Where r is the VAT or GST rate expressed as a decimal (for example, 0.20 for 20% UK VAT or 0.18 for 18% GST). Tax Amount is always Gross − Net.",
+    "example_title": "Step-by-Step Example: Extracting 20% UK VAT from a £600 Gross Invoice",
+    "example_steps": [
+      "Start with the VAT-inclusive gross total: £600.00.",
+      "Convert 20% VAT into a decimal divisor: 1 + 0.20 = 1.20.",
+      "Divide gross by 1.20 (never subtract 20%): £600.00 ÷ 1.20 = £500.00 net.",
+      "Calculate the exact VAT portion: £600.00 − £500.00 = £100.00.",
+      "Cross-check by adding 20% back to £500.00: £500.00 × 1.20 = £600.00."
+    ],
+    "example_result": "Net amount: £500.00 | VAT (20%): £100.00 | Gross total: £600.00.",
+    "faqs": [
+      {
+        "question": "Why is subtracting 20% from £120 wrong for removing VAT?",
+        "answer": "Because 20% of £120 is £24, leaving £96 — and 20% added back to £96 is only £115.20. You must divide by 1.20 to get the true net price of £100."
+      },
+      {
+        "question": "What is the formula for removing 18% GST?",
+        "answer": "Divide the GST-inclusive total by 1.18 to get the pre-tax base price, then subtract that base from the total to find the exact GST amount."
+      },
+      {
+        "question": "Should VAT be applied before or after a trade discount?",
+        "answer": "In most jurisdictions, discounts reduce the taxable selling price first, and VAT or GST is charged on the discounted net amount."
+      },
+      {
+        "question": "Does this tool work for US sales tax too?",
+        "answer": "Yes. Simply choose Custom Rate and enter your combined state, county, and city sales tax percentage."
+      }
+    ]
+  },
+  "razorpay-fee-calculator": {
+    "how_it_works": "This Razorpay fee calculator helps Indian freelancers, agencies, and e-commerce sellers compute exact gateway deductions — including the 18% GST levied on the processing fee itself. Because Razorpay applies a base percentage fee (typically 2% for standard domestic cards, UPI, and netbanking, or 3% for international cards and select credit cards) and then adds 18% GST on top of that service charge, the real effective deduction is slightly higher than the headline rate. You can toggle between seeing your net settlement from a payment or reverse-calculating the exact invoice total to charge a client so your bank settlement matches your target price down to the rupee.",
+    "formula_title": "Effective Fee (with 18% GST on Fee) & Reverse Charge",
+    "formula": "Effective Rate e = r × 1.18   |   Net = Amount × (1 − e)   |   Charge = Target / (1 − e)",
+    "formula_notes": "For a standard 2.0% domestic fee plus 18% GST on the fee, the effective rate is 2.0% × 1.18 = 2.36%. For a 3.0% international fee, the effective rate is 3.54%.",
+    "example_title": "Step-by-Step Example: ₹10,000 Domestic Payment at 2% + 18% GST",
+    "example_steps": [
+      "Compute base Razorpay platform fee: ₹10,000 × 2% = ₹200.00.",
+      "Compute 18% GST charged on that platform fee: ₹200 × 18% = ₹36.00.",
+      "Add fee + GST for total deduction: ₹200 + ₹36 = ₹236.00 (2.36% effective).",
+      "Subtract from payment amount: ₹10,000 − ₹236 = ₹9,764.00 settled to your bank.",
+      "To net exactly ₹10,000 instead, charge: ₹10,000 ÷ (1 − 0.0236) = ₹10,241.70."
+    ],
+    "example_result": "Deduction: ₹236.00 | Net settlement: ₹9,764.00 (or charge ₹10,241.70 to keep ₹10,000).",
+    "faqs": [
+      {
+        "question": "Why is GST charged on Razorpay’s fee?",
+        "answer": "Under Indian tax law, payment gateway processing is a taxable financial service, so 18% GST is applied to Razorpay’s fee amount — not to your entire invoice value."
+      },
+      {
+        "question": "Can GST-registered businesses claim Input Tax Credit (ITC)?",
+        "answer": "Yes. If your business is GST-registered and links your GSTIN with Razorpay, the 18% GST portion of the fee is typically eligible for Input Tax Credit."
+      },
+      {
+        "question": "What is the effective deduction on a 3% international card?",
+        "answer": "3% × 1.18 = 3.54% total fee including GST (before any separate currency conversion charges if applicable)."
+      },
+      {
+        "question": "How long do Razorpay settlements take?",
+        "answer": "Standard settlements generally reach your linked bank account on a T+2 business day cycle, depending on your account tier and risk profile."
+      }
+    ]
+  },
+  "hourly-to-salary-calculator": {
+    "how_it_works": "This hourly to salary calculator translates any hourly wage, weekly hours, and paid working weeks per year into equivalent daily, weekly, biweekly, monthly, and annual gross earnings — and works in reverse to find your true hourly rate from an annual salary. Standard US full-time comparisons assume 40 hours per week over 52 weeks (2,080 hours/year), while many UK contracts use 37.5 hours per week (1,950 hours/year). If you work part-time, take unpaid vacation weeks, or price freelance contracts with non-billable admin time, adjusting the weeks-worked field instantly shows your real baseline earnings so you can compare job offers and freelance rates on an apples-to-apples basis.",
+    "formula_title": "Annual Salary & Equivalent Pay-Period Formulas",
+    "formula": "Annual = Hourly Rate × Hours/Week × Weeks/Year   |   Monthly = Annual ÷ 12   |   Biweekly = Annual ÷ 26",
+    "formula_notes": "For unpaid vacation or holidays, subtract those weeks from 52 first. Contractors should also add 25%–40% to cover self-employment taxes, health insurance, and unpaid leave.",
+    "example_title": "Step-by-Step Example: $35/Hour Full-Time (40 hrs/week, 52 weeks)",
+    "example_steps": [
+      "Calculate total annual paid hours: 40 × 52 = 2,080 hours/year.",
+      "Multiply by hourly rate: $35 × 2,080 = $72,800.00 gross annual salary.",
+      "Find monthly gross pay: $72,800 ÷ 12 = $6,066.67/month.",
+      "Find biweekly gross pay: $72,800 ÷ 26 = $2,800.00 every two weeks.",
+      "If 3 weeks are unpaid (49 working weeks): $35 × 40 × 49 = $68,600.00/year."
+    ],
+    "example_result": "$35/hour equals $72,800/year ($6,066.67/month) at 2,080 paid hours.",
+    "faqs": [
+      {
+        "question": "How much is $50 an hour per year?",
+        "answer": "Working 40 hours per week for 52 paid weeks (2,080 hours), $50/hour equals $104,000 per year before taxes."
+      },
+      {
+        "question": "What is the fastest mental shortcut to convert hourly to annual?",
+        "answer": "Double the hourly rate and add three zeros. For example, $25/hour doubles to 50 → roughly $50,000/year (exact: $52,000)."
+      },
+      {
+        "question": "Does this show net take-home pay after tax?",
+        "answer": "No — it shows gross pre-tax earnings because income tax, FICA/NI, pension, and benefits vary by location and filing status."
+      },
+      {
+        "question": "Why should freelancers charge more than the salaried hourly rate?",
+        "answer": "Independent contractors pay their own employer payroll taxes, health insurance, equipment, software, retirement savings, and unpaid time off."
+      }
+    ]
+  },
+  "percentage-calculator": {
+    "how_it_works": "This all-in-one percentage calculator handles the everyday math problems students, shoppers, marketers, and business owners run into constantly: finding a percentage of a number, determining what percentage one value is of another, and calculating exact percentage increase or decrease between two figures. Instead of memorizing separate formulas for discounts, grades, growth rates, margins, or tip checks, each mode updates instantaneously as you type and clearly shows whether a change represents growth or decline. You can also test reverse percentage checks quickly to verify marked-up prices or taxes. Every calculation happens locally in your browser with full decimal precision, making it fast and reliable for checking invoices, analytics reports, test scores, or price comparisons.",
+    "formula_title": "Core Percentage & Percentage Change Formulas",
+    "formula": "X% of Y = (X / 100) × Y   |   % Change = ((New − Old) / |Old|) × 100",
+    "formula_notes": "To find what percent A is of B, compute (A ÷ B) × 100. Always divide percentage change by the original (Old) value, not the new value.",
+    "example_title": "Step-by-Step Example: Percentage Increase from $80 to $100",
+    "example_steps": [
+      "Identify the original value (Old = $80) and the updated value (New = $100).",
+      "Find the raw difference: $100 − $80 = +$20.",
+      "Divide the difference by the original value: $20 ÷ $80 = 0.25.",
+      "Multiply by 100 to express as a percentage: 0.25 × 100 = +25%.",
+      "Note the reverse trap: dropping from $100 back to $80 is −$20 ÷ $100 = −20%, NOT −25%."
+    ],
+    "example_result": "Going from $80 to $100 is a 25% increase.",
+    "faqs": [
+      {
+        "question": "Why does a 25% gain followed by a 20% drop return to the start?",
+        "answer": "Because each percentage applies to a different base. $80 + 25% = $100, and $100 − 20% = $80."
+      },
+      {
+        "question": "How do I calculate a 15% discount quickly in my head?",
+        "answer": "Find 10% by moving the decimal one spot left, add half of that (5%), and subtract the combined total from the original price."
+      },
+      {
+        "question": "What is the difference between percent and percentage points?",
+        "answer": "Moving an interest rate from 4% to 5% is an increase of 1 percentage point, but a 25% relative increase (1 ÷ 4 = 0.25)."
+      },
+      {
+        "question": "Can percentage change be negative?",
+        "answer": "Yes. A negative result simply indicates a decrease from the original value to the new value."
+      }
+    ]
+  },
+  "net-run-rate-calculator": {
+    "how_it_works": "This Net Run Rate (NRR) calculator is built for cricket fans, league organizers, and analysts who want to compute exact tournament standings tie-breakers for T20, ODI, or custom-length matches. Net Run Rate measures a team’s average runs scored per over minus the average runs conceded per over across all games in a competition. Importantly, cricket uses base-6 over notation (where 19.3 means 19 overs and 3 legal balls, or 19.5 decimal overs) — not standard decimal fractions — and teams that are bowled out all-out are counted as having faced their full quota of overs. This tool handles both ball-to-decimal conversion and the all-out rule automatically so your tournament math matches official ICC standings.",
+    "formula_title": "Official ICC Net Run Rate Formula",
+    "formula": "NRR = (Total Runs Scored ÷ Total Overs Faced) − (Total Runs Conceded ÷ Total Overs Bowled)",
+    "formula_notes": "Overs in X.Y format are converted to decimals using X + (Y ÷ 6). If a team is bowled out early, use the full scheduled overs (e.g., 20 for T20, 50 for ODI) for that innings.",
+    "example_title": "Step-by-Step Example: Calculating a Team’s NRR in a 20-Over Match",
+    "example_steps": [
+      "Team A scores 180 runs in 20.0 overs → scoring rate = 180 ÷ 20.0 = 9.00 runs/over.",
+      "Team A bowls out Team B for 150 runs in 18.2 overs.",
+      "Apply the all-out rule: Team B’s overs faced count as the full 20.0 overs (not 18.33).",
+      "Conceding rate = 150 ÷ 20.0 = 7.50 runs/over.",
+      "Subtract: NRR = 9.00 − 7.50 = +1.500."
+    ],
+    "example_result": "Match NRR for Team A: +1.500 (Team B receives −1.500).",
+    "faqs": [
+      {
+        "question": "Why does 19.3 overs equal 19.5 in NRR math?",
+        "answer": "Each cricket over has 6 legal balls. Three balls out of six is half an over (3 ÷ 6 = 0.5), so 19.3 converts to 19.5."
+      },
+      {
+        "question": "What happens to NRR when a team is bowled out early?",
+        "answer": "Under ICC rules, the all-out team is treated as having used its full scheduled overs (e.g. 20 in T20 or 50 in ODI), which penalizes a collapse."
+      },
+      {
+        "question": "Do abandoned or no-result matches count toward NRR?",
+        "answer": "No. Matches abandoned with no result are excluded from both runs and overs totals."
+      },
+      {
+        "question": "How is NRR calculated across a whole tournament?",
+        "answer": "You do NOT average individual match NRRs. Instead, sum total runs scored divided by total overs faced, minus total runs conceded divided by total overs bowled."
+      }
+    ]
+  },
+  "age-calculator": {
+    "how_it_works": "This exact age calculator computes your chronological age between any date of birth and today (or a custom target date) broken down into exact years, months, days, total weeks, total days lived, and a live countdown to your next birthday. Because calendar months vary between 28, 29, 30, and 31 days — and leap years add an extra day every four years — manual age subtraction often produces off-by-one errors. This calculator follows real calendar month boundaries and leap-year rules automatically, running privately inside your browser, making it handy for checking eligibility cutoffs for school admissions, sports brackets, visa applications, retirement milestones, insurance quotes, or planning exact event anniversaries.",
+    "formula_title": "Calendar-Aware Chronological Age Difference",
+    "formula": "Years = Y_end − Y_start;  Months = M_end − M_start;  Days = D_end − D_start (borrowing days from prior month)",
+    "formula_notes": "When D_end is smaller than D_start, the exact number of days in the preceding calendar month (28–31) is borrowed. When Months < 0, 12 months are borrowed from Years.",
+    "example_title": "Step-by-Step Example: Born June 15, 1995 to December 30, 2026",
+    "example_steps": [
+      "Subtract years: 2026 − 1995 = 31 years.",
+      "Subtract months: December (12) − June (6) = 6 months.",
+      "Subtract days: 30 − 15 = 15 days.",
+      "Exact age = 31 years, 6 months, and 15 days.",
+      "Countdown to next birthday (June 15, 2027): 167 days remaining."
+    ],
+    "example_result": "Exact age: 31 years, 6 months, 15 days (167 days until next birthday).",
+    "faqs": [
+      {
+        "question": "How are leap-year birthdays (February 29) calculated?",
+        "answer": "Chronologically, a person born on February 29 turns one year older on March 1 in non-leap years (or February 28 in some legal jurisdictions)."
+      },
+      {
+        "question": "Why does the calculator sometimes differ from dividing total days by 365?",
+        "answer": "A solar year averages 365.2425 days due to leap years. Calendar subtraction respects exact month lengths and leap days."
+      },
+      {
+        "question": "Can I calculate age as of a future or past date?",
+        "answer": "Yes. Change the target 'As of' date to check exact age for exam eligibility, job applications, or upcoming anniversaries."
+      },
+      {
+        "question": "Is my birth date stored anywhere?",
+        "answer": "No. Everything is calculated locally in your browser with zero server calls or storage."
+      }
+    ]
+  },
+  "auto-loan-calculator": {
+    "how_it_works": "This auto loan calculator estimates your true monthly car payment, total interest cost, and out-the-door loan balance after factoring in vehicle price, down payment, trade-in value, sales tax, dealership fees, APR, and loan length. Car dealers often focus conversations solely on lowering the monthly payment by stretching financing to 72 or 84 months — which can quietly double your total interest and leave you owing more than the car is worth as it depreciates. By seeing the principal-to-interest breakdown side by side, you can test shorter terms (36, 48, or 60 months), compare bank pre-approvals against dealer promos, and choose a budget-friendly payment without overpaying over the life of the loan.",
+    "formula_title": "Auto Financing Principal & Monthly Payment Formula",
+    "formula": "L = (Price − Trade-In) × (1 + Tax) + Fees − Down Payment;  PMT = L × [r(1+r)^n] / [(1+r)^n − 1]",
+    "formula_notes": "Some jurisdictions apply sales tax to the full vehicle price before subtracting trade-in credit. Always verify local state or provincial tax rules.",
+    "example_title": "Step-by-Step Example: $32,000 Car, $6,000 Down, 6.5% APR for 60 Months",
+    "example_steps": [
+      "Subtract down payment: $32,000 − $6,000 = $26,000 financed (before tax/fees).",
+      "Convert 6.5% APR to monthly rate: r = 0.065 ÷ 12 = 0.0054167.",
+      "Set term: n = 60 monthly payments.",
+      "Compute monthly payment: PMT = $26,000 × (0.0054167 × 1.38282) ÷ 0.38282 = $508.72/month.",
+      "Total repaid over 5 years: $508.72 × 60 = $30,523.20 ($4,523.20 total interest)."
+    ],
+    "example_result": "Estimated payment: $508.72/month with $4,523.20 total interest.",
+    "faqs": [
+      {
+        "question": "What is the 20/4/10 car-buying rule?",
+        "answer": "Put at least 20% down, finance for no longer than 4 years (48 months), and keep total car expenses (payment, insurance, fuel) under 10% of gross monthly income."
+      },
+      {
+        "question": "Why are 84-month auto loans risky?",
+        "answer": "Cars depreciate fast in years 1–4. Long loans reduce principal slowly, often creating negative equity (owing more than the car is worth)."
+      },
+      {
+        "question": "Should I get pre-approved before visiting a dealership?",
+        "answer": "Yes. A bank or credit union pre-approval gives you a firm APR benchmark so you can negotiate the car’s total price instead of monthly payments."
+      },
+      {
+        "question": "Is 0% APR always cheaper than a cash rebate?",
+        "answer": "Not always. Run both options in the calculator — on smaller loans, taking a big upfront cash rebate at a low bank APR can cost less overall."
+      }
+    ]
+  },
+  "bmi-calorie-calculator": {
+    "how_it_works": "This BMI and TDEE calorie calculator combines two widely used health screening metrics in one private browser tool: Body Mass Index (BMI) and Total Daily Energy Expenditure (TDEE). Using your height, weight, age, biological sex, and typical weekly activity level, it first calculates BMI to show standard weight-for-height categories, then computes your Basal Metabolic Rate (BMR) via the clinically validated Mifflin-St Jeor equation. Multiplying BMR by your activity factor produces your estimated daily maintenance calories, alongside realistic calorie targets for gradual weight loss or lean gain. Both metric (cm/kg) and imperial (ft-in/lb) units are supported cleanly so you can track progress in whichever system feels natural.",
+    "formula_title": "BMI & Mifflin-St Jeor BMR/TDEE Formulas",
+    "formula": "BMI = kg ÷ m²   |   BMR (male) = 10W + 6.25H − 5A + 5   |   BMR (female) = 10W + 6.25H − 5A − 161",
+    "formula_notes": "Where W is weight in kg, H is height in cm, and A is age in years. Multiply BMR by an activity multiplier (1.2 sedentary to 1.725 very active) to get TDEE.",
+    "example_title": "Step-by-Step Example: 30-Year-Old Male, 78 kg, 178 cm, Moderately Active",
+    "example_steps": [
+      "Compute BMI: 78 ÷ (1.78 × 1.78) = 78 ÷ 3.1684 = 24.6 (Normal range).",
+      "Compute BMR: (10 × 78) + (6.25 × 178) − (5 × 30) + 5 = 780 + 1,112.5 − 150 + 5 = 1,747.5 kcal/day.",
+      "Multiply by Moderately Active factor (1.55): TDEE = 1,747.5 × 1.55 ≈ 2,709 kcal/day.",
+      "Subtract 500 kcal/day for a moderate fat-loss target: ~2,209 kcal/day."
+    ],
+    "example_result": "BMI: 24.6 | Maintenance TDEE: ~2,709 kcal/day | Moderate deficit: ~2,209 kcal/day.",
+    "faqs": [
+      {
+        "question": "Is BMI accurate for muscular athletes?",
+        "answer": "Not always. BMI only considers height and weight and cannot separate muscle mass from body fat. Athletes should also track waist circumference or body fat percentage."
+      },
+      {
+        "question": "What is a safe daily calorie deficit?",
+        "answer": "Most nutrition guidelines recommend a moderate deficit of 300–500 kcal below TDEE per day for sustainable fat loss without excessive fatigue or muscle loss."
+      },
+      {
+        "question": "Which activity level should I choose if I work a desk job?",
+        "answer": "If you sit most of the day and exercise lightly 1–3 times weekly, start with Sedentary (1.2) or Lightly Active (1.375) and adjust based on 2–3 week trends."
+      },
+      {
+        "question": "Is this tool medical advice?",
+        "answer": "No. Calculations provide general educational estimates only. Consult a registered dietitian or physician before making major dietary changes."
+      }
+    ]
+  },
+  "tip-calculator": {
+    "how_it_works": "This tip and bill split calculator makes dividing restaurant tabs, cafe orders, rideshares, or group dinners effortless in seconds. Simply enter the bill amount, pick a quick tip percentage preset (10%, 15%, 18%, 20%, or custom), and set the number of people splitting the check. You can also choose whether to calculate the tip on the pre-tax subtotal (standard US etiquette) or the full post-tax total, plus round up the per-person share to the nearest whole dollar or pound for hassle-free cash or Venmo/Monzo splits. Everything calculates instantaneously with clear per-person breakdowns so nobody has to awkwardly do mental division at the table.",
+    "formula_title": "Tip & Even Bill-Split Formula",
+    "formula": "Tip = Bill × (Tip% ÷ 100)   |   Total = Bill + Tip   |   Per Person = Total ÷ People",
+    "formula_notes": "When rounding up per person to the nearest whole unit, the effective tip rate adjusts slightly upward so the group never comes up short.",
+    "example_title": "Step-by-Step Example: $120 Dinner Bill, 18% Tip, Split 4 Ways",
+    "example_steps": [
+      "Calculate tip amount: $120.00 × 0.18 = $21.60.",
+      "Add tip to bill: $120.00 + $21.60 = $141.60 total.",
+      "Divide evenly among 4 people: $141.60 ÷ 4 = $35.40 per person.",
+      "Each person contributes $30.00 toward the food and $5.40 toward the tip."
+    ],
+    "example_result": "Tip: $21.60 | Grand total: $141.60 | Per person: $35.40.",
+    "faqs": [
+      {
+        "question": "Should you tip on the pre-tax or post-tax bill?",
+        "answer": "Standard etiquette in the US and Canada is to calculate the tip on the pre-tax subtotal, though tipping on the final total is also common for simplicity."
+      },
+      {
+        "question": "What is a typical restaurant tip in the US vs UK?",
+        "answer": "In the US, 15%–20% is standard for sit-down table service. In the UK, 10%–12.5% is common if a service charge is not already included on the bill."
+      },
+      {
+        "question": "Always check for automatic gratuity on large groups?",
+        "answer": "Yes. Parties of 6 or more often have an automatic 18%–20% gratuity or optional service charge already added."
+      },
+      {
+        "question": "Can I use custom tip percentages?",
+        "answer": "Yes. Enter any custom percentage for coffee shops, delivery orders, haircuts, or exceptional service."
+      }
+    ]
+  },
+  "discount-sales-tax-calculator": {
+    "how_it_works": "This discount and sales tax calculator shows the true final checkout price after percentage discounts, optional stacked promo coupons, and local sales tax or VAT. Retailers advertise eye-catching sale tags like '30% off + extra 15% off', which many shoppers mistakenly read as 45% off — when in reality the second discount applies only to the already-reduced price (40.5% effective off). By applying discounts sequentially and then adding sales tax on the discounted net selling price, this tool gives you the exact dollar, pound, or euro savings, effective combined discount percentage, and final register amount before you decide to buy. Everything computes instantly in your browser with zero server calls.",
+    "formula_title": "Stacked Discount & Sales Tax Formula",
+    "formula": "Price_1 = Original × (1 − d1)   |   Price_2 = Price_1 × (1 − d2)   |   Final = Price_2 × (1 + tax)",
+    "formula_notes": "Two stacked discounts d1 and d2 give a combined discount of 1 − (1 − d1)(1 − d2), which is always smaller than simply adding d1 + d2.",
+    "example_title": "Step-by-Step Example: $100 Item, 20% Off + Extra 10% Coupon + 8% Tax",
+    "example_steps": [
+      "Apply first 20% discount: $100.00 × (1 − 0.20) = $80.00.",
+      "Apply extra 10% coupon to the reduced price: $80.00 × (1 − 0.10) = $72.00.",
+      "Notice combined discount is $28.00 (28% off), NOT 30% off.",
+      "Add 8% sales tax on the $72.00 sale price: $72.00 × 0.08 = $5.76.",
+      "Final checkout total: $72.00 + $5.76 = $77.76."
+    ],
+    "example_result": "Total savings: $28.00 (28% effective) | Sales tax: $5.76 | Final total: $77.76.",
+    "faqs": [
+      {
+        "question": "Why isn’t 20% off plus an extra 10% off equal to 30% off?",
+        "answer": "Because the second 10% discount applies to the already-reduced 80% price, which equals 8% of the original — giving 28% off total."
+      },
+      {
+        "question": "Does the order of stacked discounts matter?",
+        "answer": "No. Multiplication is commutative: 20% then 10% gives the exact same price as 10% then 20%."
+      },
+      {
+        "question": "Is sales tax charged before or after store discounts?",
+        "answer": "In most US states and VAT/GST countries, tax is charged on the discounted net selling price that you actually pay."
+      },
+      {
+        "question": "Can I reverse-check the original price before discount?",
+        "answer": "Yes — divide the pre-tax sale price by (1 − discount rate). For example, $72 ÷ 0.72 = $100 original price."
+      }
+    ]
+  },
+  "freelance-tax-estimator": {
+    "how_it_works": "This freelance tax estimator helps self-employed workers, consultants, and sole proprietors set aside the right percentage of every client payment for taxes before spending it. Unlike salaried employees whose taxes are withheld automatically from each paycheck, freelancers must budget separately for deductible business expenses, self-employment or National Insurance contributions, and income tax — and often make quarterly estimated tax payments. Enter your expected annual gross income, deductible business expenses (software, laptop, home office, travel, gateway fees), and filing region (US, UK, or custom rate) to see your taxable profit, estimated tax reserve, effective tax rate, and safe monthly take-home income in real time inside your browser.",
+    "formula_title": "Self-Employed Taxable Profit & Tax Reserve Formula",
+    "formula": "Net Profit = Gross Income − Deductible Expenses   |   Monthly Set-Aside = Estimated Total Tax ÷ 12",
+    "formula_notes": "US self-employment tax (15.3% for Social Security & Medicare) applies to 92.35% of net profit before federal and state income tax. UK sole traders pay Income Tax plus Class 4 NIC on profits above thresholds.",
+    "example_title": "Step-by-Step Example: $85,000 Freelance Revenue with $10,000 Expenses",
+    "example_steps": [
+      "Subtract deductible business expenses: $85,000 − $10,000 = $75,000 net profit.",
+      "Compute US self-employment tax base: $75,000 × 92.35% = $69,262.50.",
+      "Estimate self-employment tax (15.3%): $69,262.50 × 0.153 ≈ $10,597.",
+      "Add estimated federal/state income tax (varies by bracket & deductions) — e.g., ~$8,200–$11,000.",
+      "Total reserve target: roughly 25%–30% of net profit (~$1,575–$1,875/month into a separate tax savings account)."
+    ],
+    "example_result": "Net profit: $75,000 | Smart tax set-aside rule of thumb: ~25%–30% of profit.",
+    "faqs": [
+      {
+        "question": "How much should freelancers set aside for taxes?",
+        "answer": "Most freelancers safely set aside 25% to 30% of net profit (after deductible expenses) into a separate high-yield savings account."
+      },
+      {
+        "question": "What common expenses can freelancers deduct?",
+        "answer": "Software subscriptions, domain/hosting, payment gateway fees, business hardware, professional insurance, accounting fees, and qualifying home-office costs."
+      },
+      {
+        "question": "When are quarterly estimated taxes due in the US?",
+        "answer": "Typically April 15, June 15, September 15, and January 15 of the following year (shifted if a deadline falls on a weekend or holiday)."
+      },
+      {
+        "question": "Is this a substitute for a CPA or tax advisor?",
+        "answer": "No. Use this estimator for budgeting and planning, then confirm exact filings with official IRS/HMRC guidance or a licensed accountant."
+      }
+    ]
+  },
+  "stamp-duty-calculator": {
+    "how_it_works": "This UK Stamp Duty Land Tax (SDLT) calculator estimates the upfront property purchase tax owed on residential homes in England and Northern Ireland. Because SDLT uses progressive marginal bands — similar to income tax — you only pay each band’s percentage on the slice of the property price that sits inside that specific threshold, never on the entire purchase price. Simply enter the property price and select your buyer status (standard home mover, first-time buyer, or additional second-home/buy-to-let purchase), plus optional non-UK resident surcharge. The calculator instantly produces a transparent slice-by-slice breakdown table alongside your effective tax rate so you can budget cash upfront accurately before making an offer.",
+    "formula_title": "Progressive Marginal Slice SDLT Calculation",
+    "formula": "Total SDLT = Σ (Price Portion in Band_i × Rate_i)",
+    "formula_notes": "England and Northern Ireland charge SDLT; Scotland uses LBTT and Wales uses LTT with different thresholds and rates. Additional-property and non-resident surcharges stack on top of standard bands.",
+    "example_title": "Step-by-Step Example: Standard Residential Slice Concept (£350,000 Home)",
+    "example_steps": [
+      "Split the £350,000 purchase price into progressive tax slices based on current HMRC thresholds.",
+      "Apply 0% to the portion up to the zero-rate threshold (no tax on that base slice).",
+      "Apply the next band rate (e.g., 2% or 5%) strictly to the pounds falling inside that slice.",
+      "Sum the tax from every slice to get the total SDLT payable within 14 days of completion.",
+      "Divide total SDLT by £350,000 to see your effective percentage rate."
+    ],
+    "example_result": "Only the portion above each threshold is taxed at the higher rate — no cliff-edge 'slab' jumps.",
+    "faqs": [
+      {
+        "question": "Does going £1 over an SDLT band raise tax on the entire house?",
+        "answer": "No. SDLT is progressive like income tax: the higher percentage applies only to the slice above the threshold, never the full purchase price."
+      },
+      {
+        "question": "When must Stamp Duty be paid in England and Northern Ireland?",
+        "answer": "Within 14 days of completion. Your conveyancing solicitor usually files the SDLT return and submits payment on your behalf."
+      },
+      {
+        "question": "Who qualifies for first-time buyer SDLT relief?",
+        "answer": "Every buyer named on the deed must never have owned a residential property (or share of one) anywhere in the world before."
+      },
+      {
+        "question": "Do Scotland and Wales use the same Stamp Duty rates?",
+        "answer": "No. Scotland uses LBTT (Revenue Scotland) and Wales uses LTT (Welsh Revenue Authority), both with separate rate bands."
+      }
+    ]
+  },
+  "mortgage-overpayment-calculator": {
+    "how_it_works": "This mortgage overpayment calculator reveals exactly how many years and thousands of dollars or pounds in interest you can save by paying extra toward your mortgage principal — either as a regular monthly overpayment, a one-time lump sum, or both. Because mortgage interest is calculated every single month on your remaining balance, reducing that balance early creates a reverse-compounding snowball: every extra dollar or pound stops accruing interest for the rest of the loan term. The calculator compares your original payoff schedule side by side with your accelerated schedule, making it effortless to see whether an extra $100, $250, or £300 per month aligns with your debt-freedom goals.",
+    "formula_title": "Accelerated Balance Amortization Loop",
+    "formula": "Balance_m = Balance_(m−1) × (1 + r/12) − (Standard PMT + Monthly Overpayment) − Lump Sum",
+    "formula_notes": "Each month’s overpayment goes 100% toward reducing principal directly, immediately lowering the interest charged in every subsequent month until balance reaches zero.",
+    "example_title": "Step-by-Step Example: £250,000 Mortgage at 5% (25 Years) + £200/Month Extra",
+    "example_steps": [
+      "Standard monthly repayment on £250,000 at 5% over 25 years: £1,461.48/month.",
+      "Standard total interest over 300 months: ~£188,443.",
+      "Add £200/month overpayment (total £1,661.48/month toward the loan).",
+      "Balance hits zero roughly 5 years and 3 months earlier (around 237 months instead of 300).",
+      "Total interest drops to ~£143,900 — saving roughly £44,500 in lifetime interest."
+    ],
+    "example_result": "Paying £200 extra/month saves ~£44,500 in interest and cuts 5+ years off the mortgage.",
+    "faqs": [
+      {
+        "question": "Should UK borrowers watch out for Early Repayment Charges (ERC)?",
+        "answer": "Yes. Most fixed-rate UK mortgages allow penalty-free overpayments up to 10% of the remaining balance each year. Going above that cap can trigger fees."
+      },
+      {
+        "question": "Should I reduce the mortgage term or reduce my monthly payment?",
+        "answer": "Reducing the term saves the most total interest because you clear the debt years earlier. Reducing the payment lowers monthly obligations but saves less interest."
+      },
+      {
+        "question": "Is overpaying better than investing?",
+        "answer": "Overpaying earns a guaranteed, tax-free return equal to your mortgage rate. Investing historically averages higher returns over long horizons but carries market risk."
+      },
+      {
+        "question": "Should I keep an emergency fund before overpaying?",
+        "answer": "Yes. Money paid into a mortgage is usually locked inside home equity, so keep 3–6 months of living expenses in accessible cash first."
+      }
+    ]
+  },
+  "ai-token-cost-calculator": {
+    "how_it_works": "This AI token cost calculator helps developers, indie hackers, and product teams estimate monthly API expenses across popular large language models before launching features into production. Most LLM providers bill separately for input tokens (your system prompt, user message, and RAG context) and output tokens (the model’s generated response), quoted per 1 million tokens. Simply enter your average input and output tokens per request, expected daily requests or active users, and compare pricing side by side across flagship and lightweight models. You can also test custom per-million rates so you always know whether caching, prompt trimming, or routing simple tasks to smaller models will cut your API bill dramatically.",
+    "formula_title": "Monthly LLM API Token Cost Formula",
+    "formula": "Cost = (Total Input Tokens ÷ 1,000,000 × P_in) + (Total Output Tokens ÷ 1,000,000 × P_out)",
+    "formula_notes": "Total monthly tokens equal average tokens per request × requests per day × 30 days. Output tokens typically cost 3× to 5× more than input tokens.",
+    "example_title": "Step-by-Step Example: 10,000 Requests/Day (1,500 Input, 500 Output Tokens)",
+    "example_steps": [
+      "Compute monthly requests: 10,000 × 30 = 300,000 requests/month.",
+      "Total input tokens: 300,000 × 1,500 = 450,000,000 (450M input tokens).",
+      "Total output tokens: 300,000 × 500 = 150,000,000 (150M output tokens).",
+      "Example pricing at $0.15/1M input and $0.60/1M output: (450 × $0.15) + (150 × $0.60).",
+      "Sum: $67.50 input + $90.00 output = $157.50/month."
+    ],
+    "example_result": "Estimated API bill at $0.15/$0.60 per 1M tokens: $157.50/month.",
+    "faqs": [
+      {
+        "question": "Roughly how many words equal 1,000 tokens?",
+        "answer": "In English text, 1,000 tokens is approximately 750 words (roughly 1.5–2 pages of plain text)."
+      },
+      {
+        "question": "Why are output tokens more expensive than input tokens?",
+        "answer": "Models process input tokens in parallel during prefill, whereas output tokens must be generated sequentially one by one — requiring much more GPU time."
+      },
+      {
+        "question": "What is the easiest way to cut LLM API bills?",
+        "answer": "Enable prompt caching for repeated system instructions, trim verbose context, cap max_tokens, and route simple classification tasks to smaller lightweight models."
+      },
+      {
+        "question": "Do prices change frequently?",
+        "answer": "Yes. AI providers regularly lower rates and release new tiers, so always verify live rates on the provider’s pricing page or enter custom rates."
+      }
+    ]
+  },
+  "no-tax-on-tips-calculator": {
+    "how_it_works": "This No Tax on Tips calculator estimates how much federal income tax a tipped worker — such as a server, bartender, delivery driver, barber, or hospitality professional — could save under a federal deduction on qualified tip income. Many headlines imply tips become 100% tax-free, but a tax deduction actually lowers your taxable income rather than handing back every tip dollar. That means your real annual tax savings depend on your filing status, base wages, total qualified tips, applicable annual caps, and marginal federal tax bracket. Everything calculates privately in your browser so you can compare scenarios across single or joint returns and see estimated monthly and annual take-home impact clearly.",
+    "formula_title": "Federal Tip Deduction Tax Savings Estimate",
+    "formula": "Estimated Savings ≈ Eligible Tip Deduction × Marginal Federal Income Tax Rate",
+    "formula_notes": "Federal income tax deductions generally remain separate from Social Security/Medicare (FICA) payroll taxes and state or local income taxes.",
+    "example_title": "Step-by-Step Example: $15,000 Qualified Tips in the 12% Federal Bracket",
+    "example_steps": [
+      "Identify annual qualified reported tips: $15,000.",
+      "Confirm filing status and taxable income place the worker in the 12% marginal federal bracket.",
+      "Apply the bracket rate to the deduction: $15,000 × 0.12 = $1,800 estimated annual savings.",
+      "Divide by 12 to see approximate monthly boost: $1,800 ÷ 12 = $150/month.",
+      "Remember FICA payroll taxes and state rules are calculated separately."
+    ],
+    "example_result": "Estimated federal income tax savings: ~$1,800/year (~$150/month).",
+    "faqs": [
+      {
+        "question": "Does a tip deduction eliminate Social Security and Medicare (FICA) taxes?",
+        "answer": "No. Federal income tax deductions do not automatically eliminate FICA payroll taxes unless explicitly specified by law."
+      },
+      {
+        "question": "Do cash tips have to be reported to qualify?",
+        "answer": "Yes. Only properly reported qualified tips shown on pay stubs and W-2 forms count toward federal tax calculations."
+      },
+      {
+        "question": "Why does someone in the 22% bracket save more than someone in the 12% bracket?",
+        "answer": "Every dollar deducted shields income at your top marginal tax rate — so $10,000 deducted saves $2,200 at 22% vs $1,200 at 12%."
+      },
+      {
+        "question": "Should I verify exact eligibility with IRS rules?",
+        "answer": "Yes. This tool provides educational estimates only. Always confirm current caps, occupation lists, and phase-outs with IRS guidance or a tax preparer."
+      }
+    ]
+  },
+  "no-tax-on-overtime-calculator": {
+    "how_it_works": "This No Tax on Overtime calculator helps hourly employees — including nurses, warehouse staff, hospitality workers, retail associates, and tradespeople — estimate potential federal income tax savings from a deduction on overtime pay. By entering your regular hourly wage, average weekly overtime hours, weeks worked per year, and filing status, the tool calculates both your total overtime earnings and the 'half-time' overtime premium portion specifically. It then applies your estimated marginal federal income tax bracket so you can see realistic annual and per-paycheck savings instead of guessing from misleading headlines. All calculations run 100% locally in your browser with no personal or payroll data ever uploaded.",
+    "formula_title": "Overtime Pay & Premium Deduction Estimate",
+    "formula": "OT Pay = OT Hours × (Hourly Rate × 1.5)   |   OT Premium = OT Hours × (Hourly Rate × 0.5)   |   Savings ≈ Deduction × Marginal Rate",
+    "formula_notes": "Under standard FLSA time-and-a-half pay, only the extra 0.5× premium portion exceeds regular straight-time wages — always verify whether rules apply to full OT or only the premium.",
+    "example_title": "Step-by-Step Example: $24/Hour Worker Averaging 8 OT Hours/Week (50 Weeks)",
+    "example_steps": [
+      "Calculate total annual overtime hours: 8 × 50 = 400 OT hours.",
+      "Compute time-and-a-half OT rate: $24 × 1.5 = $36/hour ($14,400 total OT pay).",
+      "Compute the 0.5× OT premium portion: 400 × $12 = $4,800 premium pay.",
+      "At a 12% marginal federal bracket, deducting the $4,800 premium saves ~$576/year (~$48/month).",
+      "If full OT pay were eligible instead, $14,400 × 12% would be ~$1,728/year."
+    ],
+    "example_result": "Estimated savings at 12% bracket: ~$576/year (premium only) up to ~$1,728/year (if full OT eligible).",
+    "faqs": [
+      {
+        "question": "What is the difference between total overtime pay and the overtime premium?",
+        "answer": "If your regular wage is $20/hr, time-and-a-half overtime pays $30/hr. Total OT pay is $30/hr, while the extra half-time premium portion is $10/hr."
+      },
+      {
+        "question": "Do overtime tax deductions affect FICA or state taxes?",
+        "answer": "Usually no — federal income tax deductions are separate from Social Security, Medicare, and state tax rules."
+      },
+      {
+        "question": "Are salaried exempt employees eligible for overtime deductions?",
+        "answer": "Generally, federal FLSA overtime rules apply to non-exempt hourly employees who earn legally mandated time-and-a-half pay."
+      },
+      {
+        "question": "Is this tool official tax advice?",
+        "answer": "No. It provides quick educational estimates only. Consult current IRS publications or a qualified tax professional when filing."
+      }
+    ]
+  }
+}

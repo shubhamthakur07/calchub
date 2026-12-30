@@ -81,6 +81,20 @@ class PageController extends Controller
         $ukUrl = "{$base}/uk/calculators/{$slug}";
         $canonical = $isUk ? $ukUrl : $usUrl;
 
+        // Merge rich static SEO content from JSON (zero database queries)
+        $seoContent = $calc['content'];
+        $seoJsonPath = resource_path('data/calculatorSeoContent.json');
+        if (is_file($seoJsonPath)) {
+            $allSeoContent = json_decode((string) file_get_contents($seoJsonPath), true);
+            if (is_array($allSeoContent) && isset($allSeoContent[$slug]) && is_array($allSeoContent[$slug])) {
+                $rich = $allSeoContent[$slug];
+                $seoContent = array_merge($seoContent, $rich);
+                if (! empty($rich['how_it_works'])) {
+                    $seoContent['intro'] = $rich['how_it_works'];
+                }
+            }
+        }
+
         $title = $isUk && ! empty($calc['uk_meta_title']) ? $calc['uk_meta_title'] : $calc['meta_title'];
         $description = $isUk && ! empty($calc['uk_meta_description']) ? $calc['uk_meta_description'] : $calc['meta_description'];
         $h1 = $isUk && ! empty($calc['uk_h1']) ? $calc['uk_h1'] : $calc['h1'];
@@ -92,7 +106,7 @@ class PageController extends Controller
                 '@type' => 'Answer',
                 'text' => $faq['answer'],
             ],
-        ], $calc['content']['faqs']);
+        ], $seoContent['faqs']);
 
         $jsonLd = [
             [
@@ -145,7 +159,7 @@ class PageController extends Controller
                 'category' => $calc['category'],
                 'category_label' => $calc['category_label'],
                 'badge' => $calc['badge'] ?? null,
-                'content' => $calc['content'],
+                'content' => $seoContent,
             ],
             'related' => $related,
             'relatedGuides' => $relatedGuides,
