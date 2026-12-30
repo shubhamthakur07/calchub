@@ -386,11 +386,11 @@ class GuideRegistry
                 'meta_description' => 'Learn how Stamp Duty Land Tax (SDLT) works in England and Northern Ireland using marginal slices, first-time buyer relief, and additional property surcharges.',
                 'category' => 'finance',
                 'category_label' => 'Mortgage & Finance',
-                'read_time' => '5 min read',
+                'read_time' => '7 min read',
                 'updated_at' => 'December 2026',
                 'author' => 'SmartCalcTech Editorial Team',
                 'reviewer' => 'Reviewed for UK calculation rules',
-                'excerpt' => 'How UK Stamp Duty bands actually work (you only pay the higher rate on the slice above each threshold), plus common mistakes buyers make.',
+                'excerpt' => 'How UK Stamp Duty bands actually work (you only pay the higher rate on the slice above each threshold), with a worked £400,000 example, comparison table, and common buyer mistakes.',
                 'related_calculators' => ['stamp-duty-calculator', 'mortgage-calculator'],
                 'key_takeaways' => [
                     'SDLT is charged on progressive "slices" — moving into a higher band does NOT increase the tax rate on your entire purchase price.',
@@ -400,23 +400,65 @@ class GuideRegistry
                 ],
                 'sections' => [
                     [
+                        'heading' => 'Who This Guide Is For',
+                        'paragraphs' => [
+                            'This guide is written for UK homebuyers, first-time buyers, home movers, and property investors purchasing residential property in England or Northern Ireland. If you are budgeting upfront cash needed before exchange and completion — alongside your mortgage deposit and solicitor fees — understanding how Stamp Duty Land Tax (SDLT) is calculated prevents last-minute surprises.',
+                        ],
+                    ],
+                    [
                         'heading' => 'How Progressive SDLT Slices Work',
                         'paragraphs' => [
                             'The most common misconception among homebuyers is the "slab" myth — thinking that paying £1 over a threshold makes the whole property jump to a higher tax rate. Today, Stamp Duty Land Tax works like income tax: you pay each percentage only on the portion of the property price that falls inside that specific band.',
-                            'For example, if you buy a home just above a zero-rate threshold, you pay 0% on the portion below the threshold and only the next percentage rate on the extra pounds above it. That means there is no sudden cliff edge at band boundaries for standard home movers.',
+                            'For example, if you buy a home just above a zero-rate threshold, you pay 0% on the portion below the threshold and only the next percentage rate on the extra pounds above it. That means there is no sudden cliff edge at band boundaries for standard home movers. You can also test your exact property price inside our UK Stamp Duty Calculator before making an offer.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Worked Example: £400,000 Standard Home Purchase (Slice Breakdown)',
+                        'paragraphs' => [
+                            'To see how marginal slices work in practice, consider a standard residential buyer (replacing their main home, not a first-time buyer and not buying a second property) purchasing a £400,000 house under illustrative progressive bands where the first £125,000 is 0%, the slice from £125,001 to £250,000 is 2%, and the slice from £250,001 to £925,000 is 5%.',
+                        ],
+                        'table' => [
+                            'headers' => ['Property Price Slice', 'Slice Amount', 'SDLT Rate', 'Tax Due'],
+                            'rows' => [
+                                ['£0 – £125,000', '£125,000', '0%', '£0'],
+                                ['£125,001 – £250,000', '£125,000', '2%', '£2,500'],
+                                ['£250,001 – £400,000', '£150,000', '5%', '£7,500'],
+                                ['Total on £400,000', '£400,000', '2.50% effective', '£10,000'],
+                            ],
                         ],
                     ],
                     [
                         'heading' => 'Special Cases: First-Time Buyers, Second Homes & Non-Residents',
                         'paragraphs' => [
-                            'First-time buyers receive relief when purchasing their first main residence below the eligible property price cap — provided every buyer on the deed has never owned residential property anywhere in the world before.',
-                            'Conversely, if you already own a residential property and are buying an additional home or buy-to-let investment, an additional-property surcharge applies on top of standard rates across every slice. Non-UK residents purchasing residential property in England or Northern Ireland may also face an additional 2% non-resident surcharge.',
+                            'First-time buyers receive relief when purchasing their first main residence below the eligible property price cap — provided every buyer on the deed has never owned residential property anywhere in the world before. Even owning a small inherited share of a flat abroad can disqualify a buyer from first-time buyer relief.',
+                            'Conversely, if you already own a residential property and are buying an additional home or buy-to-let investment, an additional-property surcharge applies on top of standard rates across every slice. If you replace your previous main residence within the allowed window (typically 36 months), you can normally apply to HMRC for a refund of the higher-rate surcharge.',
+                            'Non-UK residents purchasing residential property in England or Northern Ireland face an extra 2% non-resident surcharge on top of whichever standard, first-time buyer, or additional-property rates already apply. That means international buyers should always check residency test dates well before exchanging contracts.',
                         ],
                     ],
                     [
-                        'heading' => 'Budgeting Tips Before Making an Offer',
+                        'heading' => 'SDLT vs LBTT (Scotland) vs LTT (Wales)',
+                        'paragraphs' => [
+                            'Property transaction taxes are devolved in the UK, so using an England calculator for a home in Edinburgh or Cardiff will give the wrong figure. Always match your tax calculation to the physical country where the property sits, not where you currently live.',
+                        ],
+                        'table' => [
+                            'headers' => ['UK Region', 'Tax Name', 'Filing Authority', 'Payment Deadline'],
+                            'rows' => [
+                                ['England & Northern Ireland', 'SDLT', 'HMRC', '14 days after completion'],
+                                ['Scotland', 'LBTT', 'Revenue Scotland', '30 days after completion'],
+                                ['Wales', 'LTT', 'Welsh Revenue Authority', '30 days after completion'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'heading' => 'Cash Budgeting Checklist Before Making an Offer',
                         'paragraphs' => [
                             'Always calculate Stamp Duty alongside solicitor fees, searches, mortgage arrangement fees, and moving costs before deciding your maximum offer price. Keeping these upfront transaction costs clearly separated from your mortgage deposit prevents cash shortfalls right before exchange and completion.',
+                        ],
+                        'bullets' => [
+                            'Separate your mortgage deposit from your completion costs (SDLT, legal fees, local searches, survey, and removals).',
+                            'Check whether your mortgage lender’s product fee is being paid upfront or added to the loan balance.',
+                            'Confirm exact current HMRC thresholds with your conveyancing solicitor — rates can change in UK Budget announcements.',
+                            'Run your deposit and loan balance through our Mortgage Calculator to stress-test monthly repayments too.',
                         ],
                     ],
                 ],
@@ -433,6 +475,14 @@ class GuideRegistry
                         'question' => 'Can I add Stamp Duty to my mortgage?',
                         'answer' => 'Usually not directly, though some buyers reduce their deposit slightly to keep cash for SDLT — which raises LTV and may lead to a higher interest rate.',
                     ],
+                    [
+                        'question' => 'If I buy with a partner who already owns a home, do I lose first-time buyer relief?',
+                        'answer' => 'Yes. HMRC requires every named buyer on the mortgage and deed to qualify as a first-time buyer. If one partner has previously owned property, standard or higher rates apply.',
+                    ],
+                    [
+                        'question' => 'Can I reclaim the additional property surcharge if my old home sells later?',
+                        'answer' => 'In many cases yes — if you sell your previous main residence within the qualifying window (usually 3 years from buying the new one), you can submit a refund claim to HMRC.',
+                    ],
                 ],
             ],
             [
@@ -442,50 +492,101 @@ class GuideRegistry
                 'meta_description' => 'Learn how dealers use 72- and 84-month loans to lower monthly payments while raising total interest, and how to compare car financing offers accurately.',
                 'category' => 'finance',
                 'category_label' => 'Mortgage & Finance',
-                'read_time' => '5 min read',
+                'read_time' => '6 min read',
                 'updated_at' => 'December 2026',
                 'author' => 'SmartCalcTech Editorial Team',
                 'reviewer' => 'Reviewed for formula accuracy',
-                'excerpt' => 'How to compare total out-the-door price, APR, loan term, and trade-in equity before signing any dealership finance contract.',
+                'excerpt' => 'How to compare total out-the-door price, APR, loan term, depreciation, and trade-in equity before signing any dealership finance contract in the US or UK.',
                 'related_calculators' => ['auto-loan-calculator', 'loan-payment-calculator', 'percentage-calculator'],
                 'key_takeaways' => [
                     'Always negotiate the total out-the-door price first, never the monthly payment.',
                     'Stretching an auto loan from 48 to 84 months drops the monthly bill, but can double total interest and create negative equity.',
                     'Check the 20/4/10 guideline: 20% down, no longer than a 4-year term, and total car costs under 10% of gross income.',
+                    'Pre-approval from a bank or credit union protects you from marked-up dealer finance rates.',
                 ],
                 'sections' => [
                     [
+                        'heading' => 'Who This Guide Is For',
+                        'paragraphs' => [
+                            'This guide is built for car buyers financing a new or used vehicle in the US or UK (standard auto loans, Hire Purchase, or bank personal loans). Before stepping into a showroom — where salespeople often start by asking "what monthly payment are you looking for?" — you should know the exact total cost of borrowing, how loan length multiplies interest, and how depreciation affects your equity.',
+                        ],
+                    ],
+                    [
                         'heading' => 'The 84-Month Loan Trap',
                         'paragraphs' => [
-                            'When financing a $30,000 car (after down payment and tax) at 7.0% APR, the difference between a 48-month loan and an 84-month loan is dramatic. At 48 months, you pay roughly $718 per month and $4,480 in total interest. At 84 months, the payment drops to about $453 per month — making the car feel far cheaper — yet total interest balloons to over $8,040.',
-                            'Worse still, cars depreciate rapidly during the first 3–4 years. With a long loan and small down payment, you often owe more than the car is worth (negative equity) if it is totaled or if you need to sell early.',
+                            'When financing a $30,000 car (after down payment and tax) at 7.0% APR, the difference between a 48-month loan and an 84-month loan is dramatic. At 48 months, you pay roughly $718 per month and $4,483 in total interest. At 84 months, the payment drops to about $453 per month — making the car feel far cheaper — yet total interest balloons to over $8,037.',
+                            'Worse still, cars depreciate rapidly during the first 3–4 years. With a long loan and small down payment, you often owe more than the car is worth (negative equity) if it is totaled, stolen, or if you need to sell or trade it in early. Dealers then roll that leftover balance into your next loan, creating an expensive cycle.',
                         ],
                         'table' => [
-                            'headers' => ['Loan Term ($30k at 7% APR)', 'Monthly Payment', 'Total Interest Paid'],
+                            'headers' => ['Loan Term ($30k at 7% APR)', 'Monthly Payment', 'Total Interest Paid', 'Total Repaid'],
                             'rows' => [
-                                ['36 months', '$926', '$3,347'],
-                                ['48 months', '$718', '$4,483'],
-                                ['60 months', '$594', '$5,642'],
-                                ['72 months', '$511', '$6,825'],
-                                ['84 months', '$453', '$8,037'],
+                                ['36 months', '$926', '$3,347', '$33,347'],
+                                ['48 months', '$718', '$4,483', '$34,483'],
+                                ['60 months', '$594', '$5,642', '$35,642'],
+                                ['72 months', '$511', '$6,825', '$36,825'],
+                                ['84 months', '$453', '$8,037', '$38,037'],
                             ],
                         ],
                     ],
                     [
-                        'heading' => 'How to Save Before Visiting the Dealership',
+                        'heading' => 'Step-by-Step: Calculating Your True Out-the-Door Cost',
                         'paragraphs' => [
-                            'Get pre-approved with a bank or credit union before stepping onto a lot. Pre-approval gives you a firm interest-rate benchmark so you know immediately whether the dealer’s finance offer is competitive or marked up. Also remember to factor in sales tax, registration, gap insurance, and ongoing insurance quotes.',
+                            'Never run loan math on the sticker price (MSRP) alone. Sales tax, documentation fees, registration, optional warranties, and trade-in equity change the real amount financed dramatically.',
+                        ],
+                        'bullets' => [
+                            'Step 1: Start with the negotiated vehicle price (excluding dealer add-ons you do not want).',
+                            'Step 2: Subtract any trade-in allowance (check whether your state gives sales tax credit on trade-ins).',
+                            'Step 3: Add sales tax, title, registration, and mandatory doc fees to get the out-the-door price.',
+                            'Step 4: Subtract your cash down payment and any manufacturer rebate to find your true loan principal.',
+                            'Step 5: Enter that principal, APR, and term into our Auto Loan Calculator to compare 36-, 48-, and 60-month totals side by side.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Rebate vs 0% APR: How to Pick the Better Dealer Promo',
+                        'paragraphs' => [
+                            'Automakers frequently advertise a choice between "0% APR financing" or a "$2,500 cash rebate." Which saves more depends on your loan size and outside bank rate. On a $30,000 loan over 48 months, taking a $2,500 rebate reduces the financed principal to $27,500. Even at 4.5% APR from a credit union, total interest is about $2,598 — nearly offsetting the rebate. If you can borrow at 3.5% or have a smaller loan (like $18,000), the cash rebate usually wins cleanly.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'How Interest Rate Differences Add Up Over 5 Years',
+                        'paragraphs' => [
+                            'Improving your credit score by 40–60 points before applying can drop your auto loan APR by 1.5% to 3%. On a $30,000 five-year loan, moving from 9.5% APR down to 6.5% APR lowers your payment from $630 to $587 per month and saves roughly $2,580 in pure interest — without changing the car you buy.',
+                            'UK buyers comparing Personal Contract Purchase (PCP) against Hire Purchase (HP) or a bank loan should apply the exact same total-cost test. PCP lowers monthly payments by pushing a large optional balloon payment to the end of the contract, meaning total interest charges accrue on that balloon balance across the entire agreement — often costing substantially more than a straightforward fixed-rate bank loan.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Smart Buyer Checklist Before Signing',
+                        'paragraphs' => [
+                            'Get pre-approved with a bank or credit union before visiting the dealership. Pre-approval gives you a firm interest-rate benchmark so you know immediately whether the dealer’s finance office is competitive or marking up your APR for extra commission.',
+                        ],
+                        'bullets' => [
+                            'Confirm there is no prepayment penalty if you pay off the loan early.',
+                            'Double-check insurance quotes on the exact trim before signing — monthly insurance can jump sharply on financed cars.',
+                            'Decline overpriced add-ons (VIN etching, paint protection, nitrogen tires) inside the finance office.',
+                            'Compare your car loan against a standard unsecured Loan Payment Calculator if buying a lower-value used car in the UK or US.',
                         ],
                     ],
                 ],
                 'faqs' => [
                     [
                         'question' => 'Does a bigger down payment reduce my interest rate?',
-                        'answer' => 'It often can, and it always reduces the amount you borrow — saving interest every single month and protecting you from negative equity.',
+                        'answer' => 'It often can, because lenders take less risk at lower Loan-to-Value ratios — and it always reduces the amount you borrow, saving interest every month and preventing negative equity.',
                     ],
                     [
                         'question' => 'Is 0% dealer financing always the best deal?',
-                        'answer' => 'Not always. Sometimes manufacturers offer a choice between 0% APR or a large cash rebate. Run both scenarios in our loan calculator to see which leaves you paying less overall.',
+                        'answer' => 'Not always. Sometimes manufacturers offer a choice between 0% APR or a large cash rebate. Run both scenarios in our Auto Loan Calculator to see which leaves you paying less overall.',
+                    ],
+                    [
+                        'question' => 'What is GAP insurance and when do I need it?',
+                        'answer' => 'GAP insurance pays the difference between your remaining loan balance and the insurer’s payout if your car is totaled. It is mainly useful when putting less than 20% down on a fast-depreciating vehicle.',
+                    ],
+                    [
+                        'question' => 'Does shopping multiple auto lenders hurt my credit score?',
+                        'answer' => 'No. Credit bureaus typically group multiple auto-loan hard inquiries made within a 14- to 45-day window as a single inquiry for scoring purposes.',
+                    ],
+                    [
+                        'question' => 'What is the 20/4/10 car affordability rule?',
+                        'answer' => 'Put 20% down, choose a loan term of 4 years (48 months) or less, and keep total vehicle expenses (loan payment, insurance, fuel, and maintenance) under 10% of gross monthly income.',
                     ],
                 ],
             ],
@@ -496,30 +597,74 @@ class GuideRegistry
                 'meta_description' => 'Learn how to calculate reverse payment gateway fees so you always receive your exact target net amount on Stripe, Razorpay, and international client invoices.',
                 'category' => 'freelance',
                 'category_label' => 'Freelance & Tax',
-                'read_time' => '5 min read',
+                'read_time' => '6 min read',
                 'updated_at' => 'December 2026',
                 'author' => 'SmartCalcTech Editorial Team',
                 'reviewer' => 'Reviewed for formula accuracy',
-                'excerpt' => 'Stop under-charging by 3%–5% on every invoice. Learn the exact reverse-fee formula for passing Stripe and Razorpay processing costs cleanly.',
+                'excerpt' => 'Stop under-charging by 3%–5% on every invoice. Learn the exact reverse-fee formula for Stripe (US/UK) and Razorpay (India) plus cross-border payment tips.',
                 'related_calculators' => ['stripe-fee-calculator', 'razorpay-fee-calculator', 'freelance-tax-estimator'],
                 'key_takeaways' => [
                     'Adding 2.9% directly to a $1,000 invoice does NOT cover a 2.9% fee — because the processor takes 2.9% of the new larger total.',
                     'Use the reverse-fee formula: Charge = (Target + Fixed Fee) ÷ (1 − Percentage Rate).',
                     'Cross-border card fees and currency conversion add 1%–3.5% extra on top of domestic rates.',
+                    'On Indian Razorpay payouts, 18% GST applies to the processing fee itself (turning 2% into 2.36% effective).',
                 ],
                 'sections' => [
+                    [
+                        'heading' => 'Who This Guide Is For',
+                        'paragraphs' => [
+                            'This guide is written for freelancers, web developers, designers, consultants, and SaaS founders who bill clients online through Stripe (US/UK/EU) or Razorpay (India). If you quote $1,000 or £1,000 and consistently see $970 or £984 hit your bank account, learning exact gross-up fee math will immediately protect your annual profit margin.',
+                        ],
+                    ],
                     [
                         'heading' => 'Why Most Freelancers Miscalculate Gross-Up Fees',
                         'paragraphs' => [
                             'Suppose you want to receive exactly $1,000 net after Stripe US domestic card fees (2.9% + $0.30). Many freelancers simply multiply $1,000 × 1.029 and send an invoice for $1,029.30. However, Stripe charges 2.9% on $1,029.30 ($29.85) plus $0.30 — totaling $30.15 — so you only receive $999.15.',
-                            'The exact reverse formula solves this instantly: Invoice Total = (Desired Net + Fixed Fee) ÷ (1 − Fee Rate). For $1,000 net: ($1,000 + $0.30) ÷ (1 − 0.029) = $1,030.18. After the fee is deducted, you keep exactly $1,000.00.',
+                            'The exact reverse formula solves this circular math instantly: Invoice Total = (Desired Net + Fixed Fee) ÷ (1 − Fee Rate). For $1,000 net: ($1,000 + $0.30) ÷ (1 − 0.029) = $1,000.30 ÷ 0.971 = $1,030.18. After Stripe deducts its fee, you keep exactly $1,000.00. You can run this for any currency in our Stripe Fee Calculator.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Side-by-Side Comparison: Typical Fees on a 1,000 Unit Invoice',
+                        'paragraphs' => [
+                            'Processing fees differ dramatically depending on the payment rail and whether the card is domestic or international. The table below compares illustrative standard rates so you can pick the best billing method for each client.',
+                        ],
+                        'table' => [
+                            'headers' => ['Payment Rail', 'Illustrative Rate', 'Net on 1,000 Invoice', 'Invoice to Net 1,000'],
+                            'rows' => [
+                                ['Stripe US Domestic Card', '2.9% + $0.30', '$970.70', '$1,030.18'],
+                                ['Stripe UK Domestic Card', '1.5% + £0.20', '£984.80', '£1,015.43'],
+                                ['Stripe Intl. + FX (Example)', '4.4% + $0.30', '$955.70', '$1,046.34'],
+                                ['Razorpay Domestic (+18% GST)', '2.36% effective', '₹976.40', '₹1,024.17'],
+                                ['US ACH Bank Transfer', '0.8% (capped $5)', '$995.00', '$1,005.00'],
+                            ],
                         ],
                     ],
                     [
                         'heading' => 'International Payments & Currency Conversion',
                         'paragraphs' => [
-                            'When billing US, UK, or EU clients across borders, domestic fee rates rarely apply. Processors commonly stack an international card fee (around +1.5% on Stripe) and a currency conversion fee (often 1%–2% if settling in a different currency). On Indian domestic transactions via Razorpay, remember to account for 18% GST charged on the platform fee itself — not just the base 2% rate.',
-                            'Rather than listing a surprise fee line item on invoices, many experienced consultants bake average processing costs directly into their project quote or hourly rate so clients see a single clean, predictable price.',
+                            'When billing US, UK, or EU clients across borders, domestic fee rates rarely apply. Processors commonly stack an international card fee (around +1.5% on Stripe) and a currency conversion fee (often 1%–2% if settling in a different currency). On Indian domestic transactions via Razorpay, remember to account for 18% GST charged on the platform fee itself — turning a 2% base fee into 2.36% (or a 3% international fee into 3.54%). Check exact payouts inside our Razorpay Fee Calculator.',
+                            'Rather than listing an annoying "processing fee" surcharge line item on client invoices — which some enterprise clients push back against — experienced consultants bake average payment costs directly into their project quote or hourly rate so clients see one clean, predictable price.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Worked Example: Avoiding $1,800+ in Annual Gateway Leakage',
+                        'paragraphs' => [
+                            'Consider a freelance designer billing 40 client invoices per year averaging $2,500 each ($100,000 annual gross revenue). If every client pays by international card with a 4.4% combined fee plus $0.30, gateway deductions total roughly $4,412 per year — nearly two full billable weeks lost purely to payment rails.',
+                            'Now imagine moving the largest 25 invoices ($62,500) to domestic ACH or UK Faster Payments (costing $5 or less per transfer, roughly $125 total) while keeping smaller card invoices on Stripe with gross-up pricing baked into project quotes. Total annual processing costs drop to around $1,200 — keeping more than $3,200 in extra net income every single year.',
+                            'For Indian agencies serving US and UK clients, comparing direct bank wire fees, forex spread markups (often hidden inside exchange rates that look "0% fee"), and Razorpay international card charges (3% + 18% GST = 3.54% plus FX) makes an equally large difference to final INR bank settlements.',
+                            'Whenever a client asks to pay by credit card on a large project invoice for rewards points, consider offering a clear choice: fee-free bank transfer (ACH, Faster Payments, or SEPA) or card payment using the exact grossed-up total. Most B2B finance teams happily switch to bank transfer once they see how clean and fast it is.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Smart Billing Checklist for Independent Professionals',
+                        'paragraphs' => [
+                            'Cutting just 1.5%–2% off average payment costs on $100,000 of annual freelance billing saves $1,500 to $2,000 every single year — pure profit with zero extra client hours.',
+                        ],
+                        'bullets' => [
+                            'Use ACH, Faster Payments (UK), or SEPA transfers for recurring retainers or invoices above $1,500.',
+                            'Record every gateway deduction as a deductible business expense inside your Freelance Tax Estimator.',
+                            'Avoid unexpected double conversions: invoice in the client’s currency into a matching local receiving account whenever possible.',
+                            'Verify your live fee tier inside your Stripe or Razorpay dashboard — enterprise volume plans may qualify for lower rates.',
                         ],
                     ],
                 ],
@@ -530,7 +675,15 @@ class GuideRegistry
                     ],
                     [
                         'question' => 'Should I switch large invoices to ACH or bank transfer?',
-                        'answer' => 'Yes. For invoices above $1,000–$2,000, ACH bank transfers, SEPA, or Wise/SWIFT local accounts usually cost a fraction of card processing fees.',
+                        'answer' => 'Yes. For invoices above $1,000–$2,000, ACH bank transfers, UK Faster Payments, SEPA, or Wise/SWIFT local accounts usually cost a fraction of card processing fees.',
+                    ],
+                    [
+                        'question' => 'Do Stripe or Razorpay refund fees when I issue a client refund?',
+                        'answer' => 'In most standard accounts, the original processing fee is not returned when you refund a card transaction, so confirm payment terms clearly on large project milestones.',
+                    ],
+                    [
+                        'question' => 'Can I pass credit card fees directly to US or UK clients?',
+                        'answer' => 'Rules vary by US state and UK consumer law (B2C card surcharges are restricted in the UK). For B2B consulting, building fees into your quoted rate is usually cleaner and compliant everywhere.',
                     ],
                 ],
             ],
@@ -541,7 +694,7 @@ class GuideRegistry
                 'meta_description' => 'Stop making the classic 20% VAT removal mistake. Learn exact formulas to add or extract UK VAT (20%), GST (18%/10%/5%), and US sales tax.',
                 'category' => 'freelance',
                 'category_label' => 'Freelance & Tax',
-                'read_time' => '5 min read',
+                'read_time' => '6 min read',
                 'updated_at' => 'December 2026',
                 'author' => 'SmartCalcTech Editorial Team',
                 'reviewer' => 'Reviewed for formula accuracy',
@@ -551,13 +704,20 @@ class GuideRegistry
                     'To add 20% VAT, multiply the net amount by 1.20.',
                     'To remove 20% VAT from a gross total, DIVIDE by 1.20 — never subtract 20%.',
                     'For an 18% GST total, divide by 1.18 to find the original pre-tax value.',
+                    'Always keep collected VAT/GST in a separate bank account so tax deadlines never drain operating cash.',
                 ],
                 'sections' => [
+                    [
+                        'heading' => 'Who This Guide Is For',
+                        'paragraphs' => [
+                            'This guide is written for UK sole traders, small business owners, e-commerce sellers, and freelancers in the US, Canada, Australia, and India who send invoices or reconcile receipts containing VAT, GST, or sales tax. Whether you need to quote a net price plus tax or pull the hidden tax portion out of a gross total, these simple rules keep your bookkeeping accurate.',
+                        ],
+                    ],
                     [
                         'heading' => 'The Classic VAT Extraction Mistake',
                         'paragraphs' => [
                             'Imagine a client pays you £120 inclusive of 20% UK VAT. If you subtract 20% from £120, you get £96 — which is wrong! Why? Because 20% of £96 is £19.20, not £24.00. The correct net price is £120 ÷ 1.20 = £100.00, with exactly £20.00 of VAT.',
-                            'This same rule applies to every percentage-based consumption tax worldwide: divide the tax-inclusive total by (1 + tax rate as a decimal).',
+                            'This exact same rule applies to every percentage-based consumption tax worldwide: divide the tax-inclusive total by (1 + tax rate as a decimal). You can verify any rate instantly using our VAT & GST Calculator.',
                         ],
                         'table' => [
                             'headers' => ['Tax Regime', 'Common Rate', 'Add Tax Multiplier', 'Remove Tax Divisor'],
@@ -567,13 +727,42 @@ class GuideRegistry
                                 ['India Standard GST', '18%', '× 1.18', '÷ 1.18'],
                                 ['Canada GST', '5%', '× 1.05', '÷ 1.05'],
                                 ['Australia GST', '10%', '× 1.10', '÷ 1.10'],
+                                ['US Sales Tax (e.g. 8%)', '8%', '× 1.08', '÷ 1.08'],
                             ],
                         ],
                     ],
                     [
-                        'heading' => 'Practical Invoice Hygiene',
+                        'heading' => 'Worked Example: £2,400 UK Invoice With and Without VAT',
+                        'paragraphs' => [
+                            'Adding VAT (Tax-Exclusive Quote): You quote a client £2,400 + 20% VAT. Multiply £2,400 × 1.20 = £2,880 gross total. Your invoice lists £2,400 net, £480 VAT, and £2,880 total due.',
+                            'Extracting VAT (Tax-Inclusive Receipt): You receive a supplier receipt for £2,400 marked "VAT included at 20%." Divide £2,400 ÷ 1.20 = £2,000 net expense. The reclaimable VAT portion is £2,400 − £2,000 = £400 (NOT £480!). Notice the £80 difference between £480 and £400 — over a full year of bookkeeping, that mistake can trigger real HMRC discrepancies.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'How Discounts Interact With Sales Tax & VAT',
+                        'paragraphs' => [
+                            'When offering a seasonal discount or early-payment trade discount, tax is normally applied to the discounted selling price — not the original sticker price. For example, a $100 item with a 20% discount drops to $80 net. With 8% sales tax, the buyer pays $80 × 1.08 = $86.40. Use our Discount & Sales Tax Calculator to double-check stacked coupons before printing price tags or invoices.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'VAT Registration Thresholds & Cash Accounting Basics',
+                        'paragraphs' => [
+                            'In the UK, small businesses and sole traders do not have to register for VAT until taxable turnover approaches HMRC’s statutory registration threshold (check current Gov.uk figures each tax year). Once registered, you must charge VAT on taxable UK sales, submit quarterly Making Tax Digital (MTD) returns, and pay the difference between VAT collected on sales and VAT reclaimed on eligible business purchases.',
+                            'Many small service businesses benefit from Cash Accounting — meaning you only owe VAT to HMRC once a client actually pays your invoice, rather than when you send it. That protects your cash flow if an enterprise client takes 60 days to settle. In India, GST registration rules similarly depend on annual aggregate turnover and whether you supply services across state or international borders.',
+                            'International B2B services often follow "zero-rated" or "reverse charge" rules rather than domestic VAT. When billing a US company from the UK, or exporting software services from India under a Letter of Undertaking (LUT), confirm with your accountant before adding local consumption tax to the invoice — overcharging tax to an overseas client can slow down payment approvals.',
+                            'Finally, run a quick quarterly reconciliation before filing any VAT or GST return: match total tax collected across issued invoices against total tax paid on valid receipts showing supplier registration numbers. Catching one mis-entered tax-inclusive figure early saves hours of stressful back-and-forth with HMRC, the IRS, or your local tax office at year-end.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Practical Invoice Hygiene Checklist',
                         'paragraphs' => [
                             'Keep your tax-collected balance strictly separate from operating cash in a dedicated business savings account. Because VAT, GST, and sales tax belong to the government — not your revenue — treating them as spendable profit is one of the fastest ways new freelancers run into cash-flow trouble at filing time.',
+                        ],
+                        'bullets' => [
+                            'Display your VAT/GST registration number clearly on every taxable invoice.',
+                            'Show Net Subtotal, Tax Rate & Amount, and Gross Total on separate lines.',
+                            'Track reverse-charge rules carefully when invoicing business clients in another country.',
+                            'Set aside quarterly estimated income tax separately using our Freelance Tax Estimator.',
                         ],
                     ],
                 ],
@@ -586,6 +775,14 @@ class GuideRegistry
                         'question' => 'Does a discount apply before or after sales tax?',
                         'answer' => 'In most cases, percentage discounts reduce the taxable selling price first, and sales tax or VAT is then calculated on the discounted net amount.',
                     ],
+                    [
+                        'question' => 'How do I calculate 1/6th for UK 20% VAT?',
+                        'answer' => 'For a 20% VAT-inclusive gross total, dividing by 6 gives the exact VAT amount (because 20 ÷ 120 = 1/6). For example, £120 ÷ 6 = £20 VAT.',
+                    ],
+                    [
+                        'question' => 'Can I claim back VAT/GST on software and laptops?',
+                        'answer' => 'If your business is VAT/GST-registered and the purchase is used for taxable business activity, you can generally claim input tax credit on qualifying business expenses.',
+                    ],
                 ],
             ],
             [
@@ -595,40 +792,86 @@ class GuideRegistry
                 'meta_description' => 'Learn how to accurately convert hourly wages into annual salaries, factor in unpaid vacation and benefits, and price freelance hourly rates against W-2/PAYE offers.',
                 'category' => 'salary',
                 'category_label' => 'Salary & Work',
-                'read_time' => '5 min read',
+                'read_time' => '6 min read',
                 'updated_at' => 'December 2026',
                 'author' => 'SmartCalcTech Editorial Team',
                 'reviewer' => 'Reviewed for formula accuracy',
-                'excerpt' => 'A simple mental formula for quick comparisons — plus why a $50/hour freelance contract does NOT equal a $104,000 full-time salary.',
+                'excerpt' => 'A simple mental formula for quick comparisons — plus why a $50/hour freelance contract does NOT equal a $104,000 full-time W-2 or UK PAYE salary.',
                 'related_calculators' => ['hourly-to-salary-calculator', 'percentage-calculator', 'freelance-tax-estimator'],
                 'key_takeaways' => [
                     'Quick US rule of thumb: multiply an hourly wage by 2,080 (40 hours × 52 weeks) to estimate gross annual full-time pay.',
                     'Quick shortcut: double the hourly rate and add three zeros ($40/hr ≈ $80,000/yr).',
+                    'UK full-time roles often use 37.5 hours/week (1,950 paid hours/year), slightly changing annual equivalents.',
                     'Contractors must price in self-employment tax, unpaid PTO, health insurance, and non-billable admin hours.',
                 ],
                 'sections' => [
                     [
+                        'heading' => 'Who This Guide Is For',
+                        'paragraphs' => [
+                            'This guide is built for job seekers, hourly employees, recruiters, and freelancers comparing hourly wages against annual salaried offers in the US or UK. Comparing a $45/hour contract against an $85,000 salaried role — or a £28/hour shift role against a £50,000 PAYE offer — requires looking beyond simple multiplication to unpaid time off, benefits, and payroll taxes.',
+                        ],
+                    ],
+                    [
                         'heading' => 'The 2,080-Hour Formula & Unpaid Time Off',
                         'paragraphs' => [
                             'A standard 40-hour full-time workweek across 52 weeks equals 2,080 paid hours per year. Multiply $35/hour by 2,080 and you get $72,800 per year before taxes. In the UK, full-time contracts are often 37.5 hours per week (1,950 hours per year), so £25/hour equals £48,750 annually.',
-                            'However, if you are paid strictly for hours worked with NO paid vacation or holidays, subtract those weeks from 52 first. Taking 3 weeks unpaid leaves 49 working weeks — dropping $35/hour × 40 × 49 from $72,800 down to $68,600.',
+                            'However, if you are paid strictly for hours worked with NO paid vacation or holidays, subtract those weeks from 52 first. Taking 3 weeks unpaid leaves 49 working weeks — dropping $35/hour × 40 × 49 from $72,800 down to $68,600. You can model any custom schedule inside our Hourly to Salary Calculator.',
+                        ],
+                        'table' => [
+                            'headers' => ['Hourly Rate', 'US Full-Time (2,080 hrs)', 'UK Standard (1,950 hrs)', 'With 3 Unpaid Weeks (49 wks)'],
+                            'rows' => [
+                                ['$20 / £20', '$41,600 / yr', '£39,000 / yr', '39,200 / yr (40 hrs)'],
+                                ['$30 / £30', '$62,400 / yr', '£58,500 / yr', '58,800 / yr (40 hrs)'],
+                                ['$40 / £40', '$83,200 / yr', '£78,000 / yr', '78,400 / yr (40 hrs)'],
+                                ['$50 / £50', '$104,000 / yr', '£97,500 / yr', '98,000 / yr (40 hrs)'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'heading' => 'Worked Example: Is a $55/Hour Contract Better Than a $90,000 Salary?',
+                        'paragraphs' => [
+                            'At first glance, $55/hour looks far ahead of $90,000/year ($55 × 2,080 = $114,400). Now factor in reality: you take 3 weeks of unpaid vacation and holidays (leaving 49 weeks × 40 = 1,960 hours → $107,800 gross). Next, subtract roughly $7,600 for the extra employer half of Social Security/Medicare tax, $6,000/year for private health insurance, and $3,600 for lost 4% employer 401(k) matching.',
+                            'After those adjustments, the $55/hour contract works out to roughly $90,600 — almost identical to the $90,000 salaried offer, BEFORE accounting for unpaid sick days or gaps between contracts. Running these side-by-side numbers prevents expensive career surprises.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Common Mistakes When Comparing UK PAYE vs US W-2 vs Day Rates',
+                        'paragraphs' => [
+                            'A frequent mistake when reading international job boards is comparing gross annual salaries directly without adjusting for hours and benefits. A UK contract role paying £400/day across 220 working days (after bank holidays, annual leave, and realistic gaps between projects) bills £88,000 gross per year — NOT £104,000 (which assumes 260 days with zero days off).',
+                            'Similarly, a US salaried employee earning $85,000 working 48 hours per week actually earns $34.05/hour ($85,000 ÷ 2,496 hours), whereas an hourly worker earning $36/hour with paid overtime earns noticeably more once hours pass 40 per week. Running both schedules side by side in our Hourly to Salary Calculator reveals your true effective hourly compensation.',
+                            'Finally, remember that gross salary tells only half the story. State income taxes in the US (0% in Texas or Florida vs 9%+ in California or New York) and UK Income Tax + National Insurance + student loan bands affect how much actually lands in your checking account every month. Pair your gross comparison with our Percentage Calculator to estimate exact percentage raises between competing offers.',
+                            'Before accepting any offer, also check commute costs, remote-work flexibility, and equipment allowances. Saving two hours of daily commuting and $300/month in fuel or rail fares is mathematically identical to receiving a $4,500–$6,000 after-tax raise — and adds hundreds of hours of personal time back to your year.',
                         ],
                     ],
                     [
                         'heading' => 'Comparing Salaried Benefits to Contractor Day/Hourly Rates',
                         'paragraphs' => [
-                            'When moving from a salaried job to freelancing or contracting, you take on expenses your employer used to cover: the employer portion of payroll taxes (7.65% in the US), health insurance, retirement matching, paid leave, equipment, and unbillable hours spent on proposals and accounting. As a practical baseline, independent contractors typically add 25%–40% on top of the simple salary-to-hourly equivalent just to break even.',
+                            'When moving from a salaried job to freelancing or contracting, you take on expenses your employer used to cover: the employer portion of payroll taxes (7.65% in the US), health insurance, retirement matching, paid leave, equipment, software licenses, and unbillable hours spent on proposals and accounting. As a practical baseline, independent contractors typically add 25%–40% on top of the simple salary-to-hourly equivalent just to break even.',
+                        ],
+                        'bullets' => [
+                            'Calculate the real value of paid vacation, sick days, and public holidays (often 4–6 weeks in the UK, 2–4 weeks in the US).',
+                            'Include employer pension / 401(k) matching as guaranteed extra compensation.',
+                            'Factor in unpaid overtime: a "salaried" 50-hour week slashes your true hourly rate by 20% compared with a 40-hour week.',
+                            'Use our Freelance Tax Estimator to verify after-tax contractor income before giving notice.',
                         ],
                     ],
                 ],
                 'faqs' => [
                     [
                         'question' => 'How much is $50 an hour annually?',
-                        'answer' => 'At 40 hours per week for 52 weeks, $50/hour equals $104,000 per year gross (about $8,667 per month).',
+                        'answer' => 'At 40 hours per week for 52 paid weeks (2,080 hours), $50/hour equals $104,000 per year gross (about $8,667 per month).',
                     ],
                     [
                         'question' => 'How many hours are in a standard UK work year?',
                         'answer' => 'Many UK full-time roles specify 37.5 hours per week (1,950 hours/year) rather than 40 hours (2,080 hours/year).',
+                    ],
+                    [
+                        'question' => 'How do I convert an annual salary into an hourly rate?',
+                        'answer' => 'Divide your annual salary by your total annual hours worked (usually 2,080 in the US or 1,950 in the UK). For example, $78,000 ÷ 2,080 = $37.50/hour.',
+                    ],
+                    [
+                        'question' => 'How much extra should a freelancer charge compared to a W-2 employee?',
+                        'answer' => 'A common guideline is 25%–40% above the equivalent employee hourly rate to offset self-employment taxes, insurance, paid time off, and non-billable admin hours.',
                     ],
                 ],
             ],
@@ -639,29 +882,73 @@ class GuideRegistry
                 'meta_description' => 'Understand the difference between federal income tax deductions, FICA payroll taxes, and state taxes when estimating take-home pay from tips and overtime.',
                 'category' => 'freelance',
                 'category_label' => 'Freelance & Tax',
-                'read_time' => '5 min read',
+                'read_time' => '6 min read',
                 'updated_at' => 'December 2026',
                 'author' => 'SmartCalcTech Editorial Team',
                 'reviewer' => 'Reviewed for educational accuracy',
-                'excerpt' => 'How federal tax deductions on tip and overtime income differ from zero tax altogether — and why Social Security, Medicare, and state rules still matter.',
+                'excerpt' => 'How federal tax deductions on tip and overtime income differ from zero tax altogether — with worked bracket examples and record-keeping checklists.',
                 'related_calculators' => ['no-tax-on-tips-calculator', 'no-tax-on-overtime-calculator', 'hourly-to-salary-calculator'],
                 'key_takeaways' => [
                     'A federal income tax deduction lowers your taxable income — your savings equal your marginal federal tax bracket multiplied by the eligible amount.',
                     'Social Security and Medicare (FICA) payroll taxes and state income taxes often follow separate rules.',
+                    'For time-and-a-half overtime, the extra 0.5× premium portion is distinct from regular straight-time pay.',
                     'Keep accurate pay-stub records separating base wages, qualified overtime premiums, and reported tips.',
                 ],
                 'sections' => [
                     [
-                        'heading' => 'Marginal Bracket Math: Why Tax Savings Depend on Income',
+                        'heading' => 'Who This Guide Is For',
                         'paragraphs' => [
-                            'When a headline says "no tax on tips" or "no tax on overtime," many workers assume they receive 100% of every tip or overtime dollar completely tax-free. In reality, when implemented as a federal income tax deduction, your real savings depend on your marginal tax bracket.',
-                            'For example, if you earn $10,000 in qualifying tip income and fall into the 12% federal marginal bracket, the federal income tax savings are roughly $1,200 — not $10,000. Workers in the 22% bracket would save roughly $2,200 on that same $10,000 deduction, subject to any annual caps or phase-outs.',
+                            'This guide is written for US hourly and tipped workers — including restaurant servers, bartenders, delivery drivers, barbers, nurses, warehouse associates, retail staff, and skilled tradespeople — who want to understand realistic take-home tax savings from federal tip and overtime deductions rather than relying on oversimplified news headlines.',
                         ],
                     ],
                     [
-                        'heading' => 'Record-Keeping Tips for Service & Hourly Workers',
+                        'heading' => 'Marginal Bracket Math: Why Tax Savings Depend on Income',
+                        'paragraphs' => [
+                            'When a headline says "no tax on tips" or "no tax on overtime," many workers assume they receive 100% of every tip or overtime dollar completely tax-free. In reality, when implemented as a federal income tax deduction, your real savings depend directly on your marginal federal tax bracket.',
+                            'For example, if you earn $10,000 in qualifying tip income and fall into the 12% federal marginal bracket, the federal income tax savings are roughly $1,200 — not $10,000. Workers in the 22% bracket would save roughly $2,200 on that same $10,000 deduction, subject to any annual caps or income phase-outs.',
+                        ],
+                        'table' => [
+                            'headers' => ['Eligible Deduction Amount', '10% Bracket Savings', '12% Bracket Savings', '22% Bracket Savings'],
+                            'rows' => [
+                                ['$5,000', '$500 / yr', '$600 / yr', '$1,100 / yr'],
+                                ['$10,000', '$1,000 / yr', '$1,200 / yr', '$2,200 / yr'],
+                                ['$15,000', '$1,500 / yr', '$1,800 / yr', '$3,300 / yr'],
+                                ['$25,000', '$2,500 / yr', '$3,000 / yr', '$5,500 / yr'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'heading' => 'Worked Example: Full Overtime Pay vs Half-Time Premium',
+                        'paragraphs' => [
+                            'Suppose an hourly nurse or warehouse technician earns $24/hour base pay and works 8 overtime hours per week for 50 weeks (400 overtime hours/year). At time-and-a-half ($36/hour), total overtime pay is $14,400. However, the extra half-time overtime premium ($12/hour above base pay) equals $4,800.',
+                            'In the 12% federal marginal bracket, deducting only the $4,800 premium saves about $576/year (~$48/month), whereas deducting the full $14,400 overtime pay would save about $1,728/year (~$144/month). Always verify whether applicable rules cover the full overtime amount or only the half-time premium using our No Tax on Overtime Calculator and No Tax on Tips Calculator.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Why Payroll Taxes (FICA) and State Taxes Still Matter',
+                        'paragraphs' => [
+                            'Even when federal income tax is reduced on eligible tip or overtime income, Social Security (6.2%) and Medicare (1.45%) payroll taxes — collectively called FICA (7.65%) — are governed separately. Likewise, many US states do not automatically conform to every new federal deduction, so state income tax withholding may continue unless your state legislature updates its tax code.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'How to Spot Misleading Pay-Stub & Headline Estimates',
+                        'paragraphs' => [
+                            'Social media calculators frequently show inflated "savings" by forgetting two basic facts about US progressive taxes: the standard deduction already shields your first slice of income at 0%, and marginal brackets apply only to the top dollars of taxable income — never to your entire gross paycheck.',
+                            'For example, if a single server earns $28,000 total ($16,000 base wages plus $12,000 in tips) and claims the standard deduction, only the remaining taxable income above the standard deduction actually incurs 10% federal income tax. If a worker pays very little federal income tax already, a new federal deduction produces smaller federal savings than for a higher earner in the 22% bracket — even though payroll taxes (FICA) still apply to wages and reported tips.',
+                            'Running realistic scenarios in our calculators before changing your spending habits ensures you budget conservatively. Treat any extra tax refund as a bonus toward an emergency fund or high-interest debt rather than counting on higher weekly take-home cash before final IRS forms are filed.',
+                            'It also helps to separate employer reporting errors from tax law changes early. If your pay stub lumps tips or overtime together with regular base wages under a single earnings code, ask payroll how year-end W-2 boxes will distinguish qualified overtime premiums and reported tips so you are not scrambling during tax season.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Record-Keeping Checklist for Service & Hourly Workers',
                         'paragraphs' => [
                             'Always keep copies of year-end W-2 statements and final pay stubs that break down regular hours, overtime hours (and the premium portion), cash tips reported, and credit-card tips. If you are planning a major budget or tax return, verify eligibility rules with IRS guidance or a qualified tax preparer.',
+                        ],
+                        'bullets' => [
+                            'Download and save your final December pay stub alongside your W-2 form every tax year.',
+                            'Confirm cash and card tips are properly reported — unreported tips do not qualify for deductions or Social Security credits.',
+                            'Track whether mandatory service charges (auto-gratuity on large parties) are classified as regular wages rather than voluntary tips.',
+                            'Adjust W-4 withholding carefully only after confirming your exact eligibility so you avoid an unexpected tax bill.',
                         ],
                     ],
                 ],
@@ -674,6 +961,14 @@ class GuideRegistry
                         'question' => 'How do I estimate my exact tax savings quickly?',
                         'answer' => 'Enter your base salary, filing status, and annual tips or overtime hours into our dedicated No Tax on Tips or No Tax on Overtime calculators for an instant bracket-based estimate.',
                     ],
+                    [
+                        'question' => 'Do state income taxes automatically drop too?',
+                        'answer' => 'Not always. States decide independently whether to conform to federal deductions, so check your state revenue department’s guidance.',
+                    ],
+                    [
+                        'question' => 'Are salaried exempt employees eligible for overtime deductions?',
+                        'answer' => 'No. Federal FLSA time-and-a-half overtime rules generally apply to non-exempt hourly workers, not salaried exempt positions.',
+                    ],
                 ],
             ],
             [
@@ -683,7 +978,7 @@ class GuideRegistry
                 'meta_description' => 'Learn the difference between BMI, BMR, and TDEE (using the Mifflin-St Jeor equation) and how to plan a sustainable calorie deficit without extreme dieting.',
                 'category' => 'everyday',
                 'category_label' => 'Health & Everyday',
-                'read_time' => '5 min read',
+                'read_time' => '6 min read',
                 'updated_at' => 'December 2026',
                 'author' => 'SmartCalcTech Editorial Team',
                 'reviewer' => 'Educational guide — not medical advice',
@@ -693,12 +988,19 @@ class GuideRegistry
                     'BMI measures weight relative to height only — it cannot distinguish muscle mass from body fat.',
                     'BMR is what your body burns at complete rest; TDEE multiplies BMR by your daily activity level to estimate maintenance calories.',
                     'A moderate deficit of 300–500 kcal/day below TDEE is far more sustainable than aggressive crash dieting.',
+                    'Recalculate TDEE every 10–15 lb (5–7 kg) of weight change because a lighter body burns slightly fewer calories at rest.',
                 ],
                 'sections' => [
                     [
+                        'heading' => 'Who This Guide Is For',
+                        'paragraphs' => [
+                            'This guide is written for everyday adults in the US, UK, and worldwide who want to understand the difference between Body Mass Index (BMI), Basal Metabolic Rate (BMR), and Total Daily Energy Expenditure (TDEE) before setting a realistic weight-loss, maintenance, or muscle-gain calorie target.',
+                        ],
+                    ],
+                    [
                         'heading' => 'Understanding BMR, TDEE, and the Mifflin-St Jeor Formula',
                         'paragraphs' => [
-                            'Your Basal Metabolic Rate (BMR) is the minimum energy your body needs just to breathe, circulate blood, and regulate temperature while resting. Most modern nutrition calculators estimate BMR using the Mifflin-St Jeor equation, which incorporates weight, height, age, and biological sex.',
+                            'Your Basal Metabolic Rate (BMR) is the minimum energy your body needs just to breathe, circulate blood, and regulate temperature while resting. Most modern nutrition calculators — including our BMI & Calorie (TDEE) Calculator — estimate BMR using the Mifflin-St Jeor equation, which incorporates weight, height, age, and biological sex.',
                             'To find your Total Daily Energy Expenditure (TDEE) — the estimated number of calories you burn in a typical day — BMR is multiplied by an activity factor ranging from 1.2 (sedentary desk job) to 1.725+ (daily intense training or physical labor).',
                         ],
                         'table' => [
@@ -712,9 +1014,37 @@ class GuideRegistry
                         ],
                     ],
                     [
+                        'heading' => 'Worked Example: Setting a Realistic Calorie Target',
+                        'paragraphs' => [
+                            'Consider a 32-year-old woman who is 165 cm tall (5 ft 5 in), weighs 70 kg (154 lb), works a desk job, and walks or exercises moderately 3 times per week (Lightly Active, 1.375).',
+                            'Step 1 (BMI): 70 ÷ (1.65 × 1.65) = 25.7 (just above the 24.9 standard boundary). Step 2 (BMR): (10 × 70) + (6.25 × 165) − (5 × 32) − 161 = 700 + 1,031.25 − 160 − 161 = 1,410 kcal/day at complete rest. Step 3 (TDEE): 1,410 × 1.375 ≈ 1,939 kcal/day to maintain current weight.',
+                            'For gradual, sustainable fat loss of roughly 0.5–0.75 lb (0.25–0.35 kg) per week without severe hunger or energy crashes, subtracting 300–400 kcal gives a realistic target of roughly 1,540–1,640 kcal/day — paired with adequate protein and daily walking.',
+                        ],
+                    ],
+                    [
                         'heading' => 'Why BMI Should Be Used Carefully',
                         'paragraphs' => [
-                            'Body Mass Index (BMI = weight in kg ÷ height in m²) is useful for broad population screening because it is quick and non-invasive. However, athletes with high muscle mass often score in the "overweight" range despite low body fat, while older adults with low muscle mass can appear "normal." Pairing TDEE tracking with waist circumference and energy levels gives a much clearer picture than BMI alone.',
+                            'Body Mass Index (BMI = weight in kg ÷ height in m²) is useful for broad population screening because it is quick and non-invasive. However, athletes with high muscle mass often score in the "overweight" range despite low body fat, while older adults with low muscle mass can appear "normal." Pairing TDEE tracking with waist circumference, strength performance, and energy levels gives a much clearer picture than BMI alone.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'How Daily Steps, NEAT & Strength Training Affect TDEE',
+                        'paragraphs' => [
+                            'Formal gym workouts account for a surprisingly small slice of total weekly calorie burn for most office workers. Far more variation comes from NEAT (Non-Exercise Activity Thermogenesis) — everyday walking, standing, fidgeting, taking stairs, and household chores. Two people of the exact same age, height, and weight can differ by 300–500 kcal/day simply because one walks 9,000 steps per day while the other walks 2,500.',
+                            'Strength training also protects your long-term metabolism during a calorie deficit. Losing weight purely through severe calorie restriction strips away lean muscle alongside body fat, which lowers BMR and makes weight regain more likely. Keeping daily protein steady and lifting weights 2–3 times per week signals your body to preserve muscle while drawing energy primarily from stored fat.',
+                            'Finally, remember that body weight naturally fluctuates by 1–3 lb (0.5–1.5 kg) day to day based on salt intake, carbohydrate storage, hydration, sleep, and stress hormones. Judging progress from a single weigh-in causes unnecessary frustration — track a 7-day rolling average instead and review trends calmly every two to three weeks.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Practical Calorie Deficit Checklist',
+                        'paragraphs' => [
+                            'Online TDEE calculators provide a smart starting point, not an exact metabolic lab reading. Real-world results over 2 to 3 weeks will tell you whether to nudge your intake up or down by 100–150 calories.',
+                        ],
+                        'bullets' => [
+                            'Weigh yourself at the same time (e.g., morning after waking) and compare 7-day averages instead of single-day spikes.',
+                            'Prioritize protein and fiber so a modest deficit keeps you satisfied and preserves lean muscle.',
+                            'Avoid aggressive 1,000+ kcal deficits unless supervised by a doctor or registered dietitian.',
+                            'Track both weight and waist measurement every two weeks — body recomposition often shows up on the tape measure before the scale.',
                         ],
                     ],
                 ],
@@ -726,6 +1056,14 @@ class GuideRegistry
                     [
                         'question' => 'Should I pick "lightly active" or "sedentary" if I walk daily?',
                         'answer' => 'If you work a desk job and walk 20–30 minutes a day, starting between Sedentary and Lightly Active is realistic. Adjust after 2–3 weeks based on actual weight trends.',
+                    ],
+                    [
+                        'question' => 'Why did my weight loss stall after two months?',
+                        'answer' => 'As your body gets lighter, your BMR drops slightly and unconscious daily movement (NEAT) can dip. Recalculate your TDEE at your new weight or take a brief maintenance break.',
+                    ],
+                    [
+                        'question' => 'Is this calculator medical advice?',
+                        'answer' => 'No. BMI and TDEE results are educational estimates only. Consult a physician or registered dietitian before making major dietary changes, especially with medical conditions.',
                     ],
                 ],
             ],
