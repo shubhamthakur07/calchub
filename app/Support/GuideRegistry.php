@@ -1067,6 +1067,450 @@ class GuideRegistry
                     ],
                 ],
             ],
+            [
+                'slug' => 'how-to-invest-for-beginners-guide',
+                'title' => 'How to Start Investing for Beginners (US, UK & Global Step-by-Step Guide)',
+                'meta_title' => 'How to Invest for Beginners: Step-by-Step Guide (US & UK) | SmartCalcTech',
+                'meta_description' => 'A practical beginner’s guide to investing safely — emergency funds, clearing high-APR debt, index funds, 401(k)/Roth IRA vs UK ISA, and step-up SIP math.',
+                'category' => 'finance',
+                'category_label' => 'Mortgage & Finance',
+                'badge' => 'Popular',
+                'read_time' => '7 min read',
+                'updated_at' => 'December 2026',
+                'author' => 'SmartCalcTech Editorial Team',
+                'reviewer' => 'Educational guide — not financial advice',
+                'excerpt' => 'Everything you need before investing your first $100 or £100 — emergency funds, tax-advantaged accounts, low-cost index funds, and realistic compounding math.',
+                'related_calculators' => ['compound-interest-calculator', 'sip-step-up-calculator', 'mortgage-overpayment-calculator'],
+                'key_takeaways' => [
+                    'Build a 3- to 6-month emergency fund and clear high-interest credit card debt before putting money in the stock market.',
+                    'Use tax-advantaged accounts first — 401(k)/Roth IRA in the US, Stocks & Shares ISA/Pension in the UK, or PPF/ELSS/NPS in India.',
+                    'Broad, low-cost index funds beat the majority of actively managed funds over 10+ year periods.',
+                    'Automating monthly deposits and stepping them up annually removes emotional guesswork from investing.',
+                ],
+                'sections' => [
+                    [
+                        'heading' => 'Who This Guide Is For',
+                        'paragraphs' => [
+                            'This guide is built for first-time investors in the US, UK, Canada, and India who want a calm, jargon-free roadmap for turning monthly savings into long-term wealth. You do not need to pick individual stocks, watch market news all day, or start with thousands of dollars — a simple, automated plan consistently outperforms complicated trading strategies for most households.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Step 1: Protect Your Foundation Before Investing',
+                        'paragraphs' => [
+                            'Investing works only when you can leave money untouched for at least 5 to 10 years. If an unexpected car repair or job loss forces you to sell investments during a market dip, you lock in losses at the worst possible moment.',
+                            'Before buying your first fund, keep 3 to 6 months of essential living expenses inside an easy-access high-yield savings account. Next, pay off any high-APR consumer debt such as credit cards (often 20%–30% APR) or payday loans — no stock index can reliably beat a guaranteed 24% interest rate avoided.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Step 2: Choose the Right Account Type First',
+                        'paragraphs' => [
+                            'Before opening a standard taxable brokerage account, take advantage of government-backed tax wrappers that shelter dividends and capital gains from annual tax drag.',
+                        ],
+                        'table' => [
+                            'headers' => ['Region', 'Top Tax-Advantaged Accounts', 'Key Beginner Benefit'],
+                            'rows' => [
+                                ['United States', '401(k) Match & Roth IRA', 'Free employer match + tax-free growth (Roth)'],
+                                ['United Kingdom', 'Workplace Pension & Stocks & Shares ISA', 'Employer match + tax-free £20k/yr ISA wrapper'],
+                                ['Canada', 'RRSP & TFSA', 'Tax-deductible contributions or tax-free growth'],
+                                ['India', 'EPF/PPF, NPS & Equity Index SIP', 'Long-term disciplined compounding & tax options'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'heading' => 'Step 3: Keep Investments Simple With Low-Cost Index Funds',
+                        'paragraphs' => [
+                            'Instead of trying to guess which single company will dominate the next decade, a broad global or S&P 500 index fund lets you own small slices of hundreds or thousands of profitable businesses inside one low-fee ticket. Look for annual expense ratios under 0.15%–0.25% so fees do not quietly eat away at decades of compounding.',
+                            'As a simple rule of thumb, keep money needed inside 3 years in cash or short-term treasury funds, and reserve diversified equities for goals 7 to 30 years away (such as retirement or your children’s future education).',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Worked Example: Investing $300/Month vs Stepping Up 10% Every Year',
+                        'paragraphs' => [
+                            'Suppose a 26-year-old invests $300 per month into a diversified global index fund averaging 8% annualized return over 25 years. With a flat $300 monthly deposit, total cash contributed is $90,000 and the ending balance reaches roughly $285,000.',
+                            'Now suppose that same investor increases their monthly contribution by 10% every year whenever their salary grows. Total cash contributed rises to about $354,000 over 25 years, and the ending portfolio climbs past $680,000. Run your own starting amount, timeline, and return rate inside our Compound Interest Calculator and Step-Up SIP Calculator.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Beginner Investing Checklist (Avoid These Mistakes)',
+                        'paragraphs' => [
+                            'Success as a beginner comes more from avoiding big behavioral errors than finding secret investments.',
+                        ],
+                        'bullets' => [
+                            'Set up an automatic monthly transfer the day after payday so you invest before spending.',
+                            'Ignore scary daily headlines — temporary 10%–20% pullbacks are normal and let you buy more shares at lower prices.',
+                            'Never invest rent money, tuition fees, or house deposit cash needed in the next 1–3 years.',
+                            'Diversify across regions and industries instead of putting everything into one hype stock or crypto token.',
+                            'Check whether overpaying a high-interest mortgage makes more sense than taxable investing using our Mortgage Overpayment Calculator.',
+                        ],
+                    ],
+                ],
+                'faqs' => [
+                    [
+                        'question' => 'How much money do I need to start investing?',
+                        'answer' => 'Most modern brokerages and index ETF platforms have $0 or £0 minimums, letting you start with as little as $25, £25, or ₹500 per month.',
+                    ],
+                    [
+                        'question' => 'Should I wait for a market crash to start investing?',
+                        'answer' => 'Usually no. Historically, waiting on the sidelines costs more in missed compounding than investing steadily every month regardless of short-term highs or dips.',
+                    ],
+                    [
+                        'question' => 'What is dollar-cost averaging (or pound-cost averaging)?',
+                        'answer' => 'It means investing a fixed amount on a regular schedule (like monthly). You automatically buy fewer shares when prices are high and more shares when prices dip.',
+                    ],
+                    [
+                        'question' => 'Is this guide personalized financial advice?',
+                        'answer' => 'No. This article is for general education only. If you have complex taxes, inheritance, or business needs, consult a licensed fiduciary or FCA-regulated adviser.',
+                    ],
+                ],
+            ],
+            [
+                'slug' => 'how-net-run-rate-nrr-works-cricket',
+                'title' => 'How Net Run Rate (NRR) Works in Cricket: Formula, Rules & Examples',
+                'meta_title' => 'How Net Run Rate (NRR) Works in Cricket (ICC Formula & Examples) | SmartCalcTech',
+                'meta_description' => 'Learn exactly how Net Run Rate (NRR) is calculated in IPL, T20, and ODI cricket — including decimal overs, the all-out rule, DLS adjustments, and worked examples.',
+                'category' => 'everyday',
+                'category_label' => 'Health & Everyday',
+                'badge' => 'Popular',
+                'read_time' => '6 min read',
+                'updated_at' => 'December 2026',
+                'author' => 'SmartCalcTech Editorial Team',
+                'reviewer' => 'Verified against ICC rules',
+                'excerpt' => 'The complete fan-friendly guide to cricket’s most misunderstood tie-breaker — with base-6 over conversion, the all-out rule, and IPL/World Cup scenarios.',
+                'related_calculators' => ['net-run-rate-calculator', 'percentage-calculator'],
+                'key_takeaways' => [
+                    'NRR = (Total Runs Scored ÷ Total Overs Faced) − (Total Runs Conceded ÷ Total Overs Bowled).',
+                    'Cricket overs use base-6 notation: 19.3 overs means 19 overs and 3 balls = 19.5 decimal overs (NOT 19.3).',
+                    'If a team is bowled out all-out, the full scheduled overs (20 in T20, 50 in ODI) are used — not the actual overs played.',
+                    'Tournament NRR is NEVER the average of individual match NRRs; it is computed from combined tournament totals.',
+                ],
+                'sections' => [
+                    [
+                        'heading' => 'Who This Guide Is For',
+                        'paragraphs' => [
+                            'If you follow the IPL, ICC T20 World Cup, ODI World Cup, or local weekend leagues, you have almost certainly heard commentators say "Team X needs to chase this in 14.2 overs to jump ahead on Net Run Rate." This guide explains the exact ICC math behind those scenarios so you can verify qualification math yourself in seconds.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'The Official ICC Net Run Rate Formula',
+                        'paragraphs' => [
+                            'Net Run Rate compares a team’s scoring speed against its conceding speed across every completed match in a tournament group. A positive NRR (like +0.850) means you score faster than you concede; a negative NRR (like −0.420) means opponents score faster against you.',
+                            'The formula is simple: NRR = (Total Runs Scored ÷ Total Overs Faced) − (Total Runs Conceded ÷ Total Overs Bowled). However, two special rules trip up almost every fan who tries doing this on a phone calculator.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Rule 1: Base-6 Over Conversion Table',
+                        'paragraphs' => [
+                            'Each legal cricket over contains 6 balls, so the digit after the decimal point represents balls, not tenths of an over. Divide the ball count by 6 before plugging overs into the NRR formula — or let our Net Run Rate (NRR) Calculator convert X.Y overs automatically.',
+                        ],
+                        'table' => [
+                            'headers' => ['Scorecard Overs (X.Y)', 'Balls After Complete Over', 'Exact Decimal Fraction', 'Use in NRR Math'],
+                            'rows' => [
+                                ['19.1 overs', '1 ball', '1 ÷ 6 = 0.1667', '19.1667'],
+                                ['19.2 overs', '2 balls', '2 ÷ 6 = 0.3333', '19.3333'],
+                                ['19.3 overs', '3 balls', '3 ÷ 6 = 0.5000', '19.5000'],
+                                ['19.4 overs', '4 balls', '4 ÷ 6 = 0.6667', '19.6667'],
+                                ['19.5 overs', '5 balls', '5 ÷ 6 = 0.8333', '19.8333'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'heading' => 'Rule 2: The All-Out Penalty Rule',
+                        'paragraphs' => [
+                            'When a team loses all 10 wickets before completing its full quota of overs, the ICC counts the full scheduled overs (20.0 in T20, 50.0 in ODI) rather than the actual overs faced. For example, if Team B collapses for 120 all out in 15.0 overs during a T20, their run rate is calculated as 120 ÷ 20 = 6.00 runs/over — NOT 120 ÷ 15 = 8.00! That stops teams from artificially keeping a high run rate after collapsing.',
+                            'By contrast, if a team successfully chases down a target in 15.3 overs with wickets in hand, their ACTUAL overs faced (15.5 decimal overs) are used — rewarding dominant chases with a big NRR boost.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Worked Example: Two-Match T20 Group Scenario',
+                        'paragraphs' => [
+                            'Match 1: Team A scores 180/6 in 20.0 overs and bowls out Team B for 140 in 17.4 overs. Because Team B was bowled out, Team B’s overs count as 20.0. Match 2: Team C scores 160/7 in 20.0 overs; Team A chases it down scoring 162/4 in 16.3 overs (16.5 decimal overs).',
+                            'Now combine totals across both matches (never average match NRRs!). Total Runs Scored = 180 + 162 = 342. Total Overs Faced = 20.0 + 16.5 = 36.5. Scoring rate = 342 ÷ 36.5 = 9.3699. Total Runs Conceded = 140 + 160 = 300. Total Overs Bowled = 20.0 + 20.0 = 40.0. Conceding rate = 300 ÷ 40.0 = 7.5000. Final NRR = 9.3699 − 7.5000 = +1.870.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Special Tournament Cases (Rain, DLS & Super Overs)',
+                        'paragraphs' => [
+                            'Understanding edge cases helps explain surprising swings on points tables during rain-affected series.',
+                        ],
+                        'bullets' => [
+                            'Rain / DLS matches: The revised target minus 1 run counts as the first-innings score, and the revised overs count as the scheduled quota.',
+                            'No-result / abandoned matches: Completely excluded from NRR calculations — they add zero runs and zero overs.',
+                            'Super Overs: Runs scored and conceded in a tied match’s Super Over are excluded from official tournament NRR.',
+                            'Scoring fast in a loss: Even if chasing seems hopeless, reaching close to the target reduces how sharply your NRR drops.',
+                        ],
+                    ],
+                ],
+                'faqs' => [
+                    [
+                        'question' => 'Why can’t I just average the NRR from each match?',
+                        'answer' => 'Because matches have different numbers of overs (like a 14-over chase vs a 20-over game). Official ICC rules require summing total runs and total overs across the whole tournament.',
+                    ],
+                    [
+                        'question' => 'Does losing more wickets hurt NRR?',
+                        'answer' => 'Only indirectly — wickets themselves are not in the formula unless you get bowled out all out, which forces the full 20 or 50 overs to be used.',
+                    ],
+                    [
+                        'question' => 'How is a winning chase counted if the winning shot is a six?',
+                        'answer' => 'All runs scored off that final legal delivery (including a six that passes the target) count toward the chasing team’s total runs scored, giving a tiny extra NRR boost.',
+                    ],
+                    [
+                        'question' => 'Can a team with fewer wins finish higher on NRR?',
+                        'answer' => 'No. NRR is only a tie-breaker when two or more teams finish level on tournament points.',
+                    ],
+                ],
+            ],
+            [
+                'slug' => 'how-to-maintain-healthy-bmi-ideal-score',
+                'title' => 'What Is an Ideal BMI Score & How to Maintain It Safely',
+                'meta_title' => 'Ideal BMI Score Chart & How to Maintain a Healthy BMI | SmartCalcTech',
+                'meta_description' => 'Learn the official WHO BMI ranges, what counts as an ideal BMI score for men and women, why BMI has limits, and practical habits to stay in a healthy range.',
+                'category' => 'everyday',
+                'category_label' => 'Health & Everyday',
+                'read_time' => '6 min read',
+                'updated_at' => 'December 2026',
+                'author' => 'SmartCalcTech Editorial Team',
+                'reviewer' => 'Educational guide — not medical advice',
+                'excerpt' => 'The complete chart of healthy BMI ranges, worked examples in kg and lb, why waist size matters too, and sustainable habits for maintaining a healthy weight.',
+                'related_calculators' => ['bmi-calorie-calculator', 'age-calculator', 'percentage-calculator'],
+                'key_takeaways' => [
+                    'According to WHO and NHS guidelines, a healthy adult BMI range is 18.5 to 24.9.',
+                    'There is no single "perfect" BMI number — health depends on muscle mass, waist circumference, blood pressure, and metabolic markers too.',
+                    'For South Asian adults, many health bodies (including NHS) advise lower screening thresholds (e.g. elevated risk starting around BMI 23).',
+                    'Maintaining a healthy BMI is about consistent habits: daily walking, protein-rich meals, strength training, and quality sleep.',
+                ],
+                'sections' => [
+                    [
+                        'heading' => 'Who This Guide Is For',
+                        'paragraphs' => [
+                            'This guide is written for adults wondering what their BMI score actually means, whether there is one "ideal" number for their height, and how to move into or stay inside a healthy range without extreme crash diets. You can check your exact score in seconds using our private BMI & Calorie (TDEE) Calculator.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Official BMI Categories Chart (Adults)',
+                        'paragraphs' => [
+                            'The World Health Organization (WHO), CDC (US), and NHS (UK) use four standard adult BMI categories calculated from weight divided by height squared (kg/m²).',
+                        ],
+                        'table' => [
+                            'headers' => ['BMI Range', 'Standard Category', 'Typical Health Context'],
+                            'rows' => [
+                                ['Below 18.5', 'Underweight', 'May signal inadequate nutrition or low muscle reserve'],
+                                ['18.5 – 24.9', 'Healthy / Normal Weight', 'Generally lowest weight-related health risk for most adults'],
+                                ['25.0 – 29.9', 'Overweight', 'Higher risk for some conditions — check waist size & muscle'],
+                                ['30.0 and above', 'Obese', 'Elevated cardiometabolic risk; consult a healthcare professional'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'heading' => 'Worked Example: What Weight Range Equals a Healthy BMI?',
+                        'paragraphs' => [
+                            'For an adult who is 175 cm tall (5 ft 9 in, or 1.75 m), height squared is 1.75 × 1.75 = 3.0625. Multiply 3.0625 by 18.5 to find the lower healthy bound: 56.7 kg (125 lb). Multiply 3.0625 by 24.9 to find the upper healthy bound: 76.3 kg (168 lb).',
+                            'Notice how wide that healthy range is — almost 20 kg (43 lb)! A naturally lean runner might feel strongest around 64 kg (BMI 20.9), while a broader-framed person who lifts weights might feel best around 75 kg (BMI 24.5). That is why doctors look at the healthy range plus lifestyle markers rather than chasing one arbitrary number.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Why Waist Circumference & Muscle Mass Matter Too',
+                        'paragraphs' => [
+                            'BMI treats every pound of muscle and every pound of fat identically. A gym-goer with visible muscle can register a BMI of 26.5 despite low body fat and great blood work, while an inactive adult with low muscle and high abdominal fat can register a BMI of 23.0.',
+                            'Checking your waist-to-height ratio is an easy extra check used by NICE (UK): keeping your waist circumference below half of your height is a strong, simple indicator of lower visceral fat risk across almost all ethnic backgrounds and body builds.',
+                        ],
+                    ],
+                    [
+                        'heading' => '7 Practical Habits to Maintain a Healthy BMI Long-Term',
+                        'paragraphs' => [
+                            'Crash diets often trigger rapid rebound weight gain because they are impossible to sustain. Long-term maintenance relies on small, repeatable routines that keep you comfortably at your daily maintenance calories (TDEE).',
+                        ],
+                        'bullets' => [
+                            'Walk 7,000–10,000 steps per day — gentle daily movement burns substantial calories without spiking appetite.',
+                            'Build meals around lean protein, vegetables, and whole grains to stay full on fewer calories.',
+                            'Strength train 2–3 times weekly to protect metabolism-boosting muscle mass as you age.',
+                            'Watch liquid calories (sugary coffees, sodas, juices, and alcohol) — they add up quickly without creating fullness.',
+                            'Aim for 7–8 hours of sleep; sleep deprivation strongly raises hunger hormones and sugar cravings.',
+                            'Track weekly average weight once or twice a month so small 1–2 kg drifts are corrected effortlessly.',
+                            'Use our BMI & Calorie (TDEE) Calculator to adjust maintenance calories gently as your activity or age changes.',
+                        ],
+                    ],
+                ],
+                'faqs' => [
+                    [
+                        'question' => 'Is there a different ideal BMI for men and women?',
+                        'answer' => 'No — standard adult BMI thresholds (18.5–24.9) are identical for men and women, even though women naturally carry a higher healthy body-fat percentage than men.',
+                    ],
+                    [
+                        'question' => 'Does BMI apply to children and teenagers?',
+                        'answer' => 'No. Children and teens require age- and sex-specific BMI percentile charts evaluated by a pediatrician or GP.',
+                    ],
+                    [
+                        'question' => 'Are BMI thresholds different for South Asian adults?',
+                        'answer' => 'Yes. Several health agencies, including the NHS, note that South Asian, Chinese, and some other backgrounds experience higher metabolic risk at lower BMIs (around 23.0+ for elevated risk).',
+                    ],
+                    [
+                        'question' => 'How fast is it safe to lose weight to reach a healthy BMI?',
+                        'answer' => 'A steady pace of 0.5–1 lb (0.25–0.5 kg) per week via a 300–500 kcal daily deficit is widely recommended for preserving muscle and keeping weight off long-term.',
+                    ],
+                ],
+            ],
+            [
+                'slug' => 'ai-api-token-costs-explained-guide',
+                'title' => 'AI API Token Costs Explained: How to Estimate & Cut Your LLM Bill',
+                'meta_title' => 'AI API Token Cost Guide: Pricing, Estimates & Optimization | SmartCalcTech',
+                'meta_description' => 'Learn how OpenAI, Claude, and Gemini token billing works, how to estimate monthly SaaS AI costs before launch, and practical ways to cut LLM bills by 50%+.',
+                'category' => 'everyday',
+                'category_label' => 'Health & Everyday',
+                'badge' => 'New',
+                'read_time' => '6 min read',
+                'updated_at' => 'December 2026',
+                'author' => 'SmartCalcTech Editorial Team',
+                'reviewer' => 'Reviewed for formula accuracy',
+                'excerpt' => 'A developer-friendly breakdown of input vs output tokens, realistic SaaS monthly cost math, model routing, and prompt caching strategies.',
+                'related_calculators' => ['ai-token-cost-calculator', 'percentage-calculator'],
+                'key_takeaways' => [
+                    '1,000 English tokens roughly equals 750 words (about 1.5–2 pages of plain text).',
+                    'Output tokens generated by the AI usually cost 3× to 5× more than input prompt tokens.',
+                    'Model routing — sending simple tasks to lightweight models and hard tasks to flagship models — often cuts bills by 60%–80%.',
+                    'Prompt caching and trimming bloated RAG context deliver immediate savings without sacrificing answer quality.',
+                ],
+                'sections' => [
+                    [
+                        'heading' => 'Who This Guide Is For',
+                        'paragraphs' => [
+                            'This guide is written for developers, indie hackers, startups, and product managers building AI-powered web apps, chatbots, or automation workflows. Before shipping a feature to thousands of users, understanding token math prevents surprise API invoices and helps you price SaaS subscription tiers profitably.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Input Tokens vs Output Tokens',
+                        'paragraphs' => [
+                            'Large language models do not read letters or full words — they break text into chunks called tokens (typically 3–4 characters in English). Almost every API provider bills separately per 1 million input tokens (your system prompt, conversation history, uploaded document text, and user question) and per 1 million output tokens (the response generated back).',
+                            'Because output tokens are produced sequentially one by one on GPUs, they require far more compute time and cost significantly more than input tokens. A verbose chatbot that writes 800-word answers when 150 words would do can quietly triple your monthly API spend.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Worked Example: Estimating Monthly Cost for a SaaS App',
+                        'paragraphs' => [
+                            'Suppose your app handles 5,000 AI requests per day (150,000 requests/month). Each request sends 2,000 input tokens (system prompt + user context) and receives 500 output tokens back. That equals 300 million input tokens and 75 million output tokens per month.',
+                        ],
+                        'table' => [
+                            'headers' => ['Model Tier (Illustrative Rate)', 'Input Cost (300M)', 'Output Cost (75M)', 'Est. Monthly Total'],
+                            'rows' => [
+                                ['Lightweight ($0.15 / $0.60 per 1M)', '$45', '$45', '$90 / month'],
+                                ['Mid-Tier ($0.50 / $2.00 per 1M)', '$150', '$150', '$300 / month'],
+                                ['Flagship ($3.00 / $15.00 per 1M)', '$900', '$1,125', '$2,025 / month'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'heading' => '5 Proven Ways to Cut Your LLM Bill Without Hurting Quality',
+                        'paragraphs' => [
+                            'Model pricing drops regularly, yet growing user traffic and longer context windows push total spend upward. Applying basic token hygiene keeps margins healthy even on free or low-cost plans. Model every tier in our AI Token Cost Calculator.',
+                        ],
+                        'bullets' => [
+                            'Route requests by complexity: classify intent, summarize short text, or extract JSON with a cheap lightweight model; reserve flagship models only for complex reasoning.',
+                            'Enable prompt caching whenever the same long system prompt or reference document is sent repeatedly across requests.',
+                            'Cap conversation history cleanly (keep the last 6–10 turns plus a brief running summary instead of resending 50 messages every turn).',
+                            'Instruct the model explicitly to answer concisely and set a sensible max_tokens limit to stop runaway outputs.',
+                            'Cache identical FAQ or static lookup responses in Redis/disk so repeated user questions cost $0.',
+                        ],
+                    ],
+                ],
+                'faqs' => [
+                    [
+                        'question' => 'Does JSON formatting or code use more tokens than plain English?',
+                        'answer' => 'Yes. Punctuation, brackets, indentation, and variable names often break into extra tokens, making code and verbose JSON heavier than plain prose.',
+                    ],
+                    [
+                        'question' => 'How do I estimate tokens quickly without a tokenizer?',
+                        'answer' => 'Count words and multiply by 1.33 (so 1,000 words ≈ 1,330 tokens). For quick budgeting, rounding up by 15% gives a safe buffer.',
+                    ],
+                    [
+                        'question' => 'Why did my chat app bill spike as conversations grew longer?',
+                        'answer' => 'Because stateless APIs require resending the entire prior conversation history on every new message, turning input tokens into quadratic growth unless you trim or summarize history.',
+                    ],
+                    [
+                        'question' => 'Are non-English languages more expensive in tokens?',
+                        'answer' => 'Often yes — scripts like Hindi, Arabic, or Chinese can require more tokens per word than English depending on the model’s tokenizer.',
+                    ],
+                ],
+            ],
+            [
+                'slug' => 'tipping-etiquette-bill-splitting-us-vs-uk',
+                'title' => 'Tipping Etiquette & Bill Splitting Guide: US vs UK Rules Explained',
+                'meta_title' => 'Tipping Guide US vs UK: Percentages, Service Charges & Splitting | SmartCalcTech',
+                'meta_description' => 'Learn exactly how much to tip in restaurants, cafes, taxis, and salons in the US vs UK — pre-tax vs post-tax rules, automatic service charges, and clean bill splits.',
+                'category' => 'everyday',
+                'category_label' => 'Health & Everyday',
+                'read_time' => '5 min read',
+                'updated_at' => 'December 2026',
+                'author' => 'SmartCalcTech Editorial Team',
+                'reviewer' => 'Educational guide',
+                'excerpt' => 'How to tip fairly without overpaying — covering US 15%–20% expectations, UK 10%–12.5% optional service charges, pre-tax math, and fair group bill splitting.',
+                'related_calculators' => ['tip-calculator', 'discount-sales-tax-calculator', 'percentage-calculator'],
+                'key_takeaways' => [
+                    'In the US, 15%–20% on the pre-tax subtotal is standard for sit-down table service.',
+                    'In the UK, tipping is optional and 10%–12.5% is typical — always check if a discretionary service charge is already included.',
+                    'Large groups (usually 6+ guests) frequently have an automatic gratuity added automatically.',
+                    'Mental shortcut: move the decimal left for 10%, add half of that for 15%, or double it for 20%.',
+                ],
+                'sections' => [
+                    [
+                        'heading' => 'Who This Guide Is For',
+                        'paragraphs' => [
+                            'This guide is written for diners, travelers, and groups splitting restaurant checks in the United States or United Kingdom. Tipping norms differ sharply across the Atlantic, and awkward payment-terminal prompts make it easy to double-tip accidentally or miscalculate shares at the table.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'US vs UK Tipping Comparison Table',
+                        'paragraphs' => [
+                            'In the US, tipped hospitality staff often earn a lower base wage supplemented by tips. In the UK, staff must receive at least the National Minimum Wage or National Living Wage regardless of tips, making gratuities a genuine thank-you for great service rather than a mandatory surcharge.',
+                        ],
+                        'table' => [
+                            'headers' => ['Service Type', 'United States Standard', 'United Kingdom Standard'],
+                            'rows' => [
+                                ['Sit-down restaurant', '15%–20% (pre-tax)', '10%–12.5% (if no service charge)'],
+                                ['Coffee counter / takeout', '0%–10% (optional)', 'Optional / tip jar change'],
+                                ['Bars & pubs', '$1–$2 per drink or 15%–20%', 'Not expected (occasional round-up)'],
+                                ['Taxis / rideshare', '15%–20%', 'Round up or 10% for great service'],
+                                ['Hair salon / barber', '15%–20%', '5%–10% optional'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'heading' => 'Worked Example: Pre-Tax vs Post-Tax Tip on a Group Dinner',
+                        'paragraphs' => [
+                            'Imagine 5 friends share a US dinner with a $200.00 food subtotal and 8% sales tax ($16.00), bringing the printed total to $216.00. Tipping 18% on the pre-tax subtotal gives $36.00 ($252.00 total, or $50.40 per person). Tipping 18% on the post-tax total gives $38.88 ($254.88 total, or $50.98 per person).',
+                            'Notice that on a large group bill, checking whether an "auto-gratuity 18%" or "optional service charge 12.5%" is already printed near the bottom saves you from accidentally tipping 30%+. Use our Tip & Bill Split Calculator to divide any tab evenly and round cleanly per person.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Fair Group Splitting Tips',
+                        'paragraphs' => [
+                            'Splitting a check evenly works great when everyone orders similarly. When one person orders water and a salad while others order cocktails and steaks, asking for separate checks upfront — or calculating shared starters evenly and drinks individually — keeps everyone happy and avoids resentment.',
+                        ],
+                        'bullets' => [
+                            'Always scan the itemized receipt for "service charge included" or "auto-gratuity" before adding a tip.',
+                            'Confirm with the group before ordering whether you are splitting evenly or paying individually.',
+                            'Use the 10% mental trick: $84 → 10% is $8.40 → double it for 20% ($16.80).',
+                            'Round per-person shares up to the nearest dollar/pound so the table never comes up short for cash.',
+                        ],
+                    ],
+                ],
+                'faqs' => [
+                    [
+                        'question' => 'Do you have to pay an optional service charge in the UK?',
+                        'answer' => 'No. A discretionary or optional service charge can legally be removed or adjusted if service was poor — simply ask the server politely before paying.',
+                    ],
+                    [
+                        'question' => 'Should you tip on the pre-tax subtotal in the US?',
+                        'answer' => 'Yes — standard US etiquette calculates tip on the pre-tax food and drink subtotal, not on government sales tax.',
+                    ],
+                    [
+                        'question' => 'Should I tip on a takeout pickup order?',
+                        'answer' => 'No, tipping on counter pickup is optional. A small tip ($1–$2 or 10%) is appreciated for large catering-style orders that require extra packing.',
+                    ],
+                    [
+                        'question' => 'What if a coupon or gift card lowers my bill?',
+                        'answer' => 'Etiquette generally recommends tipping based on the original pre-discount value of the meal, since the server performed the full amount of work.',
+                    ],
+                ],
+            ],
         ];
     }
 }
