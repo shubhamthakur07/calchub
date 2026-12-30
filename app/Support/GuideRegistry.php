@@ -230,6 +230,27 @@ class GuideRegistry
                         ],
                     ],
                     [
+                        'heading' => 'How Interest Rates, Taxes & Time Horizon Shift the Winner',
+                        'paragraphs' => [
+                            'The right choice changes dramatically depending on your tax bracket, your mortgage rate, and how many years remain before you need the money. In the United States, homeowners who itemize deductions can sometimes deduct mortgage interest on qualifying loan balances, lowering the effective after-tax cost of the mortgage even further. Most standard-deduction filers do not receive that benefit, so their stated APR equals their true effective rate.',
+                            'In the United Kingdom, mortgage interest on your primary residence is never tax-deductible. However, UK residents benefit from generous annual tax-free wrappers — most notably the Stocks & Shares ISA and workplace pensions with employer matching and upfront tax relief. Investing inside a pension or ISA prevents capital gains and dividend taxes from eroding your long-term compounding.',
+                            'Time horizon is equally critical. Over a 2- to 3-year window, global stock markets can drop 20% or more — making overpaying a 5.5% mortgage far safer if you plan to move or pay off the loan soon. Over a 15- to 25-year window, diversified equity index funds have historically delivered positive real returns far more often than short horizons.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Liquidity, Psychological Peace & Real-World Risks',
+                        'paragraphs' => [
+                            'Spreadsheets rarely capture cash-flow stress. Extra payments sent to your mortgage reduce your principal permanently, but unless you hold a flexible offset mortgage, you cannot easily withdraw those dollars or pounds to handle a medical bill, home repair, or sudden job loss. If you lose income while holding $40,000 in extra home equity and only $1,000 in checking, your lender will still expect next month’s payment on time.',
+                            'On the other hand, holding a fully paid-off home carries unmistakable emotional security. Eliminating your largest fixed monthly bill lowers the income required to live comfortably, gives you career flexibility, and cuts sequence-of-returns risk dramatically as you approach retirement. That is why personal finance professionals evaluate both the mathematical expected value and your personal risk tolerance before recommending one path.',
+                        ],
+                        'bullets' => [
+                            'Keep a dedicated 3- to 6-month emergency fund in an accessible high-yield savings account before locking extra cash into either your home or the stock market.',
+                            'Never skip an employer 401(k) or UK workplace pension match — it is an immediate return no mortgage overpayment can beat.',
+                            'If you decide to overpay a UK fixed-rate deal, verify the annual penalty-free limit (usually 10% of the outstanding balance) so you do not trigger Early Repayment Charges.',
+                            'Revisit the decision each time your fixed rate resets or interest rates move by more than 1%.',
+                        ],
+                    ],
+                    [
                         'heading' => 'A Practical Order of Operations',
                         'paragraphs' => [
                             'For most households, this decision is not strictly all-or-nothing. Before making extra mortgage payments, clear any high-interest consumer debt (credit cards, payday loans, or high-APR car finance), build a 3- to 6-month emergency fund in liquid cash, and claim your full employer retirement match — which is an immediate 50% to 100% return.',
@@ -296,6 +317,43 @@ class GuideRegistry
                                 ['Start at Age 35 (25 yrs)', '$300', '$90,000', '~$236,000'],
                                 ['Start at Age 45 (15 yrs)', '$600', '$108,000', '~$187,000'],
                             ],
+                        ],
+                    ],
+                    [
+                        'heading' => 'The Hidden Enemy: Investment Fees & Taxes Compound Too',
+                        'paragraphs' => [
+                            'Most savers pay close attention to expected returns but ignore annual fund fees and account charges. Just as positive returns compound in your favor, ongoing fees quietly compound against you year after year because you lose not only the fee itself, but all future growth that fee would have generated over the next two or three decades.',
+                            'Consider investing $500 per month for 30 years earning 8% gross before fees. With a low-cost index fund charging 0.05% per year, your balance grows to roughly $738,000. With an actively managed fund charging 1.00% per year (dropping net return to 7.0%), your balance finishes near $610,000 — meaning a seemingly tiny 0.95% fee difference quietly consumes roughly $128,000 of your future retirement wealth.',
+                        ],
+                        'table' => [
+                            'headers' => ['Annual Fee ($500/mo, 8% Gross, 30 Yrs)', 'Net Return', 'Ending Balance', 'Wealth Lost to Fees'],
+                            'rows' => [
+                                ['0.05% Low-Cost Index ETF', '7.95%', '~$738,000', '~$8,000'],
+                                ['0.50% Mid-Tier Fund', '7.50%', '~$675,000', '~$71,000'],
+                                ['1.00% Active Fund', '7.00%', '~$610,000', '~$136,000'],
+                                ['1.50% High-Fee Advisor + Fund', '6.50%', '~$553,000', '~$193,000'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'heading' => 'Practical Habits to Put Compounding on Autopilot',
+                        'paragraphs' => [
+                            'Compounding rewards consistency far more than clever market timing. Setting up an automated monthly transfer the day after payday removes willpower from the equation and ensures you keep buying through both market highs and market dips (often called dollar-cost averaging in the US or pound-cost averaging in the UK).',
+                            'When you receive bonuses, tax refunds, or freelance windfalls, investing even half of each lump sum permanently accelerates your timeline because those extra dollars get maximum years to compound. Track your progress annually rather than checking daily balances — watching long-term curves bend upward over 5, 10, and 20 years keeps you anchored to the plan.',
+                        ],
+                        'bullets' => [
+                            'Start as soon as possible, even if your first monthly contribution feels small ($50 or £50 beats waiting two years to start with $300).',
+                            'Use tax-advantaged accounts first (401(k), Roth IRA, UK ISA, or workplace pension) to prevent annual tax drag.',
+                            'Favor low-cost, broadly diversified index funds to keep compounding working for you rather than fund managers.',
+                            'Increase your monthly contribution automatically every time you get a pay raise — even a 5% annual step-up transforms decade-long outcomes.',
+                        ],
+                    ],
+                    [
+                        'heading' => 'Three Common Compounding Mistakes to Avoid',
+                        'paragraphs' => [
+                            'The first mistake is interrupting compounding early by cashing out investments during temporary market pullbacks. Selling after a downturn locks in losses and removes your capital right before recoveries — which historically deliver some of the strongest compounding days in a decade.',
+                            'The second mistake is confusing nominal returns with inflation-adjusted purchasing power. A 6% savings return during 3.5% inflation only grows real wealth by roughly 2.5% per year. Always run conservative, real-return projections alongside optimistic ones so your retirement target stays grounded.',
+                            'The third mistake is chasing speculative, high-fee products in search of faster doubling times. Steady, low-cost, globally diversified contributions held across decades consistently outperform frantic trading for the overwhelming majority of individual savers and families.',
                         ],
                     ],
                     [
