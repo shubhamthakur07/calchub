@@ -104,30 +104,26 @@ const quickTags = ['Mortgage', 'No Tax on Tips', 'No Tax on Overtime', 'Auto Loa
     </Head>
 
     <AppLayout>
-        <!-- Hero Section -->
-        <section class="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white via-brand-50/40 to-slate-50 dark:from-slate-900 dark:via-brand-950/30 dark:to-slate-950 px-4 sm:px-6 py-10 sm:py-14 text-center shadow-xs animate-fade-in">
-            <div class="mx-auto max-w-3xl">
-                <div class="inline-flex items-center gap-2 rounded-full border border-brand-200 dark:border-brand-800 bg-white/80 dark:bg-slate-900/80 px-3 py-1 text-xs font-semibold text-brand-700 dark:text-brand-300 mb-5 animate-slide-up">
-                    <span>{{ props.region === 'UK' ? '🇬🇧 UK Edition (GBP £ · DD/MM/YYYY)' : '🇺🇸 US & UK Ready · 100% Free & Private' }}</span>
-                </div>
-
-                <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight animate-slide-up delay-100">
+        <!-- Editorial Hero Section -->
+        <section class="border-b border-[#E5E7EB] dark:border-neutral-800 pb-10 sm:pb-12 pt-2 sm:pt-4">
+            <div class="max-w-3xl">
+                <h1 class="font-serif text-3xl sm:text-4xl md:text-[2.75rem] font-semibold tracking-tight text-[#1A1D21] dark:text-white leading-[1.15]">
                     {{ props.region === 'UK'
                         ? 'Smart Financial & Tax Calculators Built for the UK'
                         : 'Fast, Free Calculators for Finance, Tax & Everyday Math' }}
                 </h1>
 
-                <p class="mt-4 text-sm sm:text-base md:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto animate-slide-up delay-200">
+                <p class="mt-4 text-base sm:text-[17px] text-[#5B6470] dark:text-neutral-300 leading-relaxed max-w-2xl">
                     {{ props.region === 'UK'
                         ? 'Estimate mortgage repayments, UK VAT (20%/5%), Stripe UK fees, hourly to annual salary (£), and compound ISA growth instantaneously in your browser.'
                         : 'Plan mortgages, compound investments, freelance payment fees, VAT/GST, hourly wages, and everyday calculations — zero sign-ups, zero server delays.' }}
                 </p>
 
-                <!-- Search & Filter Bar -->
-                <div class="mt-8 mx-auto max-w-2xl animate-slide-up delay-300">
+                <!-- Search Bar -->
+                <div class="mt-7 max-w-xl">
                     <div class="relative">
-                        <div class="absolute left-4 top-1/2 -translate-y-1/2 z-10 pointer-events-none">
-                            <Search class="h-5 w-5 text-slate-400" />
+                        <div class="absolute left-3.5 top-1/2 -translate-y-1/2 z-10 pointer-events-none">
+                            <Search class="h-4 w-4 text-[#5B6470]" />
                         </div>
                         <input
                             v-model="query"
@@ -136,119 +132,101 @@ const quickTags = ['Mortgage', 'No Tax on Tips', 'No Tax on Overtime', 'Auto Loa
                             aria-label="Search all calculators"
                             @focus="showSearchResults = true"
                             @blur="setTimeout(() => showSearchResults = false, 200)"
-                            class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 py-3.5 pl-12 pr-12 text-base font-medium text-slate-900 dark:text-white shadow-sm focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15 transition"
+                            class="w-full rounded-md border border-[#E5E7EB] dark:border-neutral-700 bg-white dark:bg-neutral-900 py-3 pl-10 pr-10 text-base text-[#1A1D21] dark:text-neutral-100 placeholder:text-[#5B6470] focus:border-brand-600 focus:outline-none min-h-[48px]"
                         />
                         <button
                             v-if="query"
                             @click="query = ''"
-                            class="absolute right-4 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded hover:bg-[#F8F9FA] dark:hover:bg-neutral-800"
                             aria-label="Clear search"
                         >
-                            <X class="h-5 w-5 text-slate-400" />
+                            <X class="h-4 w-4 text-[#5B6470]" />
                         </button>
                     </div>
+                </div>
 
-                    <!-- Category Tabs -->
-                    <div class="mt-4 flex flex-wrap gap-2 justify-center" role="tablist" aria-label="Calculator categories">
-                        <button
-                            v-for="tab in categoryTabs"
-                            :key="tab.id"
-                            type="button"
-                            role="tab"
-                            :aria-selected="activeCategory === tab.id"
-                            @click="activeCategory = tab.id; query = ''"
-                            :class="[
-                                'inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200 cursor-pointer min-h-[44px]',
-                                activeCategory === tab.id
-                                    ? 'bg-brand-600 text-white shadow-sm'
-                                    : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/20',
-                            ]"
-                        >
-                            <component :is="iconMap[tab.icon] || Home" class="h-4 w-4" />
-                            {{ tab.label }}
-                        </button>
-                    </div>
+                <!-- Restrained Underline Category Tabs -->
+                <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-b border-[#E5E7EB] dark:border-neutral-800" role="tablist" aria-label="Calculator categories">
+                    <button
+                        v-for="tab in categoryTabs"
+                        :key="tab.id"
+                        type="button"
+                        role="tab"
+                        :aria-selected="activeCategory === tab.id"
+                        @click="activeCategory = tab.id; query = ''"
+                        :class="[
+                            'pb-3 text-sm font-medium cursor-pointer border-b-2 -mb-px min-h-[44px] flex items-center whitespace-nowrap',
+                            activeCategory === tab.id
+                                ? 'border-brand-600 text-brand-600 dark:border-brand-400 dark:text-brand-400 font-semibold'
+                                : 'border-transparent text-[#5B6470] dark:text-neutral-400 hover:text-[#1A1D21] dark:hover:text-white',
+                        ]"
+                    >
+                        {{ tab.label }}
+                    </button>
+                </div>
 
-                    <!-- Quick Suggestion Pills -->
-                    <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
-                        <button
-                            v-for="tag in quickTags"
-                            :key="tag"
-                            type="button"
-                            @click="query = query === tag ? '' : tag"
-                            :class="[
-                                'rounded-full px-3 py-1.5 text-xs font-medium transition cursor-pointer min-h-[44px]',
-                                query === tag
-                                    ? 'bg-brand-600 text-white'
-                                    : 'bg-white/90 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-brand-400',
-                            ]"
-                        >
-                            {{ tag }}
-                        </button>
-                    </div>
+                <!-- Subtle Quick Links -->
+                <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#5B6470] dark:text-neutral-400">
+                    <span class="font-medium text-[#1A1D21] dark:text-neutral-300">Common:</span>
+                    <button
+                        v-for="tag in quickTags.slice(0, 7)"
+                        :key="tag"
+                        type="button"
+                        @click="query = query === tag ? '' : tag"
+                        :class="[
+                            'cursor-pointer hover:text-brand-600 dark:hover:text-brand-400 underline-offset-4',
+                            query === tag ? 'text-brand-600 dark:text-brand-400 underline font-semibold' : 'hover:underline',
+                        ]"
+                    >
+                        {{ tag }}
+                    </button>
                 </div>
             </div>
         </section>
 
-        <!-- Categorized Calculator Grid -->
-        <div class="mt-10 space-y-10 animate-fade-in">
+        <!-- Categorized Calculator Directory -->
+        <div class="mt-10 sm:mt-12 space-y-12">
             <template v-if="filteredCalculators.length">
-                <section v-for="cat in categories" :key="cat.id" v-show="calcsInCat(cat.id).length > 0" class="space-y-4 animate-slide-up stagger">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-                        <div class="flex items-center gap-3">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400">
-                                <component :is="iconMap[cat.icon] || Landmark" class="h-5 w-5" />
-                            </span>
-                            <div class="min-w-0">
-                                <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white truncate">
-                                    {{ cat.name }}
-                                </h2>
-                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 truncate">
-                                    {{ cat.description }}
-                                </p>
-                            </div>
-                        </div>
+                <section v-for="cat in categories" :key="cat.id" v-show="calcsInCat(cat.id).length > 0" class="space-y-5">
+                    <div class="border-b border-[#E5E7EB] dark:border-neutral-800 pb-2.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                        <h2 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#1A1D21] dark:text-white">
+                            {{ cat.name }}
+                        </h2>
+                        <p class="text-sm text-[#5B6470] dark:text-neutral-400">
+                            {{ cat.description }}
+                        </p>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#E5E7EB] dark:bg-neutral-800 border border-[#E5E7EB] dark:border-neutral-800 rounded-lg overflow-hidden">
                         <Link
                             v-for="calc in calcsInCat(cat.id)"
                             :key="calc.slug"
                             :href="`${routePrefix}/calculators/${calc.slug}`"
-                            class="group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-lg"
+                            class="group flex flex-col justify-between bg-white dark:bg-neutral-900 p-5 sm:p-6 hover:bg-[#F8F9FA] dark:hover:bg-neutral-800/70"
                         >
                             <div>
-                                <div class="flex items-start justify-between gap-2">
-                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-brand-600 dark:text-brand-400 group-hover:bg-brand-600 group-hover:text-white transition">
-                                        <component :is="iconMap[calc.icon] || Landmark" class="h-5 w-5" />
-                                    </span>
-                                    <span
-                                        v-if="calc.badge"
-                                        class="rounded-full bg-brand-50 dark:bg-brand-900/40 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-700 dark:text-brand-300"
-                                    >
-                                        {{ calc.badge }}
-                                    </span>
+                                <div class="flex items-start justify-between gap-3">
+                                    <h3 class="font-serif text-lg font-semibold text-[#1A1D21] dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 leading-snug">
+                                        {{ calc.name }}
+                                    </h3>
+                                    <component :is="iconMap[calc.icon] || Landmark" class="h-4 w-4 shrink-0 text-[#5B6470] group-hover:text-brand-600 dark:group-hover:text-brand-400 mt-1" />
                                 </div>
-
-                                <h3 class="mt-4 text-base font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
-                                    {{ calc.name }}
-                                </h3>
-                                <p class="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+                                <p class="mt-2 text-sm leading-relaxed text-[#5B6470] dark:text-neutral-400">
                                     {{ isUK ? (calc.uk_short_description || calc.short_description) : calc.short_description }}
                                 </p>
                             </div>
 
-                            <div class="mt-4 flex items-center gap-1.5 text-xs font-semibold text-brand-600 dark:text-brand-400">
-                                <span>Launch calculator</span>
-                                <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                            <div class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-600 dark:text-brand-400">
+                                <span>Open calculator</span>
+                                <ArrowRight class="h-3.5 w-3.5" />
                             </div>
                         </Link>
                     </div>
                 </section>
             </template>
 
-            <div v-else class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center">
-                <p class="text-base font-semibold text-slate-700 dark:text-slate-200">
+            <div v-else class="rounded-lg border border-[#E5E7EB] dark:border-neutral-800 bg-white dark:bg-neutral-900 p-10 text-center">
+                <p class="text-base font-medium text-[#1A1D21] dark:text-neutral-200">
                     No calculators found for "{{ query }}"
                 </p>
                 <button
@@ -261,14 +239,14 @@ const quickTags = ['Mortgage', 'No Tax on Tips', 'No Tax on Overtime', 'Auto Loa
             </div>
         </div>
 
-        <!-- Featured Editorial Guides -->
-        <section v-if="$page.props.featuredGuides && $page.props.featuredGuides.length" class="mt-14 space-y-5 animate-fade-in">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <!-- Featured Editorial Guides (Clean Publication List) -->
+        <section v-if="$page.props.featuredGuides && $page.props.featuredGuides.length" class="mt-14 sm:mt-16 pt-10 border-t border-[#E5E7EB] dark:border-neutral-800">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
                 <div>
-                    <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                    <h2 class="font-serif text-2xl font-semibold tracking-tight text-[#1A1D21] dark:text-white">
                         Guides &amp; Formula Walkthroughs
                     </h2>
-                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    <p class="mt-1 text-sm text-[#5B6470] dark:text-neutral-400">
                         In-depth articles explaining mortgages, taxes, freelance fees, salaries, and investing math with real examples.
                     </p>
                 </div>
@@ -281,83 +259,70 @@ const quickTags = ['Mortgage', 'No Tax on Tips', 'No Tax on Overtime', 'Auto Loa
                 </Link>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="divide-y divide-[#E5E7EB] dark:divide-neutral-800 border-t border-b border-[#E5E7EB] dark:border-neutral-800 bg-white dark:bg-neutral-900">
                 <Link
                     v-for="guide in $page.props.featuredGuides"
                     :key="guide.slug"
                     :href="`/guides/${guide.slug}`"
-                    class="group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-brand-400 dark:hover:border-brand-600 hover:shadow-md"
+                    class="group flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 px-4 sm:px-6 py-4 sm:py-5 hover:bg-[#F8F9FA] dark:hover:bg-neutral-800/60"
                 >
-                    <div class="space-y-2.5">
-                        <div class="flex items-center justify-between gap-2 text-[11px] font-semibold">
-                            <span class="rounded-full bg-brand-50 dark:bg-brand-900/40 px-2.5 py-0.5 text-brand-700 dark:text-brand-300">
-                                {{ guide.category_label }}
-                            </span>
-                            <span class="text-slate-400">{{ guide.read_time }}</span>
-                        </div>
-                        <h3 class="text-base font-bold leading-snug text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
+                    <div class="max-w-2xl">
+                        <h3 class="font-serif text-lg font-semibold text-[#1A1D21] dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 leading-snug">
                             {{ guide.title }}
                         </h3>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2">
+                        <p class="mt-1 text-sm text-[#5B6470] dark:text-neutral-400 leading-relaxed">
                             {{ guide.excerpt }}
                         </p>
                     </div>
-                    <div class="mt-4 flex items-center gap-1 text-xs font-semibold text-brand-600 dark:text-brand-400">
-                        <span>Read guide</span>
-                        <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    <div class="flex items-center gap-3 text-xs text-[#5B6470] dark:text-neutral-400 shrink-0 whitespace-nowrap">
+                        <span>{{ guide.category_label }}</span>
+                        <span>·</span>
+                        <span>{{ guide.read_time }}</span>
                     </div>
                 </Link>
             </div>
         </section>
 
         <!-- Why Use Our Free Calculators Section -->
-        <section class="mt-14 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 md:p-10 shadow-xs animate-fade-in">
-            <div class="max-w-2xl mb-8 text-center">
-                <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        <section class="mt-14 sm:mt-16 pt-10 border-t border-[#E5E7EB] dark:border-neutral-800">
+            <div class="max-w-2xl mb-8">
+                <h2 class="font-serif text-2xl font-semibold tracking-tight text-[#1A1D21] dark:text-white">
                     Why Use SmartCalcTech's Free Calculators?
                 </h2>
-                <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                <p class="mt-2 text-sm sm:text-base text-[#5B6470] dark:text-neutral-300">
                     Designed for speed, clarity, and everyday accuracy across the United States, United Kingdom, and worldwide.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="space-y-2 group">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 group-hover:scale-110 transition-transform duration-300">
-                        <Zap class="h-5 w-5" />
-                    </div>
-                    <h3 class="font-bold text-slate-900 dark:text-white">Instant Results</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="space-y-2">
+                    <Zap class="h-5 w-5 text-brand-600 dark:text-brand-400" />
+                    <h3 class="font-serif text-base font-semibold text-[#1A1D21] dark:text-white">Instant Results</h3>
+                    <p class="text-sm text-[#5B6470] dark:text-neutral-400 leading-relaxed">
                         Every slider and input recalculates locally in under a millisecond with zero page reloads or API calls.
                     </p>
                 </div>
 
-                <div class="space-y-2 group">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform duration-300">
-                        <ShieldCheck class="h-5 w-5" />
-                    </div>
-                    <h3 class="font-bold text-slate-900 dark:text-white">100% Private</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                <div class="space-y-2">
+                    <ShieldCheck class="h-5 w-5 text-brand-600 dark:text-brand-400" />
+                    <h3 class="font-serif text-base font-semibold text-[#1A1D21] dark:text-white">100% Private</h3>
+                    <p class="text-sm text-[#5B6470] dark:text-neutral-400 leading-relaxed">
                         Your salary, mortgage, and invoice figures never leave your browser — no accounts or databases required.
                     </p>
                 </div>
 
-                <div class="space-y-2 group">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform duration-300">
-                        <Globe class="h-5 w-5" />
-                    </div>
-                    <h3 class="font-bold text-slate-900 dark:text-white">US, UK &amp; Global Ready</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                <div class="space-y-2">
+                    <Globe class="h-5 w-5 text-brand-600 dark:text-brand-400" />
+                    <h3 class="font-serif text-base font-semibold text-[#1A1D21] dark:text-white">US, UK &amp; Global Ready</h3>
+                    <p class="text-sm text-[#5B6470] dark:text-neutral-400 leading-relaxed">
                         Switch effortlessly between USD ($), GBP (£), AUD, EUR, INR, and MM/DD/YYYY or DD/MM/YYYY formats.
                     </p>
                 </div>
 
-                <div class="space-y-2 group">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 group-hover:scale-110 transition-transform duration-300">
-                        <Smartphone class="h-5 w-5" />
-                    </div>
-                    <h3 class="font-bold text-slate-900 dark:text-white">Mobile-First &amp; Accessible</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                <div class="space-y-2">
+                    <Smartphone class="h-5 w-5 text-brand-600 dark:text-brand-400" />
+                    <h3 class="font-serif text-base font-semibold text-[#1A1D21] dark:text-white">Mobile-First &amp; Accessible</h3>
+                    <p class="text-sm text-[#5B6470] dark:text-neutral-400 leading-relaxed">
                         Responsive layouts, dark/light mode, tabular numerals, and full keyboard accessibility on every device.
                     </p>
                 </div>

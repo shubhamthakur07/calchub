@@ -28,48 +28,36 @@ const routePrefix = computed(() => (props.region === 'UK' ? '/uk' : ''));
 
     <AppLayout>
         <!-- Breadcrumb -->
-        <nav class="mb-4 flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 overflow-x-auto pb-1" aria-label="Breadcrumb">
-            <Link :href="routePrefix || '/'" class="hover:text-brand-600 dark:hover:text-brand-400 transition whitespace-nowrap">
+        <nav class="mb-4 flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-[#5B6470] dark:text-neutral-400" aria-label="Breadcrumb">
+            <Link :href="routePrefix || '/'" class="hover:text-brand-600 dark:hover:text-brand-400 whitespace-nowrap">
                 Home
             </Link>
             <ChevronRight class="h-3.5 w-3.5 shrink-0" />
             <span class="whitespace-nowrap">{{ calculator.category_label }}</span>
             <ChevronRight class="h-3.5 w-3.5 shrink-0" />
-            <span class="text-slate-900 dark:text-white whitespace-nowrap">{{ calculator.name }}</span>
+            <span class="text-[#1A1D21] dark:text-white font-medium whitespace-nowrap">{{ calculator.name }}</span>
         </nav>
 
-        <!-- Page Header (Single H1) -->
-        <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2 mb-2">
-                    <span class="inline-flex items-center gap-1 rounded-full bg-brand-50 dark:bg-brand-900/40 px-2.5 py-0.5 text-xs font-semibold text-brand-700 dark:text-brand-300 whitespace-nowrap">
-                        <Zap class="h-3 w-3" />
-                        Instant Browser Calc
-                    </span>
-                    <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-900/30 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 whitespace-nowrap">
-                        <ShieldCheck class="h-3 w-3" />
-                        100% Private · No Server Calls
-                    </span>
-                </div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-                    {{ calculator.h1 }}
-                </h1>
-                <p class="mt-1.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl">
-                    {{ calculator.short_description }}
-                </p>
-            </div>
-        </div>
+        <!-- Page Header (Single H1, clean editorial hierarchy) -->
+        <header class="mb-7 pb-5 border-b border-[#E5E7EB] dark:border-neutral-800 max-w-3xl">
+            <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-[#1A1D21] dark:text-white leading-tight">
+                {{ calculator.h1 }}
+            </h1>
+            <p class="mt-2 text-base sm:text-[17px] text-[#5B6470] dark:text-neutral-300 leading-relaxed">
+                {{ calculator.short_description }}
+            </p>
+        </header>
 
         <!-- Two-Column Layout: Calculator + Sticky Desktop AdSense Sidebar -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-8 xl:col-span-9 min-w-0">
-                <!-- Interactive Calculator Tool Card -->
-                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 md:p-7 shadow-xs overflow-hidden animate-fade-in">
+                <!-- Interactive Calculator Tool Surface -->
+                <div class="rounded-lg border border-[#E5E7EB] dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 sm:p-6 md:p-7 overflow-hidden">
                     <slot />
                 </div>
 
                 <!-- Result Summary Card (prominent results) -->
-                <div v-if="showResultSummary && resultSummary && Object.keys(resultSummary).length" class="mt-6 animate-slide-up">
+                <div v-if="showResultSummary && resultSummary && Object.keys(resultSummary).length" class="mt-6">
                     <ResultSummary v-bind="resultSummary" />
                 </div>
 
@@ -87,16 +75,16 @@ const routePrefix = computed(() => (props.region === 'UK' ? '/uk' : ''));
             <!-- Desktop Sidebar with AdSense Slots -->
             <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 space-y-6 sticky top-20">
                 <AdSlot variant="sidebar" label="Sponsored · Sidebar Ad" />
-                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 text-sm space-y-3 animate-fade-in-delay">
-                    <h2 class="font-bold text-slate-900 dark:text-white">Quick Links</h2>
-                    <ul class="space-y-2">
-                        <li v-for="item in related" :key="item.slug">
+                <div class="rounded-lg border border-[#E5E7EB] dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 text-sm space-y-3">
+                    <h2 class="font-sans text-xs font-semibold uppercase tracking-wider text-[#5B6470] dark:text-neutral-400">Related Tools</h2>
+                    <ul class="divide-y divide-[#E5E7EB] dark:divide-neutral-800">
+                        <li v-for="item in related" :key="item.slug" class="py-2 first:pt-0 last:pb-0">
                             <Link
                                 :href="`${routePrefix}/calculators/${item.slug}`"
-                                class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition flex items-center justify-between gap-2"
+                                class="text-[#1A1D21] dark:text-neutral-200 hover:text-brand-600 dark:hover:text-brand-400 flex items-center justify-between gap-2"
                             >
                                 <span class="truncate">{{ item.name }}</span>
-                                <ChevronRight class="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                                <ChevronRight class="h-3.5 w-3.5 shrink-0 text-[#5B6470]" />
                             </Link>
                         </li>
                     </ul>
