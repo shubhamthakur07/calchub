@@ -7,7 +7,7 @@
     <meta name="google-site-verification" content="EzKGDe7nMDF5sVWvIbOYGVuV6Db-grkGKdyxscr7rJg" />
     <meta name="msvalidate.01" content="BE9F3F3679031C0476481D8CC30B61F4" />
 
-    <title inertia>{{ $seo['title'] ?? 'SmartCalcTech — Free Online Finance, Tax & Everyday Calculators' }}</title>
+    <title inertia>{{ $seo['title'] ?? 'SmartCalcTech – Free Online Calculators & Guides' }}</title>
     <meta name="description" content="{{ $seo['description'] ?? 'Fast, accurate, 100% browser-based calculators for US, UK & Canada users. Mortgage, auto loan, compound interest, BMI, Stripe fees, VAT/GST, salary, tip, and more.' }}">
     <meta name="robots" content="index, follow">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -17,9 +17,10 @@
     <meta name="google-adsense-account" content="ca-pub-7211778841091994">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7211778841091994"
         crossorigin="anonymous"></script>
-    @if(!empty($seo['canonical']))
-    <link rel="canonical" href="{{ $seo['canonical'] }}">
-    @endif
+    @php
+        $canonicalUrl = !empty($seo['canonical']) ? strtok($seo['canonical'], '?') : url()->current();
+    @endphp
+    <link rel="canonical" href="{{ $canonicalUrl }}">
 
     @if(!empty($seo['hreflang']))
         @foreach($seo['hreflang'] as $lang => $href)

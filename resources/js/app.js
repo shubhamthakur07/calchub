@@ -4,7 +4,7 @@ import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 
 createInertiaApp({
-    title: (title) => (title ? title : 'SmartCalcTech — Free Online Calculators'),
+    title: (title) => (title ? title : 'SmartCalcTech – Free Online Calculators & Guides'),
     resolve: (name) =>
         resolvePageComponent(
             `./Pages/${name}.vue`,

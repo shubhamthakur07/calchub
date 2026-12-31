@@ -419,7 +419,7 @@ class PageController extends Controller
     public function robots(Request $request): Response
     {
         $base = $this->baseUrl($request);
-        $content = "User-agent: *\nAllow: /\n\nSitemap: {$base}/sitemap.xml\n";
+        $content = "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /login/\n\nSitemap: {$base}/sitemap.xml\n";
 
         return response($content, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }
